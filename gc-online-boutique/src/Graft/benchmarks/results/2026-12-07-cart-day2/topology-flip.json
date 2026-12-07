@@ -27,7 +27,14 @@
   "node_inmemory_attempt": {
     "ok": false,
     "wallMs": 2295,
-    "error_excerpt": "tcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/node_modules/hypertube-nodejs-sdk/lib/core/interpreter/Interpreter.js:55:20)\n    at async #executeAsync (file:///agent/repos/Graftcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/node_modules/hypertube-nodejs-sdk/lib/sdk/InvocationContext.js:224:37)\n    at async main (file:///agent/repos/Graftcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/smoke.mjs:48:26)\n"
+    "error_excerpt": "Hypertube license data is invalid… ERROR:Activation key incorrect",
+    "retest_2026_12_07_evening_europe_warsaw": {
+      "credentials": "GRAFTCODE_PROJECT_KEY + GRAFTCODE_REGISTRY_URL from Project store secrets (not committed)",
+      "remote_smoke": "OK",
+      "inmemory_without_hypertube_key": "FAIL Activation key incorrect",
+      "inmemory_with_project_key_as_HYPERTUBE_KEY": "FAIL Activation key incorrect",
+      "conclusion": "Project Key ≠ Hypertube license; need real HYPERTUBE_KEY / hypertube.lic / licenseKey"
+    }
   },
   "dotnet_caller_inmemory_remote_flip_supplemental": {
     "note": "Same Receiver; .NET\u2192.NET Caller proves inmemory\u2194remote config flip works when Hypertube loads same-runtime. Not a substitute for Node inmemory (blocked).",

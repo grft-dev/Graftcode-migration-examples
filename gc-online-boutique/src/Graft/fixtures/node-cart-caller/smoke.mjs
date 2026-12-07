@@ -4,8 +4,12 @@
  * Usage: node smoke.mjs [remote|inmemory]
  *
  * Install the Graft first (Vision / gg stdout), e.g.:
- *   npm install --registry https://grft.dev/<id>__free @graft/nuget-onlineboutique.graft.cartreceiver_<hash>@1.0.0
+ *   npm install --registry https://grft.dev/<id>__graftcode @graft/nuget-onlineboutique.graft.cartreceiver_<hash>@1.0.0
  * Optional: GRAFT_NPM_PACKAGE=@graft/...
+ *
+ * inmemory (cross-runtime .NET DLL) also needs Hypertube activation:
+ *   export HYPERTUBE_KEY=…   # NOT the Portal Project Key
+ * Docs: https://docs.graftcode.com/troubleshooting/in-memory-hypertube-exceptions
  */
 import path from "node:path";
 import { createRequire } from "node:module";

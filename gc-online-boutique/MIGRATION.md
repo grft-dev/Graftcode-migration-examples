@@ -13,7 +13,7 @@
 - Go Boutique services (frontend, checkout, catalog, shipping, …).
 - Replacing browser/public HTTP (Boutique frontend stays as upstream designs it).
 - Claiming full Online Boutique rewrite.
-- Node `host=inmemory` loading the .NET DLL — **attempted; failed** (Hypertube activation key). Documented as pair/runtime gap for this environment.
+- Node `host=inmemory` loading the .NET DLL — **attempted; failed** without `HYPERTUBE_KEY`. Re-tested with Portal Project Key + stable `…__graftcode` registry: **remote OK**; inmemory still activation-rejected. Docs: Project Key ≠ Hypertube license.
 - Dual-path deletion of gRPC (Graft path is **additive**).
 - Streaming / duplex.
 
@@ -44,6 +44,6 @@ Public Graft methods use `string` / `int` / `bool` only. Cart contents return as
 See [benchmarks/SPEED.md](./benchmarks/SPEED.md) and `topology-flip.json`.
 
 - **Node Caller:** config-only host flip between two local Gateways (`:9080` → `:9180`): **~0.143 s**, **0 files / 0 LOC**.
-- **Node inmemory:** failed (Hypertube activation).
+- **Node inmemory:** failed — needs `HYPERTUBE_KEY` (Project Key re-test did not unlock it).
 - **gRPC control flip:** N/A as config-only — needs client target + host deploy (cold start of control host ~0.78 s measured separately).
 - **Supplemental:** .NET Graft Caller inmemory↔remote on the same Receiver succeeds (config-only); proves Receiver loads in-process when Caller runtime matches.

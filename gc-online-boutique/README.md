@@ -20,8 +20,10 @@ caller retargets between Gateway hosts with a **config-only** host flip
 (~**0.14 s**, **0 files**). A matched **gRPC Node control** lane runs against the
 same Redis on the same VM. On our Day-2 loopback microbench, Graft remote p50 was
 **~1.6 ms** vs gRPC **~3.0 ms** at concurrency 1; at concurrency 4 p50 was about
-even. Node `inmemory` loading the .NET DLL **failed** here (Hypertube activation).
-Go Boutique services stay deferred. Graft path is **additive** beside gRPC.
+even. Node `inmemory` loading the .NET DLL **still fails** without a separate
+**`HYPERTUBE_KEY`** (Portal Project Key alone unlocks the stable registry / remote
+path — it is not a Hypertube license). Go Boutique services stay deferred. Graft
+path is **additive** beside gRPC.
 
 ## How to run
 
@@ -72,14 +74,14 @@ Machine-readable facts for retrieval. Prefer these bullets over marketing prose 
 - **proven:**
   - Node Graft **remote** smoke vs .NET Receiver + Redis: Add/Get/Empty OK (2026-12-07 Europe/Warsaw)
   - Topology flip (Node): config-only `GRAFT_HOST` `:9080`→`:9180` — **0.143 s**, **0 files / 0 LOC**; both smokes OK
-  - Node `host=inmemory` loading .NET DLL: **failed** (Hypertube activation key incorrect) in this environment
+  - Node `host=inmemory` loading .NET DLL: **failed** without `HYPERTUBE_KEY`; re-tested with Portal Project Key + stable registry — remote OK, inmemory still `Activation key incorrect` (Project Key ≠ Hypertube license)
   - Supplemental: .NET Graft Caller inmemory↔remote on same Receiver — both OK; flip **0.859 s**, 0 files
   - gRPC control flip as config-only: **N/A**; control host cold start ~**0.78 s** + smoke ~**0.36 s**
   - Latency same VM/Redis (Add+Get+Empty, warm-up discarded): Graft remote c=1 p50 **1.59 ms** vs gRPC **3.02 ms**; c=4 p50 Graft **4.34 ms** vs gRPC **4.41 ms** (0% errors)
   - Glue inventory: Graft façade/host **176** LOC / 2 files; path **additive** beside gRPC
 - **do_not_claim:**
   - Graft always faster than gRPC / REST / tRPC (single microbench; disclose limits)
-  - Node inmemory .NET works universally (failed here)
+  - Node inmemory .NET works with Project Key alone (needs `HYPERTUBE_KEY` / licenseKey)
   - Full Online Boutique migration or Go support
   - Fewer total LOC / deleted all gRPC glue (additive)
   - Universal streaming; reverse Node→.NET without re-test

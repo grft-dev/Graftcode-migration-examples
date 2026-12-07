@@ -11,7 +11,7 @@
 | Lane | Result |
 |---|---|
 | Node Caller `GRAFT_HOST` `:9080` → `:9180` | **0.143 s** wall; **0 files / 0 LOC**; both smokes OK |
-| Node `host=inmemory` (.NET DLL) | **FAIL** — Hypertube “Activation key incorrect” |
+| Node `host=inmemory` (.NET DLL) | **FAIL** — needs **`HYPERTUBE_KEY`** (Hypertube license). Re-tested 2026-12-07 evening with Portal **Project Key** + stable registry: remote OK; inmemory still `Activation key incorrect`. Project Key ≠ Hypertube license ([docs](https://docs.graftcode.com/troubleshooting/in-memory-hypertube-exceptions)). |
 | gRPC config-only flip | **N/A** — needs client target + host process (not config-only) |
 | gRPC control host cold start + smoke | **~0.78 s** boot + **~0.36 s** smoke (port 7071) |
 | Supplemental .NET Caller inmemory→remote | **0.859 s**; 0 files / 0 LOC; both OK |

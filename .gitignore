@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
+*.suo
+
+# Build
+**/bin/
+**/obj/
+**/publish/
+*.dll
+*.pdb
+*.exe
+!**/packages/**/*.dll
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+**/graftcode-config.*
+**/GC_PROJECT_KEY*
+**/GRAFTCODE_PROJECT_KEY*

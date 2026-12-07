@@ -1,0 +1,30 @@
+# Integration glue include lists for Payments week-1 (physical LOC via `wc -l`)
+# Measured 2026-12-04 Europe/Warsaw against upstream SHA 91c8ef24 + local Graft scaffold.
+# Rule: controllers / request DTOs / DI wiring / Graft façade / Graft caller config — exclude domain handlers.
+
+## A. Full Payments REST API module (context; public HTTP retained)
+src/API/CompanyName.MyMeetings.API/Modules/Payments/**/*.cs
+# wc -l => 380 LOC / 17 files
+
+## B. Week-1 scoped REST baseline (BuySubscription + MarkMeetingFeePaymentAsPaid call path)
+src/API/CompanyName.MyMeetings.API/Modules/Payments/Subscriptions/BuySubscriptionRequest.cs
+src/API/CompanyName.MyMeetings.API/Modules/Payments/Subscriptions/SubscriptionsController.cs
+src/API/CompanyName.MyMeetings.API/Modules/Payments/MeetingFees/MeetingFeePaymentsController.cs
+src/API/CompanyName.MyMeetings.API/Modules/Payments/PaymentsAutofacModule.cs
+# wc -l => 118 LOC / 4 files
+# Note: SubscriptionsController also contains RenewSubscription; MeetingFeePaymentsController also CreateMeetingFeePayment.
+
+## C. Graft call-surface (controlled caller path)
+src/Graft/PaymentsReceiver/PaymentsReceiverFacade.cs
+src/Graft/fixtures/payments-caller/Program.cs
+# wc -l => 147 LOC / 2 files
+
+## D. Graft Gateway host bootstrap (no REST analogue; required to run Receiver under gg)
+src/Graft/PaymentsReceiver/PaymentsModuleHost.cs
+src/Graft/PaymentsReceiver/GraftExecutionContext.cs
+# wc -l => 195 LOC / 2 files
+
+## Excluded (not integration glue)
+- Modules/Payments/Domain/**, Application/** handlers, Infrastructure/PaymentsStartup (pre-existing)
+- IEventsBus handlers
+- Generated NuGet Graft package (codegen artifact; regenerate via gg Vision install)

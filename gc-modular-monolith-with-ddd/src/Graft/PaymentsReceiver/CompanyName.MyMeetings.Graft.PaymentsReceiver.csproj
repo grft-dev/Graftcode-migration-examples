@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CompanyName.MyMeetings.Graft.PaymentsReceiver</RootNamespace>
+    <!-- Scaffold outside StyleCop / warning-as-error house rules for early Graft surface -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <NoWarn>$(NoWarn);SA0001;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Force copy: Gateway netcore host is not AspNetCore shared FX -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Payments\Infrastructure\CompanyName.MyMeetings.Modules.Payments.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <!-- Avoid StyleCop from Directory.Packages.props for this scaffold -->
+  <ItemGroup>
+    <PackageReference Remove="StyleCop.Analyzers" />
+  </ItemGroup>
+
+  <!-- Gateway's .NET host does not apply RID asset probing; promote unix SqlClient impl to output root. -->
+  <Target Name="PromoteUnixSqlClient" AfterTargets="Publish">
+    <Copy
+      SourceFiles="$(PublishDir)runtimes/unix/lib/netcoreapp2.1/System.Data.SqlClient.dll"
+      DestinationFiles="$(PublishDir)System.Data.SqlClient.dll"
+      Condition="Exists('$(PublishDir)runtimes/unix/lib/netcoreapp2.1/System.Data.SqlClient.dll')"
+      OverwriteReadOnlyFiles="true" />
+    <Copy
+      SourceFiles="$(PublishDir)runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll"
+      DestinationFiles="$(PublishDir)Microsoft.Data.SqlClient.dll"
+      Condition="Exists('$(PublishDir)runtimes/unix/lib/net6.0/Microsoft.Data.SqlClient.dll')"
+      OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>

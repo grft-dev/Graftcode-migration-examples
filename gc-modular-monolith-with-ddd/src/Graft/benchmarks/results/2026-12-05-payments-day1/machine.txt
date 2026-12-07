@@ -1,0 +1,19 @@
+date_utc=2026-12-05T13:47:37Z
+date_warsaw=2026-12-05T14:47:37+0100
+Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 16:05:40 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Xeon(R) Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+NUMA node0 CPU(s):                       0-3
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        12Gi       296Mi       283Mi       3.0Gi       2.7Gi
+Swap:             0B          0B          0B
+dotnet=8.0.428
+gg=Gateway 1.5.2
+sql=docker mymeetingsdb 127.0.0.1:1445
+os=Ubuntu 24.04
+note=Cursor cloud VM; noisy-neighbor risk disclosed

@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-05T13:47:22.0125467Z",
+  "lane": "direct",
+  "warmup": 2,
+  "iterations": 3,
+  "concurrency": 1,
+  "payload": {
+    "subscriptionTypeCode": "Month",
+    "countryCode": "PL",
+    "value": 60,
+    "currency": "PLN",
+    "feeValue": 100
+  },
+  "client": {
+    "pid": 11255,
+    "workingSetBytes": 106983424,
+    "privateMemoryBytes": 153944064,
+    "peakWorkingSetBytes": 106983424,
+    "totalProcessorTimeMs": 580
+  },
+  "ops": {
+    "BuySubscription": {
+      "Count": 3,
+      "Errors": 0,
+      "errorRate": 0,
+      "meanMs": 6.714,
+      "p50Ms": 7.001,
+      "p90Ms": 7.001,
+      "p99Ms": 7.001,
+      "minMs": 6.139,
+      "maxMs": 7.001,
+      "samplesMs": [
+        6.1393,
+        7.0006,
+        7.0013
+      ]
+    }
+  }
+}

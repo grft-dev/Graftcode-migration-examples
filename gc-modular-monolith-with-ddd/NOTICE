@@ -1,0 +1,22 @@
+Graftcode migration showcase: gc-modular-monolith-with-ddd
+==========================================================
+
+This repository folder includes code derived from:
+
+  Project: Modular Monolith with DDD (MyMeetings)
+  URL:     https://github.com/kgrzybek/modular-monolith-with-ddd
+  Commit:  91c8ef24b4cb6ef558c95d8267fa07d68c7059f8
+  Date:    2024-04-20
+  License: MIT (see ./LICENSE)
+  Copyright (c) 2019 Kamil Grzybek
+
+Upstream LICENSE text is preserved in ./LICENSE.
+
+---
+
+Graftcode-authored additions (Graft Payments Receiver/Caller, Gateway launcher,
+benchmark harness, migration documentation under this folder) are Copyright (c)
+Graftcode contributors and provided under the same MIT license as this tree
+unless a file says otherwise.
+
+Not affiliated with the upstream authors. This is an independent demonstration.

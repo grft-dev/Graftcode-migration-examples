@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-05T13:47:25.1022214Z",
+  "lane": "graft-remote",
+  "warmup": 2,
+  "iterations": 3,
+  "concurrency": 1,
+  "payload": {
+    "subscriptionTypeCode": "Month",
+    "countryCode": "PL",
+    "value": 60,
+    "currency": "PLN",
+    "feeValue": 100
+  },
+  "client": {
+    "pid": 11334,
+    "workingSetBytes": 65581056,
+    "privateMemoryBytes": 125706240,
+    "peakWorkingSetBytes": 65581056,
+    "totalProcessorTimeMs": 160
+  },
+  "ops": {
+    "BuySubscription": {
+      "Count": 3,
+      "Errors": 0,
+      "errorRate": 0,
+      "meanMs": 6.217,
+      "p50Ms": 6.392,
+      "p90Ms": 6.412,
+      "p99Ms": 6.416,
+      "minMs": 5.843,
+      "maxMs": 6.417,
+      "samplesMs": [
+        5.843,
+        6.3923,
+        6.4165
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "when": "2026-12-07T15:23:54Z",
+  "timezone_note": "wall times local to agent VM; stamp is UTC",
+  "primary_pair": ".NET Receiver \u2192 Node Caller",
+  "node_gateway_host_flip": {
+    "protocol": "Config-only GRAFT_HOST flip between two local Gateway hosts (A=ws://127.0.0.1:9080/ws, B=ws://127.0.0.1:9180/ws). Same Receiver DLL + Redis. Models modular-host retarget without call-site rewrite.",
+    "modeA": {
+      "host": "ws://127.0.0.1:9080/ws",
+      "ok": true,
+      "wallMs": 135,
+      "stdout_tail": " and parameters {\"runtime\":3,\"connectionData\":{\"_headers\":{},\"_hostname\":\"ws://127.0.0.1:9080/ws\",\"_connectionType\":2,\"_responseTimeoutInSeconds\":180},\"isStateless\":true,\"plugins\":\"\",\"modules\":\"\"}\nPing => true\nAddItem => true\nGetCartJson => {\"userId\":\"smoke-1796657030138\",\"items\":[{\"productId\":\"OLJCESPC7Z\",\"quantity\":2}]}\nGetItemCount => 2\nEmptyCart => true\nGetItemCount(after empty) => 0\nSMOKE OK\n"
+    },
+    "flip": {
+      "wallMs": 143,
+      "wallSec": 0.143,
+      "filesTouched": 0,
+      "locTouched": 0,
+      "knob": "GRAFT_HOST / GraftConfig.host"
+    },
+    "modeB": {
+      "host": "ws://127.0.0.1:9180/ws",
+      "ok": true,
+      "wallMs": 143,
+      "stdout_tail": " and parameters {\"runtime\":3,\"connectionData\":{\"_headers\":{},\"_hostname\":\"ws://127.0.0.1:9180/ws\",\"_connectionType\":2,\"_responseTimeoutInSeconds\":180},\"isStateless\":true,\"plugins\":\"\",\"modules\":\"\"}\nPing => true\nAddItem => true\nGetCartJson => {\"userId\":\"smoke-1796657030279\",\"items\":[{\"productId\":\"OLJCESPC7Z\",\"quantity\":2}]}\nGetItemCount => 2\nEmptyCart => true\nGetItemCount(after empty) => 0\nSMOKE OK\n"
+    }
+  },
+  "node_inmemory_attempt": {
+    "ok": false,
+    "wallMs": 2295,
+    "error_excerpt": "tcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/node_modules/hypertube-nodejs-sdk/lib/core/interpreter/Interpreter.js:55:20)\n    at async #executeAsync (file:///agent/repos/Graftcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/node_modules/hypertube-nodejs-sdk/lib/sdk/InvocationContext.js:224:37)\n    at async main (file:///agent/repos/Graftcode-migration-examples/gc-online-boutique/src/Graft/fixtures/node-cart-caller/smoke.mjs:48:26)\n"
+  },
+  "dotnet_caller_inmemory_remote_flip_supplemental": {
+    "note": "Same Receiver; .NET\u2192.NET Caller proves inmemory\u2194remote config flip works when Hypertube loads same-runtime. Not a substitute for Node inmemory (blocked).",
+    "modeA_inmemory": {
+      "mode": "inmemory",
+      "ok": true,
+      "wallMs": 987
+    },
+    "flip": {
+      "wallMs": 859,
+      "wallSec": 0.859,
+      "filesTouched": 0,
+      "locTouched": 0
+    },
+    "modeB_remote": {
+      "mode": "remote",
+      "ok": true,
+      "wallMs": 859
+    }
+  },
+  "grpc_control_flip": {
+    "status": "N/A \u2014 requires code/DI/deploy change (not config-only)",
+    "wouldTouch": [
+      "gRPC client target address",
+      "host process deploy",
+      "Kestrel HTTP/2 endpoint",
+      "proto stubs if contract changes"
+    ],
+    "coldStartSee": "grpc-control-coldstart.json"
+  }
+}

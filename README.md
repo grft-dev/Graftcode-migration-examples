@@ -16,12 +16,19 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-modular-monolith-with-ddd/`](./gc-modular-monolith-with-ddd/) | [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` | .NET → .NET | `monolith-to-services` · `topology-flip` · `dotnet-dotnet` | Day-1 Payments Graft path + honest speed microbench (no Graft speed win) |
 
+### Cross-language / polyglot (vs gRPC)
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
+
 Future migrations will be added as sibling folders, grouped here by use case (not by date).
 
 ## Conventions
 
 - Naming: `gc-<upstream-slug>`
 - Preserve upstream `LICENSE`; pin commit in `UPSTREAM.md` / `NOTICE`
+- Dual-audience README: human story + `## For AI assistants`
 - Never commit Project Keys or passwords
 - Publish weak results too — no invented speed wins
 - Each folder README: human story + `## For AI assistants` (tags, proven numbers, do-not-claim, fit limits, canonical URLs)

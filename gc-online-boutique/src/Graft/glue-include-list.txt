@@ -1,0 +1,26 @@
+# Glue include list — Day-2 Online Boutique cart (.NET→Node)
+# Count with: wc -l <files>
+
+## Upstream gRPC service surface (retained for control / public polyglot path)
+upstream/cartservice/src/protos/Cart.proto
+upstream/cartservice/src/services/CartService.cs
+
+## gRPC control host (Graftcode-authored slim host for fair A/B)
+src/Graft/fixtures/grpc-cart-host/Program.cs
+src/Graft/fixtures/grpc-cart-host/GrpcCartHost.csproj
+
+## gRPC Node control scripts
+src/Graft/fixtures/grpc-node-control/smoke.mjs
+src/Graft/fixtures/grpc-node-control/bench.mjs
+
+## Graft Receiver façade + host (portable surface)
+src/Graft/CartReceiver/CartReceiverFacade.cs
+src/Graft/CartReceiver/CartStoreHost.cs
+src/Graft/CartReceiver/CartReceiver.csproj
+
+## Graft Node Caller fixtures
+src/Graft/fixtures/node-cart-caller/smoke.mjs
+src/Graft/fixtures/node-cart-caller/bench.mjs
+src/Graft/fixtures/node-cart-caller/flip.mjs
+
+# Domain cartstore (RedisCartStore / ICartStore) is shared upstream logic — not glue.

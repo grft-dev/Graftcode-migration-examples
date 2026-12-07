@@ -1,0 +1,7 @@
+{
+  "grpcHostColdStartMs": 776,
+  "grpcSmokeAfterStartMs": 357,
+  "grpcReady": true,
+  "grpcSmokeOk": true,
+  "log_tail": "GrpcCartHost: Redis at 127.0.0.1:6379\nGrpcCartHost listening on :7071 (h2c)\n"
+}

@@ -1,0 +1,3 @@
+# Free feed URL churns every Gateway restart without Project Key.
+# Copy to .npmrc after reading the npm install line from Vision / gg stdout.
+@graft:registry=https://grft.dev/<registry-id>__free

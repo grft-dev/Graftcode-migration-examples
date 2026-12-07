@@ -1,0 +1,20 @@
+Graftcode migration showcase: gc-online-boutique
+===============================================
+
+This repository folder includes code derived from:
+
+  Project: Online Boutique / microservices-demo
+  URL:     https://github.com/GoogleCloudPlatform/microservices-demo
+  Commit:  c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712
+  Date:    2026-10-27
+  License: Apache-2.0 (see ./LICENSE)
+
+Upstream copyright notices in copied sources (cartservice cartstore, Cart.proto,
+CartService.cs, and related files under ./upstream/) are preserved in those files.
+
+---
+
+Graftcode-authored additions (CartReceiver façade/host, Node caller fixtures,
+gRPC control host/scripts, benchmarks harness, catalog documentation) are
+Copyright (c) Graftcode contributors and provided under Apache-2.0 unless a
+file says otherwise.

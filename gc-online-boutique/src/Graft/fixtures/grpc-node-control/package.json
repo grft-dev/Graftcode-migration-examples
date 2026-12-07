@@ -1,0 +1,11 @@
+{
+  "name": "gc-online-boutique-grpc-node-control",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "gRPC Node control lane against upstream cartservice (fair A/B vs Graft)",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.6",
+    "@grpc/proto-loader": "^0.7.13"
+  }
+}

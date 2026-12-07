@@ -1,0 +1,23 @@
+{
+  "upstream_grpc_service_surface": {
+    "files": 2,
+    "loc": 101
+  },
+  "grpc_control_host_bootstrap": {
+    "files": 2,
+    "loc": 61
+  },
+  "grpc_node_caller_scripts": {
+    "files": 2,
+    "loc": 168
+  },
+  "graft_receiver_facade_host": {
+    "files": 2,
+    "loc": 176
+  },
+  "graft_node_caller_scripts": {
+    "files": 3,
+    "loc": 305
+  },
+  "notes": "Domain RedisCartStore/ICartStore excluded (shared upstream). Graft path additive beside gRPC control."
+}

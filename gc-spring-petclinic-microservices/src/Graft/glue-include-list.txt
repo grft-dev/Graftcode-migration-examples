@@ -1,0 +1,11 @@
+# Glue include list — Day-3 spring-petclinic-microservices (surgical)
+# Count with: wc -l $(cat glue-include-list.txt)
+
+# Graft Receivers (portable façades + in-memory domain stores)
+customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersReceiverFacade.java
+customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersStore.java
+visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsReceiverFacade.java
+visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsStore.java
+
+# REST control host (fair A/B — same façades over JDK HttpServer)
+fixtures/rest-control/src/main/java/petclinic/graft/rest/RestControlHost.java

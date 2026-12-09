@@ -1,0 +1,28 @@
+{
+  "bucket": "graft-receivers-plus-rest-control",
+  "files": 5,
+  "loc": 514,
+  "entries": [
+    {
+      "file": "customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersReceiverFacade.java",
+      "loc": 96
+    },
+    {
+      "file": "customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersStore.java",
+      "loc": 109
+    },
+    {
+      "file": "visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsReceiverFacade.java",
+      "loc": 108
+    },
+    {
+      "file": "visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsStore.java",
+      "loc": 56
+    },
+    {
+      "file": "fixtures/rest-control/src/main/java/petclinic/graft/rest/RestControlHost.java",
+      "loc": 145
+    }
+  ],
+  "note": "Additive Graft path; domain stores are showcase in-memory (not full Spring Data JPA)."
+}

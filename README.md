@@ -22,6 +22,12 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
 
+### Spring Cloud / Feign-style REST
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-spring-petclinic-microservices/`](./gc-spring-petclinic-microservices/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers↔visits surgical) | Java/JVM → Java/JVM | `spring-cloud` · `topology-flip` · `feign-rest` · `java-java` | Day-3/Dec-8 catch-up: timed flips + REST A/B (REST faster on loopback) |
+
 ### vs tRPC / same-TS
 
 | Folder | Upstream | Language pair | Tags | Status |

@@ -1,0 +1,6 @@
+{
+  "facade_host_files": 3,
+  "facade_host_loc": 95,
+  "note": "Additive Graft path; shared PostStore not counted as glue removed. Upstream post router retained as dual-path reference.",
+  "upstream_post_router_loc": 34
+}

@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-09T11:30:18.231Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16004,
+    "node": "v22.23.5"
+  },
+  "host": "ws://127.0.0.1:9080/ws",
+  "lane": "graft-remote",
+  "concurrency": 1,
+  "iterations": 100,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 84,
+  "p50": 0.652,
+  "p95": 1.606,
+  "p99": 2.373,
+  "mean": 0.836
+}

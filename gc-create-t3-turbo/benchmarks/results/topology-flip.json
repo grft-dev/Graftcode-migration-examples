@@ -1,0 +1,45 @@
+{
+  "when": "2026-12-09T11:30:22.057Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "cpus": 4,
+    "totalMemMb": 16004
+  },
+  "modeA": {
+    "ok": true,
+    "wallMs": 96,
+    "note": "inmemory Node Receiver from Node Caller (same-language Hypertube)"
+  },
+  "flip": {
+    "wallMs": 95,
+    "wallSec": 0.095,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Fresh Node process with GraftConfig.host=ws://… only (no source edits)."
+  },
+  "reverse": {
+    "wallMs": 81,
+    "wallSec": 0.081,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "hostRetarget": {
+    "wallMs": 105,
+    "wallSec": 0.105,
+    "from": "ws://127.0.0.1:9080/ws",
+    "to": "ws://127.0.0.1:9180/ws",
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "trpcControl": {
+    "status": "Config-only in-process↔remote flip N/A for tRPC — needs new HTTP host / client base URL / AppHost wiring (see MIGRATION.md)."
+  }
+}

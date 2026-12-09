@@ -26,3 +26,10 @@ Thumbs.db
 **/graftcode-config.*
 **/GC_PROJECT_KEY*
 **/GRAFTCODE_PROJECT_KEY*
+
+# Node / Graft runtime
+**/node_modules/
+**/hypertube.lic
+**/.npmrc
+!**/.npmrc.example
+**/package-lock.json

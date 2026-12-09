@@ -25,16 +25,10 @@
     }
   },
   "node_inmemory_attempt": {
-    "ok": false,
-    "wallMs": 2295,
-    "error_excerpt": "Hypertube license data is invalid… ERROR:Activation key incorrect",
-    "retest_2026_12_07_evening_europe_warsaw": {
-      "credentials": "GRAFTCODE_PROJECT_KEY + GRAFTCODE_REGISTRY_URL from Project store secrets (not committed)",
-      "remote_smoke": "OK",
-      "inmemory_without_hypertube_key": "FAIL Activation key incorrect",
-      "inmemory_with_project_key_as_HYPERTUBE_KEY": "FAIL Activation key incorrect",
-      "conclusion": "Project Key ≠ Hypertube license; need real HYPERTUBE_KEY / hypertube.lic / licenseKey"
-    }
+    "ok": true,
+    "closed_on": "2026-12-09T11:21:30Z",
+    "note": "Activated with docs quick-start sample HYPERTUBE_KEY (not Portal Project Key). Wrote gitignored hypertube.lic; License file valid.",
+    "smoke_ok": true
   },
   "dotnet_caller_inmemory_remote_flip_supplemental": {
     "note": "Same Receiver; .NET\u2192.NET Caller proves inmemory\u2194remote config flip works when Hypertube loads same-runtime. Not a substitute for Node inmemory (blocked).",
@@ -64,5 +58,47 @@
       "proto stubs if contract changes"
     ],
     "coldStartSee": "grpc-control-coldstart.json"
+  },
+  "node_inmemory_remote_flip": {
+    "when": "2026-12-09T11:21:30.095Z",
+    "machine": {
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.5",
+      "cpus": 4,
+      "totalMemMb": 16003
+    },
+    "modeA_inmemory": {
+      "ok": true,
+      "wallMs": 1065,
+      "note": "inmemory .NET DLL from Node Caller process (cross-lang Hypertube)"
+    },
+    "flip": {
+      "wallMs": 101,
+      "wallSec": 0.101,
+      "filesTouched": 0,
+      "locTouched": 0,
+      "method": "Fresh Node process with GraftConfig.Host=ws://\u2026 only (no source edits). Stopwatch from flip decision through remote smoke OK."
+    },
+    "modeB_remote": {
+      "ok": true,
+      "host": "ws://127.0.0.1:9080/ws"
+    },
+    "reverse_remote_to_inmemory": {
+      "modeA_remote": {
+        "ok": true,
+        "wallMs": 110
+      },
+      "flip": {
+        "wallMs": 1074,
+        "wallSec": 1.074,
+        "filesTouched": 0,
+        "locTouched": 0
+      },
+      "modeB_inmemory": {
+        "ok": true,
+        "wallMs": 1074
+      }
+    }
   }
 }

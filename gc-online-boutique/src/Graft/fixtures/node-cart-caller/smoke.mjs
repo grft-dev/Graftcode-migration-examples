@@ -8,7 +8,8 @@
  * Optional: GRAFT_NPM_PACKAGE=@graft/...
  *
  * inmemory (cross-runtime .NET DLL) also needs Hypertube activation:
- *   export HYPERTUBE_KEY=…   # NOT the Portal Project Key
+ *   export HYPERTUBE_KEY=…   # docs quick-start sample SDK key — NOT Portal Project Key
+ * First successful activate writes ./hypertube.lic (gitignored); reuse that file later.
  * Docs: https://docs.graftcode.com/troubleshooting/in-memory-hypertube-exceptions
  */
 import path from "node:path";

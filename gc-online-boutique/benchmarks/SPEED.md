@@ -1,6 +1,6 @@
 # Speed & topology proof — Day-2 cart (.NET → Node)
 
-**When:** 2026-12-07 (Europe/Warsaw)  
+**When:** 2026-12-07 (Europe/Warsaw); **inmemory closed 2026-12-09**  
 **Machine:** Linux x64, 4× Xeon, ~16 GB RAM (see `src/Graft/benchmarks/results/2026-12-07-cart-day2/machine.txt`)  
 **Gateway:** Graftcode `gg` 1.5.2  
 **Redis:** `127.0.0.1:6379`  
@@ -11,12 +11,14 @@
 | Lane | Result |
 |---|---|
 | Node Caller `GRAFT_HOST` `:9080` → `:9180` | **0.143 s** wall; **0 files / 0 LOC**; both smokes OK |
-| Node `host=inmemory` (.NET DLL) | **FAIL** — needs **`HYPERTUBE_KEY`** (Hypertube license). Re-tested 2026-12-07 evening with Portal **Project Key** + stable registry: remote OK; inmemory still `Activation key incorrect`. Project Key ≠ Hypertube license ([docs](https://docs.graftcode.com/troubleshooting/in-memory-hypertube-exceptions)). |
+| Node `host=inmemory` (.NET DLL) | **OK** (2026-12-09) — activate with docs **quick-start sample** `HYPERTUBE_KEY` (not Portal Project Key); writes gitignored `hypertube.lic` |
+| Node inmemory → remote flip | **0.101 s** wall; **0 files / 0 LOC**; both smokes OK |
+| Node remote → inmemory (reverse) | **1.074 s** wall (includes Hypertube/.NET cold bootstrap); 0 files |
 | gRPC config-only flip | **N/A** — needs client target + host process (not config-only) |
 | gRPC control host cold start + smoke | **~0.78 s** boot + **~0.36 s** smoke (port 7071) |
 | Supplemental .NET Caller inmemory→remote | **0.859 s**; 0 files / 0 LOC; both OK |
 
-Raw: [`../src/Graft/benchmarks/results/2026-12-07-cart-day2/topology-flip.json`](../src/Graft/benchmarks/results/2026-12-07-cart-day2/topology-flip.json)
+Raw: [`../src/Graft/benchmarks/results/2026-12-07-cart-day2/topology-flip.json`](../src/Graft/benchmarks/results/2026-12-07-cart-day2/topology-flip.json) · [`../src/Graft/benchmarks/results/2026-12-09-cart-inmemory/`](../src/Graft/benchmarks/results/2026-12-09-cart-inmemory/)
 
 ## Latency microbench (same VM / Redis)
 

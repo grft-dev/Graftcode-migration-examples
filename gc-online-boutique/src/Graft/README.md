@@ -31,5 +31,6 @@ GraftConfig.module = "onlineboutique.graft.cartreceiver";
 GraftConfig.stateless = true;
 ```
 
-Node `host=inmemory` with the .NET DLL failed in Day-2 without `HYPERTUBE_KEY`
-(Portal Project Key alone is not a Hypertube license) — see SPEED.md.
+Node `host=inmemory` with the .NET DLL works after Hypertube activation via the
+docs quick-start sample `HYPERTUBE_KEY` (writes gitignored `hypertube.lic`).
+Portal Project Key alone is not a Hypertube license — see SPEED.md.

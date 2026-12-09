@@ -7,3 +7,5 @@
 *.suo
 .DS_Store
 _HypertubeNativeErrorLogger_*.txt
+**/hypertube.lic
+**/graftcode-config.json

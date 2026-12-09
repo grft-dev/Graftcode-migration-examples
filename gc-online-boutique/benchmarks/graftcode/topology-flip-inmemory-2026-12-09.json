@@ -1,0 +1,29 @@
+{
+  "when": "2026-12-09T11:21:30.095Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "cpus": 4,
+    "totalMemMb": 16003
+  },
+  "modeA": {
+    "ok": true,
+    "wallMs": 1065,
+    "note": "inmemory .NET DLL from Node Caller process (cross-lang Hypertube)"
+  },
+  "flip": {
+    "wallMs": 101,
+    "wallSec": 0.101,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Fresh Node process with GraftConfig.Host=ws://\u2026 only (no source edits). Stopwatch from flip decision through remote smoke OK."
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "grpcControl": {
+    "status": "see benchmarks/FLIP.md"
+  }
+}

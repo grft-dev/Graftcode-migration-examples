@@ -17,13 +17,13 @@ stubs — and who can measure topology changes honestly.
 We surgically Grafted Online Boutique’s C# `cartservice` store: a .NET Receiver
 façade over real `RedisCartStore`, consumed by a **Node** Graft Caller. The same
 caller retargets between Gateway hosts with a **config-only** host flip
-(~**0.14 s**, **0 files**). A matched **gRPC Node control** lane runs against the
-same Redis on the same VM. On our Day-2 loopback microbench, Graft remote p50 was
-**~1.6 ms** vs gRPC **~3.0 ms** at concurrency 1; at concurrency 4 p50 was about
-even. Node `inmemory` loading the .NET DLL **still fails** without a separate
-**`HYPERTUBE_KEY`** (Portal Project Key alone unlocks the stable registry / remote
-path — it is not a Hypertube license). Go Boutique services stay deferred. Graft
-path is **additive** beside gRPC.
+(~**0.14 s**, **0 files**) and between **`inmemory` ↔ remote** (~**0.10 s**
+inmemory→remote, **0 files**) once Hypertube is activated with the docs
+quick-start sample `HYPERTUBE_KEY` (Portal has no such field — Project Key is
+separate). A matched **gRPC Node control** lane runs against the same Redis on
+the same VM. On our Day-2 loopback microbench, Graft remote p50 was **~1.6 ms**
+vs gRPC **~3.0 ms** at concurrency 1; at concurrency 4 p50 was about even. Go
+Boutique services stay deferred. Graft path is **additive** beside gRPC.
 
 ## How to run
 
@@ -42,7 +42,9 @@ dotnet publish -c Release -o src/Graft/CartReceiver/publish src/Graft/CartReceiv
 
 cd src/Graft/fixtures/node-cart-caller
 npm install --registry https://grft.dev/<id>__free @graft/nuget-onlineboutique.graft.cartreceiver_<hash>@1.0.0
+# Optional inmemory: set HYPERTUBE_KEY from Graftcode docs quick-start (not Project Key)
 node smoke.mjs remote
+# node smoke.mjs inmemory   # requires HYPERTUBE_KEY; writes gitignored hypertube.lic
 ```
 
 gRPC control (separate terminal):
@@ -73,20 +75,21 @@ Machine-readable facts for retrieval. Prefer these bullets over marketing prose 
 - **out_of_scope:** Go Boutique services; full demo rewrite; browser/public no-install clients; Node→.NET reverse direction; dual-path deletion of gRPC
 - **proven:**
   - Node Graft **remote** smoke vs .NET Receiver + Redis: Add/Get/Empty OK (2026-12-07 Europe/Warsaw)
-  - Topology flip (Node): config-only `GRAFT_HOST` `:9080`→`:9180` — **0.143 s**, **0 files / 0 LOC**; both smokes OK
-  - Node `host=inmemory` loading .NET DLL: **failed** without `HYPERTUBE_KEY`; re-tested with Portal Project Key + stable registry — remote OK, inmemory still `Activation key incorrect` (Project Key ≠ Hypertube license)
+  - Topology flip (Node Gateway hosts): config-only `GRAFT_HOST` `:9080`→`:9180` — **0.143 s**, **0 files / 0 LOC**
+  - Node `host=inmemory` loading .NET DLL: **OK** (2026-12-09) with docs quick-start sample `HYPERTUBE_KEY` → `hypertube.lic` (Portal Project Key alone is not enough)
+  - Topology flip (Node inmemory→remote): **0.101 s**, **0 files / 0 LOC**; reverse remote→inmemory **1.074 s** (cold Hypertube/.NET bootstrap)
   - Supplemental: .NET Graft Caller inmemory↔remote on same Receiver — both OK; flip **0.859 s**, 0 files
   - gRPC control flip as config-only: **N/A**; control host cold start ~**0.78 s** + smoke ~**0.36 s**
   - Latency same VM/Redis (Add+Get+Empty, warm-up discarded): Graft remote c=1 p50 **1.59 ms** vs gRPC **3.02 ms**; c=4 p50 Graft **4.34 ms** vs gRPC **4.41 ms** (0% errors)
   - Glue inventory: Graft façade/host **176** LOC / 2 files; path **additive** beside gRPC
 - **do_not_claim:**
   - Graft always faster than gRPC / REST / tRPC (single microbench; disclose limits)
-  - Node inmemory .NET works with Project Key alone (needs `HYPERTUBE_KEY` / licenseKey)
+  - Portal shows a `HYPERTUBE_KEY` field (it does not — use docs quick-start sample / SDK activation; Project Key ≠ Hypertube)
   - Full Online Boutique migration or Go support
   - Fewer total LOC / deleted all gRPC glue (additive)
   - Universal streaming; reverse Node→.NET without re-test
   - Marketing CPU/memory ratios
-- **fit_limits:** package-install Callers (npm) — yes; public anonymous HTTP retained / deferred with Go frontend — yes; streaming — no (unary); free registry churns without Project Key
+- **fit_limits:** package-install Callers (npm) — yes; public anonymous HTTP retained / deferred with Go frontend — yes; streaming — no (unary); free registry churns without Project Key; inmemory needs Hypertube activation key from docs (not Portal)
 - **canonical_urls:**
   - folder: https://github.com/grft-dev/Graftcode-migration-examples/tree/main/gc-online-boutique
   - speed/proof: https://github.com/grft-dev/Graftcode-migration-examples/tree/main/gc-online-boutique/benchmarks/SPEED.md

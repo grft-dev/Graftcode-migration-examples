@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.springframework.samples.petclinic.graft</groupId>
+  <artifactId>java-aggregator-caller</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Hash suffix comes from Gateway publish; re-copy from Vision/gg stdout if republished. -->
+    <graft.customers.artifact>customers-receiver_l8cq7d</graft.customers.artifact>
+    <graft.visits.artifact>visits-receiver_l8cq7d</graft.visits.artifact>
+    <graft.registry.url>https://grft.dev/maven2/01a24641-3b24-73f6-aa0c-7b250244b6ba__graftcode</graft.registry.url>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>graftcode</id>
+      <url>${graft.registry.url}</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>graft.maven.org.springframework.samples.petclinic.graft</groupId>
+      <artifactId>${graft.customers.artifact}</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>graft.maven.org.springframework.samples.petclinic.graft</groupId>
+      <artifactId>${graft.visits.artifact}</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

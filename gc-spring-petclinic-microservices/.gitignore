@@ -1,0 +1,25 @@
+# Build
+**/target/
+**/cp.txt
+
+# Secrets / local Graft config / Hypertube license
+.env
+.env.*
+!.env.example
+**/graftcode-config.*
+**/graft.maven.*-config.*
+hypertube.lic
+**/hypertube.lic
+
+# Staged Java 21+ inmemory module trees (regenerate via scripts/stage-inmemory-modules.sh)
+src/Graft/fixtures/java-aggregator-caller/resources/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Gateway local cache dropped next to modules
+.graftcode/
+**/.graftcode/

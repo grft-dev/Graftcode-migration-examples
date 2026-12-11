@@ -1,0 +1,20 @@
+Graftcode migration showcase: gc-spring-petclinic-microservices
+==============================================================
+
+This repository includes code derived from:
+
+  Project: spring-petclinic-microservices
+  URL:     https://github.com/spring-petclinic/spring-petclinic-microservices
+  Commit:  13ada3ceb08d51569ce8a0fbb20f34ca64a6ef8c
+  Date:    2026-12-09
+  License: Apache-2.0 (see ./LICENSE)
+
+Upstream copyright: Copyright 2012-2025 the original authors (Spring Petclinic community).
+Sample owner/pet/visit seed data shapes follow the upstream demo dataset.
+
+---
+
+Graftcode-authored additions (CustomersReceiverFacade / VisitsReceiverFacade,
+in-memory stores, REST control host, aggregator caller/bench harness, Gateway
+scripts, and documentation) are Copyright (c) Graftcode contributors and provided
+under the same Apache-2.0 license as this folder unless a file says otherwise.

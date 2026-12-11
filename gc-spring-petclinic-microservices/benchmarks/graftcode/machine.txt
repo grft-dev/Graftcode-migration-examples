@@ -1,0 +1,8 @@
+date_utc=2026-12-09T11:36:08Z
+date_warsaw=2026-12-09T12:36:08+0100
+uname=Linux cursor 6.18.67+ #1 SMP PREEMPT_DYNAMIC Mon Dec  7 21:56:55 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+nproc=4
+mem_kb=16387680
+java=openjdk version "21.0.13.0.3" 2026-10-24
+gg=1.5.2
+cpu=Intel(R) Xeon(R) Processor

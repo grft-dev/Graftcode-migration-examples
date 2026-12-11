@@ -1,0 +1,14 @@
+   96 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersReceiverFacade.java
+  109 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersStore.java
+  108 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsReceiverFacade.java
+   56 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/visits-receiver/src/main/java/org/springframework/samples/petclinic/graft/visits/VisitsStore.java
+  145 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/rest-control/src/main/java/petclinic/graft/rest/RestControlHost.java
+   64 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/BlockingHttp.java
+   79 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/FlipTopology.java
+  101 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/GraftBench.java
+   61 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/GraftSmoke.java
+   42 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/InMemRemoteFlip.java
+   70 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/RestBench.java
+   18 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/RestSmoke.java
+   32 /agent/repos/Graftcode-migration-examples/gc-spring-petclinic-microservices/src/Graft/fixtures/java-aggregator-caller/src/main/java/petclinic/graft/caller/VerifyFlipRemote.java
+  981 total

@@ -1,0 +1,13 @@
+[project]
+name = "item-receiver"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Graftcode Python Receiver façade for full-stack-fastapi-template items domain (showcase)"
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["item_receiver", "_item_store"]

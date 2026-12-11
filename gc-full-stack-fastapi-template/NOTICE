@@ -1,0 +1,19 @@
+Graftcode migration showcase of fastapi/full-stack-fastapi-template
+====================================================================
+
+This directory is an independent demonstration by Graftcode / grft-dev.
+It is NOT an official FastAPI project and is NOT affiliated with Sebastián Ramírez
+or the FastAPI organization.
+
+Upstream source (MIT License):
+  https://github.com/fastapi/full-stack-fastapi-template
+  Pin: a79cf1cd4c4b3884b24a9361844726736ae423fb
+
+Upstream copyright notice (from LICENSE):
+  Copyright (c) 2019 Sebastián Ramírez
+
+The MIT License text is preserved in ./LICENSE.
+
+Surgical scope: the Graftcode proof pack rebuilds only the **items** domain
+semantics (title + description) behind a Python Receiver + Node Graft Caller.
+Auth, SQLModel/Postgres, and the React frontend are intentionally out of scope.

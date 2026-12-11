@@ -1,0 +1,4 @@
+# Copy registry line from gg / Vision stdout after hosting ItemReceiver.
+# Free feeds churn on Gateway restart; prefer Project Key stable __graftcode id.
+# Example (DO NOT commit a real id):
+# @graft:registry=https://grft.dev/<id>__graftcode

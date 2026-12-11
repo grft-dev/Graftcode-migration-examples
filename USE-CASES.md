@@ -5,9 +5,9 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | Tag | Meaning | Folders |
 |---|---|---|
 | `monolith-to-services` | Modular monolith ↔ remote via config | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) |
-| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) · [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) |
+| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) · [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `dotnet-dotnet` | .NET Receiver → .NET Caller | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) |
-| `cross-language` | Receiver language ≠ Caller language | [`gc-online-boutique`](./gc-online-boutique/) |
+| `cross-language` | Receiver language ≠ Caller language | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `vs-trpc` | Fair same-TS / tRPC comparison | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `vs-grpc` | Proto / stub contrast | [`gc-online-boutique`](./gc-online-boutique/) |
 | `node-node` | Same-stack Node.js | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
@@ -16,7 +16,9 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | `feign-rest` | REST client glue contrast (WebClient/Feign-class) | [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) |
 | `java-java` | Same-stack Java/JVM | [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) |
 | `eshop` | .NET eShop-style HTTP service glue | — |
-| `fe-to-be` | Frontend / BFF → backend | — |
+| `fe-to-be` | Frontend / BFF → backend | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
+| `openapi-replace` | OpenAPI / HTTP client glue contrast | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
+| `python-node` | Python 3 Receiver → Node.js Caller | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `polyglot` | Multi-runtime demo (surgical OK) | [`gc-online-boutique`](./gc-online-boutique/) |
 
 ## Day-1 snapshot

@@ -1,0 +1,13 @@
+# Glue / façade files counted for Day-6 FastAPI items showcase (additive Graft path).
+# Method: wc -l on these paths only; exclude upstream/, benchmarks/, node_modules.
+src/Graft/ItemReceiver/item_receiver.py
+src/Graft/ItemReceiver/_item_store.py
+src/Graft/ItemReceiver/pyproject.toml
+src/Graft/fixtures/graft-item-caller/smoke.mjs
+src/Graft/fixtures/graft-item-caller/bench.mjs
+src/Graft/fixtures/graft-item-caller/flip.mjs
+src/Graft/fixtures/graft-item-caller/package.json
+src/Graft/fixtures/rest-item-control/server.py
+src/Graft/fixtures/rest-item-control/client-smoke.mjs
+src/Graft/fixtures/rest-item-control/bench.mjs
+src/Graft/scripts/run-gg-items.sh

@@ -1,0 +1,8 @@
+{
+  "name": "rest-item-control",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -21,6 +21,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
+| [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency surgical) | **Node.js → .NET** | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` · `node-dotnet` | Day-5 / Dec-10 catch-up: reverse of cart; timed flip; gRPC/REST A/B (~2.1× vs gRPC; REST faster) |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 

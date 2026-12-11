@@ -1,0 +1,17 @@
+# Graftcode / Hypertube local artifacts — never commit licenses or Gateway caches
+hypertube.lic
+**/hypertube.lic
+.graftcode/
+**/Binaries/
+**/Native/
+
+# Build / deps
+**/bin/
+**/obj/
+**/node_modules/
+*.user
+*.suo
+.DS_Store
+
+# Local nuget overrides (keep committed nuget.config with public registry URL)
+nuget.config.local

@@ -1,0 +1,42 @@
+{
+  "when": "2026-12-11T13:37:15.1061893Z",
+  "pair": "Node\u2192.NET",
+  "modeA": {
+    "ok": true,
+    "wallMs": 289,
+    "note": "inmemory Node Receiver from .NET Caller (Hypertube)"
+  },
+  "flip": {
+    "wallMs": 2,
+    "wallSec": 0.002,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Same-process GraftConfig.Host retarget (inmemory\u2192ws://\u2026) with 0 source edits; Hypertube already warm from Mode A."
+  },
+  "reverse": {
+    "wallMs": 2,
+    "wallSec": 0.002,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "hostRetarget": {
+    "wallMs": 1,
+    "wallSec": 0.001,
+    "from": "ws://127.0.0.1:9080/ws",
+    "to": "ws://127.0.0.1:9180/ws",
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "grpcControl": {
+    "status": "Config-only in-process\u2194remote flip N/A for gRPC \u2014 needs new host bind \u002B client channel target (see MIGRATION.md)."
+  },
+  "restControl": {
+    "status": "Config-only flip N/A for REST \u2014 needs new base URL / host process."
+  }
+}

@@ -1,0 +1,10 @@
+date_utc=2026-12-07T15:21:23Z
+date_warsaw=2026-12-07T16:21:23+0100
+Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 16:05:40 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       277Mi       137Mi       4.6Gi       4.4Gi
+dotnet=10.0.404
+node=v22.23.5
+gg=1.5.2
+redis=redis_version:7.0.15

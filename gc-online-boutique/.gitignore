@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/publish/
+**/.graftcode/
+**/node_modules/
+*.user
+*.suo
+.DS_Store
+_HypertubeNativeErrorLogger_*.txt
+**/hypertube.lic
+**/graftcode-config.json

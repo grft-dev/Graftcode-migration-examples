@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OnlineBoutique.Graft.CartReceiver</RootNamespace>
+    <AssemblyName>OnlineBoutique.Graft.CartReceiver</AssemblyName>
+    <!-- Gateway hosts a library DLL; keep AspNetCore shared FX out of the publish set when possible. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.31.1" />
+    <PackageReference Include="Grpc.Tools" Version="2.72.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Grpc.Core.Api" Version="2.71.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Upstream Cart.proto — protobuf types stay internal to the store; Graft surface is portable primitives. -->
+  <ItemGroup>
+    <Protobuf Include="..\..\..\upstream\cartservice\src\protos\Cart.proto" GrpcServices="None" />
+  </ItemGroup>
+
+  <!-- Upstream Redis cart store (Apache-2.0) linked into this Receiver. -->
+  <ItemGroup>
+    <Compile Include="..\..\..\upstream\cartservice\src\cartstore\ICartStore.cs" Link="upstream\ICartStore.cs" />
+    <Compile Include="..\..\..\upstream\cartservice\src\cartstore\RedisCartStore.cs" Link="upstream\RedisCartStore.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-07T15:30:11.665Z",
+  "lane": "grpc-node",
+  "target": "127.0.0.1:7070",
+  "concurrency": 4,
+  "iterations": 80,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 103,
+  "p50": 4.408,
+  "p95": 8.67,
+  "p99": 12.398,
+  "mean": 5.051,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16003,
+    "node": "v22.23.5"
+  }
+}

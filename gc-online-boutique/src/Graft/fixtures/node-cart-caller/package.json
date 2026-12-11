@@ -1,0 +1,20 @@
+{
+  "name": "gc-online-boutique-node-cart-caller",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node/TS Graft Caller for Online Boutique cart (.NET Receiver) \u2014 Day-2 showcase fixture",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "bench": "node bench.mjs",
+    "flip": "node flip.mjs",
+    "postinstall_note": "echo 'Install Graft from Vision registry; free feed id churns without Project Key'"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "hypertube-binaries": "^3.2.2"
+  },
+  "optionalDependencies": {}
+}

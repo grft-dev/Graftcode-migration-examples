@@ -1,0 +1,19 @@
+{
+  "name": "gc-full-stack-fastapi-graft-item-caller",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node Graft Caller for FastAPI items domain — Day-6 showcase (Python→Node)",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "bench": "node bench.mjs",
+    "flip": "node flip.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@graft/pypi-item-receiver_u1duhb": "^1.0.0",
+    "hypertube-binaries": "^3.2.3"
+  }
+}

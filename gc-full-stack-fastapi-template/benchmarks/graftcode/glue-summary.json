@@ -1,0 +1,6 @@
+{
+  "when": "2026-12-11T13:36:00Z",
+  "includeList": "src/Graft/glue-include-list.txt",
+  "totalLines": 839,
+  "note": "Additive Graft façade + fixtures + scripts; does not claim LOC reduction of full-stack-fastapi-template"
+}

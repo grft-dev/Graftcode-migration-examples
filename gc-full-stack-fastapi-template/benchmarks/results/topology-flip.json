@@ -1,0 +1,45 @@
+{
+  "when": "2026-12-11T13:35:58.728Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.24.0",
+    "cpus": 4,
+    "totalMemMb": 16003
+  },
+  "modeA": {
+    "ok": true,
+    "wallMs": 3870,
+    "note": "inmemory Python Receiver from Node Caller (cross-language Hypertube)"
+  },
+  "flip": {
+    "wallMs": 132,
+    "wallSec": 0.132,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Fresh Node process with GraftConfig.host=ws://… only (no source edits)."
+  },
+  "reverse": {
+    "wallMs": 3800,
+    "wallSec": 3.8,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "hostRetarget": {
+    "wallMs": 129,
+    "wallSec": 0.129,
+    "from": "ws://127.0.0.1:9080/ws",
+    "to": "ws://127.0.0.1:9180/ws",
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "restControl": {
+    "status": "Config-only in-process↔remote flip N/A for REST/OpenAPI — needs new HTTP host + client base URL / OpenAPI regen (see MIGRATION.md)."
+  }
+}

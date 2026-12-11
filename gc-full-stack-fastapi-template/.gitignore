@@ -1,0 +1,29 @@
+# Secrets / Hypertube
+.env
+.env.*
+!.env.example
+hypertube.lic
+**/hypertube.lic
+**/graftcode-config.*
+**/GC_PROJECT_KEY*
+**/GRAFTCODE_PROJECT_KEY*
+
+# Graftcode Gateway extract
+**/.graftcode/
+
+# Node
+**/node_modules/
+npm-debug.log*
+
+# Python
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

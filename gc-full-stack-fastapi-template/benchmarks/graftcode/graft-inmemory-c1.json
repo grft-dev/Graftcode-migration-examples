@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-11T13:36:03.080Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16003,
+    "node": "v22.24.0"
+  },
+  "host": "inmemory",
+  "lane": "graft-inmemory",
+  "concurrency": 1,
+  "iterations": 100,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 46,
+  "p50": 0.425,
+  "p95": 0.588,
+  "p99": 0.793,
+  "mean": 0.46
+}

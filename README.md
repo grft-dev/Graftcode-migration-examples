@@ -22,6 +22,12 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
 
+### Frontend / BFF → backend (OpenAPI replace)
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items surgical) | Python 3 → Node.js/TS | `fe-to-be` · `openapi-replace` · `cross-language` · `topology-flip` · `python-node` | Day-6 items Graft + timed flips + REST A/B (~3.7× / ~2.7×) |
+
 ### Spring Cloud / Feign-style REST
 
 | Folder | Upstream | Language pair | Tags | Status |

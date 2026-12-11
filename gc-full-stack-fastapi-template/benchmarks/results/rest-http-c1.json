@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-11T13:36:06.854Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16003,
+    "node": "v22.24.0"
+  },
+  "base": "http://127.0.0.1:8090",
+  "lane": "rest-http",
+  "concurrency": 1,
+  "iterations": 100,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 336,
+  "p50": 3.159,
+  "p95": 4.161,
+  "p99": 8.036,
+  "mean": 3.358
+}

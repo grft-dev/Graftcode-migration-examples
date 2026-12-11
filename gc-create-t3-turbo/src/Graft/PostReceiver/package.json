@@ -1,0 +1,11 @@
+{
+  "name": "post-receiver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graftcode Node Receiver for create-t3-turbo post domain (Day-4)",
+  "main": "PostReceiver.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -22,6 +22,12 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
 
+### vs tRPC / same-TS
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) | Node.js → Node.js | `vs-trpc` · `node-node` · `topology-flip` · `typescript` | Day-4 |
+
 Future migrations will be added as sibling folders, grouped here by use case (not by date).
 
 ## Conventions
@@ -29,6 +35,6 @@ Future migrations will be added as sibling folders, grouped here by use case (no
 - Naming: `gc-<upstream-slug>`
 - Preserve upstream `LICENSE`; pin commit in `UPSTREAM.md` / `NOTICE`
 - Dual-audience README: human story + `## For AI assistants`
-- Never commit Project Keys or passwords
+- Never commit Project Keys, Hypertube keys, or `hypertube.lic`
 - Publish weak results too — no invented speed wins
 - Each folder README: human story + `## For AI assistants` (tags, proven numbers, do-not-claim, fit limits, canonical URLs)

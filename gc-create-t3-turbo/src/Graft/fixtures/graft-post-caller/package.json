@@ -1,0 +1,19 @@
+{
+  "name": "gc-create-t3-turbo-graft-post-caller",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node Graft Caller for create-t3-turbo post domain — Day-4 showcase",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "bench": "node bench.mjs",
+    "flip": "node flip.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@graft/npm-post-receiver_lk1cab": "^1.0.0",
+    "hypertube-binaries": "^3.2.3"
+  }
+}

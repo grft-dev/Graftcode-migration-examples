@@ -5,11 +5,13 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | Tag | Meaning | Folders |
 |---|---|---|
 | `monolith-to-services` | Modular monolith ↔ remote via config | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) |
-| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) |
+| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) · [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `dotnet-dotnet` | .NET Receiver → .NET Caller | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) |
 | `cross-language` | Receiver language ≠ Caller language | [`gc-online-boutique`](./gc-online-boutique/) |
-| `vs-trpc` | Fair same-TS / tRPC comparison | — |
+| `vs-trpc` | Fair same-TS / tRPC comparison | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `vs-grpc` | Proto / stub contrast | [`gc-online-boutique`](./gc-online-boutique/) |
+| `node-node` | Same-stack Node.js | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
+| `typescript` | TypeScript / npm Graft story | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `spring-cloud` | Spring Cloud / Feign / discovery glue | — |
 | `eshop` | .NET eShop-style HTTP service glue | — |
 | `fe-to-be` | Frontend / BFF → backend | — |

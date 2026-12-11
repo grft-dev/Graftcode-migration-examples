@@ -1,0 +1,8 @@
+node_modules/
+hypertube.lic
+.npmrc
+.graftcode/
+*.log
+.env
+.env.*
+!.env.example

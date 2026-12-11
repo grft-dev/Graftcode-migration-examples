@@ -1,0 +1,22 @@
+# Glue / integration surface counted for Day-4 vs-tRPC narrative.
+# Domain store logic is shared and NOT counted as "glue removed".
+
+# Graft façade + Gateway host script (additive path)
+src/Graft/PostReceiver/PostReceiver.js
+src/Graft/PostReceiver/package.json
+src/Graft/scripts/run-gg-post.sh
+
+# Caller fixtures (smoke / bench / flip) — measurement harness, not product glue
+src/Graft/fixtures/graft-post-caller/smoke.mjs
+src/Graft/fixtures/graft-post-caller/bench.mjs
+src/Graft/fixtures/graft-post-caller/flip.mjs
+src/Graft/fixtures/graft-post-caller/package.json
+
+# tRPC control (fair A/B baseline — retained, not deleted)
+src/Graft/fixtures/trpc-post-control/server.mjs
+src/Graft/fixtures/trpc-post-control/client-smoke.mjs
+src/Graft/fixtures/trpc-post-control/bench.mjs
+src/Graft/fixtures/trpc-post-control/package.json
+
+# Shared domain (not glue)
+# src/Graft/domain/PostStore.js

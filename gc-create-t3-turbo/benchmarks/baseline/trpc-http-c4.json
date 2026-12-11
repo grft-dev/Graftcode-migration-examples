@@ -1,0 +1,22 @@
+{
+  "when": "2026-12-09T11:30:27.362Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16004,
+    "node": "v22.23.5"
+  },
+  "url": "http://127.0.0.1:7070",
+  "lane": "trpc-http",
+  "concurrency": 4,
+  "iterations": 80,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 201,
+  "p50": 10.08,
+  "p95": 10.789,
+  "p99": 11.297,
+  "mean": 10
+}

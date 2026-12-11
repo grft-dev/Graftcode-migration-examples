@@ -1,0 +1,6 @@
+# Copy Vision / gg stdout registry into .npmrc when using free feed.
+# With Project Key, prefer the stable registry from GRAFTCODE_REGISTRY_URL.
+# Example:
+# @graft:registry=https://grft.dev/<id>__graftcode
+# or
+# @graft:registry=https://grft.dev/<id>__free

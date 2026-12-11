@@ -1,0 +1,18 @@
+{
+  "when": "2026-12-11T13:36:42.5720941Z",
+  "mode": "remote",
+  "lane": "graft",
+  "pair": "Node\u2192.NET",
+  "op": "ConvertJson(USD,EUR,100,0)",
+  "concurrency": 1,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 68.7194,
+  "p50Ms": 0.290422,
+  "p90Ms": 0.513257,
+  "p99Ms": 0.932403,
+  "minMs": 0.214759,
+  "maxMs": 1.446577,
+  "host": "ws://127.0.0.1:9080/ws",
+  "module": "currency-receiver"
+}

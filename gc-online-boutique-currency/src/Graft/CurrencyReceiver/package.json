@@ -1,0 +1,11 @@
+{
+  "name": "currency-receiver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graftcode Node Receiver for Online Boutique currencyservice (Day-5 Node→.NET)",
+  "main": "CurrencyReceiver.js",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

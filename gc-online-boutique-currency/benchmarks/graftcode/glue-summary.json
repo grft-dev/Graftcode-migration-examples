@@ -1,0 +1,18 @@
+{
+  "include_list": [
+    {
+      "path": "src/Graft/CurrencyReceiver/CurrencyReceiver.js",
+      "loc": 64
+    },
+    {
+      "path": "src/Graft/domain/CurrencyStore.js",
+      "loc": 91
+    },
+    {
+      "path": "src/Graft/scripts/run-gg-currency.sh",
+      "loc": 33
+    }
+  ],
+  "total_loc": 188,
+  "note": "Additive Graft fa\u00e7ade/domain/host script \u2014 do not claim LOC reduction vs upstream gRPC server."
+}

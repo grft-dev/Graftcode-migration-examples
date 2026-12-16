@@ -10,6 +10,7 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | `in-place` | Original tree converted (not additive `src/Graft/`) | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `dotnet-python` | .NET Receiver → Python 3 Caller | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) |
 | `cross-language` | Receiver language ≠ Caller language | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
+| `language-coverage-fixture` | First-party matrix cell only — **not** a migration | [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
 | `vs-trpc` | Fair same-TS / tRPC comparison | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `mcp-exposure` | Gateway `/mcp` tools from static Receiver methods (url-only client) | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
 | `ai-agent-tools` | Agent-facing MCP / tool-call proof pack | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
@@ -24,13 +25,13 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | `java-java` | Same-stack Java/JVM | [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) |
 | `java-node` | Java/JVM Receiver → Node.js Caller | [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) |
 | `eshop` | .NET eShop-style / Payments HTTP service glue | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) |
-| `fe-to-be` | Frontend / BFF → backend | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) |
+| `fe-to-be` | Frontend / BFF → backend | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) _(fixture only)_ |
 | `openapi-replace` | OpenAPI / HTTP client glue contrast | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) _(items in-place; React OpenAPI deferred)_ |
 | `python-node` | Python 3 Receiver → Node.js Caller | _(none currently — FastAPI rebuild is python-python; React OpenAPI deferred)_ |
-| `php-node` | PHP Receiver → Node.js Caller | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
-| `composer-npm` | Composer Receiver → npm Graft Caller | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
+| `php-node` | PHP Receiver → Node.js Caller (**fixture**, not migration) | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
+| `composer-npm` | Composer Receiver → npm Graft Caller (**fixture**) | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
 | `polyglot` | Multi-runtime demo (surgical OK) | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
-| `ruby-dotnet` | Ruby Receiver → .NET Caller | [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
+| `ruby-dotnet` | Ruby Receiver → .NET Caller (**fixture**, not migration) | [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
 | `rubygems-require-normalization` | Gem name ≠ require name (hyphen vs underscore) | [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
 
 ## Day-1 snapshot

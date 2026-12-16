@@ -1,4 +1,4 @@
-# Speed / topology proof — Day-11 `gc-ruby-dotnet-fixture`
+# Speed / topology proof — Day-11 `gc-ruby-dotnet-fixture` (language-coverage fixture, not a migration)
 
 **Pair:** Ruby Receiver → .NET Caller  
 **Date:** 2026-12-16 (Europe/Warsaw) · cadence label **day 11**  

@@ -1,4 +1,4 @@
-# Graft layer — PHP catalog-quote → Node BFF
+# Graft layer — PHP catalog-quote → Node BFF (language-coverage fixture)
 
 ```text
 catalog-quote-receiver/     # Composer package (Catalog\CatalogQuoteReceiver)

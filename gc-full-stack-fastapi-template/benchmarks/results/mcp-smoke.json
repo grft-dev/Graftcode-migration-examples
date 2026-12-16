@@ -1,0 +1,1 @@
+{"ok":true,"mcpUrl":"http://127.0.0.1:9081/mcp","tools":["ping","list_items_json","get_item_json","create_item","update_item","delete_item","count_items","reset_store"],"beforeCount":5,"createdId":"cfce0725-b239-4b80-9232-f40a5a2c7bd7","afterCount":6,"wallMs":56,"note":"no --mcpBaseClass; --types/--methods filters apply to /mcp"}

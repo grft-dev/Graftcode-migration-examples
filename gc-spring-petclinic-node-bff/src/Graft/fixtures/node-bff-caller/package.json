@@ -1,0 +1,19 @@
+{
+  "name": "petclinic-node-bff-caller",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Day-8 Node BFF Graft Caller over Java customers Receiver",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "bench": "node bench.mjs",
+    "flip": "node flip.mjs"
+  },
+  "dependencies": {
+    "@graft/maven-groupid_org-springframework-samples-petclinic-graft_artifactid_customers-receiver_kua26a": "^1.0.0",
+    "hypertube-binaries": "^3.2.3"
+  }
+}

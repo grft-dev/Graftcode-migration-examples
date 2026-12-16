@@ -1,0 +1,19 @@
+{
+  "files": 3,
+  "loc": 332,
+  "rows": [
+    {
+      "file": "src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersStore.java",
+      "loc": 110
+    },
+    {
+      "file": "src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersReceiverFacade.java",
+      "loc": 110
+    },
+    {
+      "file": "src/Graft/fixtures/rest-control/src/main/java/petclinic/graft/rest/RestControlHost.java",
+      "loc": 112
+    }
+  ],
+  "note": "fa\u00e7ade+store+REST host; caller fixtures additive harness"
+}

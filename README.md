@@ -28,12 +28,14 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items surgical) | Python 3 → Node.js/TS | `fe-to-be` · `openapi-replace` · `cross-language` · `topology-flip` · `python-node` | Day-6 items Graft + timed flips + REST A/B (~3.7× / ~2.7×) |
+| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up: timed flips + REST A/B (REST slightly faster; long→JS strings) |
 
 ### Spring Cloud / Feign-style REST
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-spring-petclinic-microservices/`](./gc-spring-petclinic-microservices/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers↔visits surgical) | Java/JVM → Java/JVM | `spring-cloud` · `topology-flip` · `feign-rest` · `java-java` | Day-3/Dec-8 catch-up: timed flips + REST A/B (REST faster on loopback) |
+| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | same upstream (customers surgical → Node edge) | **Java/JVM → Node.js** | `spring-cloud` · `fe-to-be` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up (see FE/BFF row) |
 
 ### vs tRPC / same-TS
 

@@ -1,0 +1,3 @@
+# Copy npm install --registry line from gg / Vision stdout after hosting the Receiver.
+# Free registry ids churn every gg restart — do not hardcode __free ids in committed .npmrc.
+# With Project Key, registry looks like: https://grft.dev/<id>__graftcode

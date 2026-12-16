@@ -1,0 +1,8 @@
+platform=Linux
+arch=x86_64
+cpus=4
+mem_kb=16387312
+python=Python 3.12.3
+dotnet=8.0.428
+gg=1.5.5
+when=2026-12-16T09:46:13Z

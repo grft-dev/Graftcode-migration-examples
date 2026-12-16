@@ -1,0 +1,21 @@
+{
+  "when": "2026-12-16T09:46:11.683952+00:00",
+  "mode": "remote",
+  "lane": "graft",
+  "pair": ".NET\u2192Python",
+  "op": "BuySubscription(Month,PL,60,PLN)",
+  "concurrency": 4,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 73.81543999997575,
+  "p50Ms": 1.3335139999810508,
+  "p90Ms": 1.6056719999824054,
+  "p95Ms": 1.997463999998672,
+  "p99Ms": 4.1017290000127105,
+  "minMs": 0.22688300001050266,
+  "maxMs": 4.393100000015693,
+  "meanMs": 1.3881695949997663,
+  "errors": 0,
+  "host": "ws://127.0.0.1:9080/ws",
+  "module": "mymeetings.graft.paymentsreceiver"
+}

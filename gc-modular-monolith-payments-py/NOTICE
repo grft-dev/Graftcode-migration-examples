@@ -1,0 +1,20 @@
+Graftcode migration showcase: gc-modular-monolith-payments-py
+=============================================================
+
+This repository includes a thin Payments-style fixture inspired by:
+
+  Project: modular-monolith-with-ddd (Payments module façade ops)
+  URL:     https://github.com/kgrzybek/modular-monolith-with-ddd
+  Commit:  91c8ef24b4cb6ef558c95d8267fa07d68c7059f8
+  Date:    2024-04-20
+  License: MIT (see ./LICENSE)
+
+This folder is NOT a full fork of the upstream monolith. Domain ops names
+mirror the day-1 Payments Graft surface; persistence is an in-process store
+authored for this polyglot (.NET → Python) proof pack.
+
+---
+
+Graftcode-authored additions (Receiver façade, Python/REST fixtures,
+benchmarks harness, documentation) are Copyright (c) Graftcode contributors
+and provided under the MIT license unless a file says otherwise.

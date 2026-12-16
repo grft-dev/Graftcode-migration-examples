@@ -1,0 +1,21 @@
+{
+  "when": "2026-12-16T09:53:17.064449+00:00",
+  "mode": "remote",
+  "lane": "graft",
+  "pair": "Python3\u2192Python3",
+  "op": "list_recommendations_json(user, cartJson)",
+  "concurrency": 1,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 46.09069399998589,
+  "p50Ms": 0.20964300000514413,
+  "p90Ms": 0.3035689999819624,
+  "p95Ms": 0.32855099999551385,
+  "p99Ms": 0.369259000024158,
+  "minMs": 0.17658900003425515,
+  "maxMs": 0.7780659999525597,
+  "meanMs": 0.2300252599982855,
+  "errors": 0,
+  "host": "ws://127.0.0.1:9080/ws",
+  "module": "recommendation-receiver"
+}

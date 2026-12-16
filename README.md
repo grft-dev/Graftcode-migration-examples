@@ -45,6 +45,13 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) | Node.js → Node.js | `vs-trpc` · `node-node` · `topology-flip` · `typescript` | Day-4 |
 
+
+### Same-language Python (pip + import discipline)
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-online-boutique-recs-email/`](./gc-online-boutique-recs-email/) | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (recs↔email surgical) | **Python 3 → Python 3** | `python-python` · `topology-flip` · `vs-grpc` · `polyglot` · `pip-import-discipline` | Day-9 / Dec-14 catch-up: timed flips; REST A/B (~1.44× c=1; ~0.98× c=4) |
+
 Future migrations will be added as sibling folders, grouped here by use case (not by date).
 
 ## Conventions

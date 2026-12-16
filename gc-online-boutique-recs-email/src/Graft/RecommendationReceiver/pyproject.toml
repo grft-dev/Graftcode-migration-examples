@@ -1,0 +1,13 @@
+[project]
+name = "recommendation-receiver"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Graftcode Python Receiver façade for Online Boutique–style recommendations (showcase)"
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["recommendation_receiver", "_catalog_store"]

@@ -1,0 +1,21 @@
+Graftcode migration showcase: gc-online-boutique-recs-email
+===========================================================
+
+This repository includes a surgical demonstration derived from:
+
+  Project: Online Boutique / microservices-demo
+  URL:     https://github.com/GoogleCloudPlatform/microservices-demo
+  Commit:  c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712
+  Date:    2026-10-27
+  License: Apache-2.0 (see ./LICENSE)
+
+Inspired by recommendationservice ListRecommendations product-id sampling.
+Catalog SKUs mirror demo product ids; Go productcatalog is not included.
+Not affiliated with Google or the upstream authors.
+
+---
+
+Graftcode-authored additions (RecommendationReceiver façade, email-style
+Python Caller, REST control, GraftConfig scripts, benchmarks harness,
+documentation) are Copyright (c) Graftcode contributors and provided under
+the same Apache-2.0 license as this folder unless a file says otherwise.

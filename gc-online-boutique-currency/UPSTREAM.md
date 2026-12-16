@@ -6,7 +6,6 @@
 | Marketed name | Online Boutique |
 | Commit | `c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712` |
 | License | Apache-2.0 |
-| Slice | `src/currencyservice` (rates JSON, convert arithmetic, demo.proto) |
+| Slice | `src/currencyservice` converted **in place** under `gc-online-boutique-currency/src/currencyservice/` |
 
-This showcase is a **surgical** Graft path for currency convert — not a fork of the full demo.
 See [UPSTREAM.sha](./UPSTREAM.sha).

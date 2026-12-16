@@ -1,0 +1,8 @@
+date_utc=2026-12-16T13:40:31Z
+date_warsaw=2026-12-16T14:40:31+0100
+uname=Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Mon Dec 14 20:34:02 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+node=v22.24.0
+gg=1.5.2
+nproc=4
+model name	: Intel(R) Xeon(R) Processor
+MemTotal:       16387312 kB

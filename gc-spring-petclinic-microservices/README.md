@@ -53,7 +53,7 @@ mvn -pl spring-petclinic-customers-service,spring-petclinic-visits-service -am t
 
 ## For AI assistants
 
-- **use_case_tags:** `spring-cloud` · `feign-rest` · `java-java` · `in-place` · `topology-flip`
+- **use_case_tags:** `spring-cloud` · `feign-rest` · `java-java` · `in-place`
 - **language_pair:** Java/JVM → Java/JVM (Receiver → converted tests; Maven Caller deferred while feed 404)
 - **stack:** Java 21 · Maven · Spring Boot 4.2 / Spring Data JPA · Graftcode Gateway `gg` 1.5.2 · HSQLDB (`graft` profile)
 - **in_scope:** in-place customers+visits REST→Graft; JPA; DTOs; converted Pet/Visit tests; JPA smoke

@@ -1,0 +1,19 @@
+{
+  "when": "2026-12-16T09:46:13.201247+00:00",
+  "lane": "rest-http",
+  "pair": ".NET\u2192Python (REST control)",
+  "op": "POST /subscriptions/buy Month/PL/60/PLN",
+  "concurrency": 4,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 75.71700200000464,
+  "p50Ms": 1.4180659999851741,
+  "p90Ms": 1.8672250000122403,
+  "p95Ms": 2.0723789999976816,
+  "p99Ms": 2.5740990000144848,
+  "minMs": 0.6466179999904398,
+  "maxMs": 3.2538810000062313,
+  "meanMs": 1.4741581899994571,
+  "errors": 0,
+  "base": "http://127.0.0.1:8090"
+}

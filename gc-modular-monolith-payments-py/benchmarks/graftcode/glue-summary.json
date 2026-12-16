@@ -1,0 +1,44 @@
+{
+  "method": "wc -l style physical LOC on glue-include-list.txt",
+  "files": 9,
+  "totalLoc": 1058,
+  "rows": [
+    {
+      "file": "src/Graft/PaymentsReceiver/PaymentsReceiverFacade.cs",
+      "loc": 47
+    },
+    {
+      "file": "src/Graft/PaymentsReceiver/PaymentStore.cs",
+      "loc": 181
+    },
+    {
+      "file": "src/Graft/fixtures/python-payments-caller/smoke.py",
+      "loc": 179
+    },
+    {
+      "file": "src/Graft/fixtures/python-payments-caller/bench.py",
+      "loc": 91
+    },
+    {
+      "file": "src/Graft/fixtures/python-payments-caller/flip.py",
+      "loc": 157
+    },
+    {
+      "file": "src/Graft/fixtures/rest-payments-control/server.py",
+      "loc": 175
+    },
+    {
+      "file": "src/Graft/fixtures/rest-payments-control/client_smoke.py",
+      "loc": 73
+    },
+    {
+      "file": "src/Graft/fixtures/rest-payments-control/bench.py",
+      "loc": 118
+    },
+    {
+      "file": "src/Graft/scripts/run-gg-payments.sh",
+      "loc": 37
+    }
+  ],
+  "note": "additive Graft + REST control fixture; no LOC-reduction claim"
+}

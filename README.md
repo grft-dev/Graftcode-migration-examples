@@ -15,6 +15,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-modular-monolith-with-ddd/`](./gc-modular-monolith-with-ddd/) | [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` | .NET → .NET | `monolith-to-services` · `topology-flip` · `dotnet-dotnet` | Day-1 Payments Graft path + honest speed microbench (no Graft speed win) |
+| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade (thin MIT fixture inspired by modular-monolith-with-ddd @ `91c8ef24…`) | **.NET → Python 3** | `cross-language` · `topology-flip` · `eshop` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up: pip Caller; timed flips; REST A/B (~1.75× c=1; ~1.06× c=4) |
 
 ### Cross-language / polyglot (vs gRPC)
 
@@ -22,6 +23,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency surgical) | **Node.js → .NET** | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` · `node-dotnet` | Day-5 / Dec-10 catch-up: reverse of cart; timed flip; gRPC/REST A/B (~2.1× vs gRPC; REST faster) |
+| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 

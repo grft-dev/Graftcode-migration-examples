@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/publish/
+**/.graftcode/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+graftcode-config.*
+hypertube.lic
+*.user
+.vs/

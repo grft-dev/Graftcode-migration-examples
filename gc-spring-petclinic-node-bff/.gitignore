@@ -1,0 +1,11 @@
+**/target/
+**/node_modules/
+**/.npmrc
+!**/.npmrc.example
+**/hypertube.lic
+**/package-lock.json
+**/resources/maven/
+.env
+.env.*
+!.env.example
+*.log

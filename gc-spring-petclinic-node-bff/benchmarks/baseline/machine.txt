@@ -1,0 +1,9 @@
+platform=Linux
+arch=x86_64
+cpus=4
+model=Intel(R) Xeon(R) Processor
+mem_mb=16003
+node=v22.24.0
+java=openjdk version "21.0.13.0.3" 2026-10-24
+gg=1.5.2
+when=2026-12-16T09:46:35Z

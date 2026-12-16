@@ -1,0 +1,9 @@
+{
+  "lane": "graft-inmemory",
+  "concurrency": 1,
+  "iterations": 100,
+  "errors": 0,
+  "p50": 0.296,
+  "p95": 0.46,
+  "p99": 0.569
+}

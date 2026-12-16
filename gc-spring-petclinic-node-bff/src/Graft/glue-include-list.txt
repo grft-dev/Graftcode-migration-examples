@@ -1,0 +1,8 @@
+# Glue inventory include list (Day-8 Java→Node BFF) — count with wc -l
+src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersStore.java
+src/Graft/customers-receiver/src/main/java/org/springframework/samples/petclinic/graft/customers/CustomersReceiverFacade.java
+src/Graft/fixtures/rest-control/src/main/java/petclinic/graft/rest/RestControlHost.java
+src/Graft/fixtures/node-bff-caller/smoke.mjs
+src/Graft/fixtures/node-bff-caller/bench.mjs
+src/Graft/fixtures/node-bff-caller/flip.mjs
+src/Graft/fixtures/node-bff-caller/rest-bench.mjs

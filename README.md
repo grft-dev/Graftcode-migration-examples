@@ -14,7 +14,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-modular-monolith-with-ddd/`](./gc-modular-monolith-with-ddd/) | [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` | .NET → .NET | `monolith-to-services` · `topology-flip` · `dotnet-dotnet` | Day-1 Payments Graft path + honest speed microbench (no Graft speed win) |
+| [`gc-modular-monolith-with-ddd/`](./gc-modular-monolith-with-ddd/) | [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` | .NET → .NET | *(quarantined)* | **QUARANTINED 2026-12-16** — additive Day-1 fixture only; not an in-place migration (`IEventsBus` boundary; gap for Michał) |
 | [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade (thin MIT fixture inspired by modular-monolith-with-ddd @ `91c8ef24…`) | **.NET → Python 3** | `cross-language` · `topology-flip` · `eshop` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up: pip Caller; timed flips; REST A/B (~1.75× c=1; ~1.06× c=4) |
 
 ### Cross-language / polyglot (vs gRPC)

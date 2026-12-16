@@ -31,7 +31,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items surgical) | Python 3 → Node.js/TS | `fe-to-be` · `openapi-replace` · `cross-language` · `topology-flip` · `python-node` · `mcp-exposure` · `ai-agent-tools` | Day-6 items Graft + timed flips + REST A/B (~3.7× / ~2.7×); MCP url-only + token harness (2026-12-16) |
+| [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items **in-place**, audit pending) | Python 3 → Python 3 | `in-place` · `vs-rest` · `python-python` · `topology-flip` | In-place items + Postgres + DTOs + converted tests; SPEED c=1/c=4 vs ephemeral upstream REST; React OpenAPI callers deferred; **pending boss audit** |
 | [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up: timed flips + REST A/B (REST slightly faster; long→JS strings) |
 | [`gc-php-node-fixture/`](./gc-php-node-fixture/) | First-party PHP catalog-quote fixture (Bagisto deferred — public REST) | **PHP → Node.js** | `fe-to-be` · `cross-language` · `topology-flip` · `php-node` · `composer-npm` | Day-10/Dec-15 catch-up: Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
 

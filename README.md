@@ -21,7 +21,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
+| [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart **in-place**) | .NET → .NET | `vs-grpc` · `topology-flip` · `dotnet-dotnet` · `in-place` | In-place cartservice + converted tests; Redis; DTO returns; SPEED c=1/c=4 vs ephemeral upstream gRPC (c=4 favors gRPC); Go callers deferred |
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency surgical) | **Node.js → .NET** | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` · `node-dotnet` | Day-5 / Dec-10 catch-up: reverse of cart; timed flip; gRPC/REST A/B (~2.1× vs gRPC; REST faster) |
 | [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
 | [`gc-php-node-fixture/`](./gc-php-node-fixture/) | PHP catalog-quote fixture → Node BFF | **PHP → Node.js** | `cross-language` · `topology-flip` · `php-node` · `composer-npm` · `fe-to-be` | Day-10/Dec-15 catch-up (also listed under FE/BFF) |

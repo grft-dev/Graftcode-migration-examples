@@ -1,0 +1,13 @@
+{
+  "lane": "grpc-upstream-dotnet",
+  "concurrency": 4,
+  "n": 80,
+  "errors": 0,
+  "p50_ms": 1.726,
+  "p95_ms": 5.648,
+  "p99_ms": 5.997,
+  "wall_s": 0.05,
+  "op": "AddItem\u002BGetCart\u002BEmptyCart",
+  "redis": "127.0.0.1:6379",
+  "control": "ephemeral upstream cartservice @ pin (not in showcase tree)"
+}

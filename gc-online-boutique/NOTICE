@@ -9,12 +9,11 @@ This repository folder includes code derived from:
   Date:    2026-10-27
   License: Apache-2.0 (see ./LICENSE)
 
-Upstream copyright notices in copied sources (cartservice cartstore, Cart.proto,
-CartService.cs, and related files under ./upstream/) are preserved in those files.
+Upstream copyright notices in copied sources under ./src/cartservice/ are preserved
+in those files.
 
 ---
 
-Graftcode-authored additions (CartReceiver façade/host, Node caller fixtures,
-gRPC control host/scripts, benchmarks harness, catalog documentation) are
-Copyright (c) Graftcode contributors and provided under Apache-2.0 unless a
-file says otherwise.
+Graftcode-authored conversion edits (Graft Receiver surface, DTOs, CartStoreHost,
+converted tests, benchmarks docs/results, catalog documentation) are Copyright (c)
+Graftcode contributors and provided under Apache-2.0 unless a file says otherwise.

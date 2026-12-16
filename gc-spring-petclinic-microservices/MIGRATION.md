@@ -1,42 +1,53 @@
-# Migration notes — Day-3 (Dec 8 cadence) petclinic microservices
+# Migration notes — Spring Petclinic Microservices (in-place)
 
-## In scope
+## What was converted (in place)
 
-- **Boundary:** API-gateway-style **customers ↔ visits** aggregation (upstream `CustomersServiceClient` + `VisitsServiceClient` WebClient REST glue).
-- **Pair:** Java/JVM → Java/JVM (Maven Grafts).
-- **Receivers:** `CustomersReceiverFacade` + `VisitsReceiverFacade` over showcase in-memory stores seeded like petclinic sample data.
-- **Caller:** Java aggregator fixture (owner JSON + visits JSON) replacing dual WebClient calls.
-- **Fair control:** same façades exposed via JDK `HttpServer` REST (`RestControlHost`) — no Eureka/Config Server required for the proof pack.
-- **Public/browser HTTP:** out of scope for this surgical path (keep edge REST conceptually).
+Pinned upstream modules: `spring-petclinic-customers-service` + `spring-petclinic-visits-service` @ `13ada3ceb08d51569ce8a0fbb20f34ca64a6ef8c`.
 
-## Out of scope
-
-- Full Spring Cloud stack (Eureka, Config Server, Admin, GenAI, Vue UI).
-- Dual-path deletion of WebClient from upstream `api-gateway` sources (Graft path is **additive**).
-- Claiming fewer total LOC or “replaces all microservice glue.”
-- Cross-language Callers (Day-8 matrix covers Java→Node).
-- Universal streaming.
-
-## What changed (Graftcode)
-
-| Area | Path |
+| Before (REST / Spring MVC) | After (Graft) |
 |---|---|
-| Customers Receiver | `src/Graft/customers-receiver/` |
-| Visits Receiver | `src/Graft/visits-receiver/` |
-| Aggregator caller + benches | `src/Graft/fixtures/java-aggregator-caller/` |
-| REST control | `src/Graft/fixtures/rest-control/` |
-| Gateway script | `src/Graft/scripts/run-gg-petclinic.sh` |
-| Speed / flip results | `benchmarks/SPEED.md` + `src/Graft/benchmarks/results/2026-12-08-petclinic-day3/` |
+| `OwnerResource` + `PetResource` | `public static` Receiver `Customers` |
+| `VisitResource` | `public static` Receiver `Visits` |
+| Jackson/`List` response shapes | Portable DTOs (`OwnerDto`, `PetDto`, `PetTypeDto`, `VisitDto`) with **arrays** |
+| Spring Boot WebMVC host | Graftcode Gateway `gg` + `CustomersJpaHost` / `VisitsJpaHost` (Spring Data JPA, no WebMVC) |
+| `@WebMvcTest` + MockMvc | Same scenarios calling Graft Receiver surface |
+| Eureka / Config client / MetricConfig | Removed from converted modules (transport is Graft) |
 
-## Topology flip
+**Persistence:** upstream Spring Data JPA + HSQLDB (`application-graft.yml`) or `MYSQL_URL` — same schema/data scripts as upstream.
 
-| Flip | Result |
+**Net LOC (all `*.java` under customers+visits):** upstream pin **1333** → converted **1240** (**−93**).
+
+This is an **in-place conversion** of the customers/visits REST boundary — not an additive `src/Graft/` lane.
+
+## Exact files changed (high level)
+
+| Path | Change |
 |---|---|
-| Gateway host `:9080` → `:9180` (config-only `GraftConfig.host`) | Timed — see SPEED.md |
-| `inmemory` → remote (same process; Java 21 modules on startup `-cp`) | Timed + verified (kill Gateway → WS fail) |
-| REST config-only flip | **N/A** — needs base URL / process change |
+| `…/customers/Customers.java` | **new** Graft Receiver (was Owner+Pet REST) |
+| `…/customers/CustomersJpaHost.java` | **new** non-web Spring JPA bootstrap for `gg` |
+| `…/customers/web/dto/*` | **new** portable DTOs |
+| `…/customers/web/*Resource*.java` | **removed** |
+| `…/visits/Visits.java` | **new** Graft Receiver (was VisitResource) |
+| `…/visits/VisitsJpaHost.java` | **new** non-web Spring JPA bootstrap |
+| `…/visits/web/VisitResource.java` | **removed** |
+| `PetResourceTest` / `VisitResourceTest` | MockMvc → Graft calls |
+| `CustomersJpaTest` | **new** real HSQLDB JPA smoke via host |
+| Module POMs | Drop Web/Cloud; shade `*-graft.jar` for GMA (Boot fat hides types) |
+| `spring-petclinic-api-gateway/` | **not vendored** — WebClient callers deferred (see gap) |
+| Day-3 `src/Graft/` additive pack | **deleted** |
+
+## Out of scope / gap for Michał
+
+1. **API-gateway `CustomersServiceClient` / `VisitsServiceClient` (WebClient)** — real S2S callers. Deferred like Boutique’s Go checkout: converting them needs a working **Java Maven Graft Caller**. On this Project Key feed, Maven Caller URLs return **404** and npm Caller install returned **500** for the published Spring Boot **shade uber-jar** Receivers (~43 MB) even though Vision/`gg` host successfully. Do **not** invent Node callers (sibling #23 aborted for that).
+2. **Spring Boot → `gg` packaging** — Boot fat `BOOT-INF` layout is invisible to GMA; thin jars miss JPA deps at runtime; shade uber-jar works locally but appears to break GSMU Caller package publish. Product ask: first-class Spring Data JPA hosting without 43 MB shade / broken Maven feed.
+3. Full Spring Cloud stack (Eureka, Config Server, Admin, GenAI, Vue UI).
+
+## Proof
+
+- Tests: `mvn -pl spring-petclinic-customers-service,spring-petclinic-visits-service -am test`
+- Host: `gg --runtime java --modules <customers-*-graft.jar>,<visits-*-graft.jar> --types …Customers,…Visits`
+- Speed: [benchmarks/SPEED.md](./benchmarks/SPEED.md) — in-proc JPA microbench; **remote Graft Caller lanes N/A** until Maven/npm feed serves these packages
 
 ## Secrets
 
-- Never commit `GRAFTCODE_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`.
-- Stable Maven registry: Project Key feed (`…__graftcode`). Artifact hash suffix comes from Gateway publish — re-copy from `gg` / Vision stdout if republished.
+Never commit `GRAFTCODE_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`. Copy Caller coordinates from `gg` / Vision stdout after each republish.

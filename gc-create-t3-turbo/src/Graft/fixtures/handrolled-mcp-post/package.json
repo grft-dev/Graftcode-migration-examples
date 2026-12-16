@@ -1,0 +1,10 @@
+{
+  "name": "gc-create-t3-turbo-handrolled-mcp-post",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Thin hand-rolled MCP control wrapping the same PostStore (LOC comparison)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

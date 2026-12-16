@@ -1,0 +1,1 @@
+{"ok":true,"mcpUrl":"http://127.0.0.1:9081/mcp","toolCount":7,"tools":["ping","listPostsJson","getPostJson","createPost","deletePost","countPosts","resetStore"],"createdId":"234e89cb-e6a0-458f-8058-725a172aaaff","listCount":3,"digest":"fa175c7142ec6da6"}

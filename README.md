@@ -46,7 +46,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) | Node.js → Node.js | `vs-trpc` · `node-node` · `topology-flip` · `typescript` | Day-4 |
+| [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) | Node.js → Node.js | `vs-trpc` · `node-node` · `topology-flip` · `typescript` · `mcp-exposure` · `ai-agent-tools` | Day-4 + MCP proof (2026-12-16) |
 
 
 ### Same-language Python (pip + import discipline)

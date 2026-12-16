@@ -33,6 +33,11 @@ export const postRouter = t.router({
     .input(z.object({ id: z.string() }))
     .mutation(({ input }) => PostStore.deletePost(input.id)),
   countPosts: t.procedure.query(() => PostStore.countPosts()),
+  /** Test helper — clears store then re-seeds (parity with Graft Receiver). */
+  resetStore: t.procedure.mutation(() => {
+    PostStore.reset();
+    return true;
+  }),
 });
 
 const handler = createHTTPHandler({

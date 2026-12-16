@@ -1,0 +1,17 @@
+Graftcode migration showcase: gc-ruby-dotnet-fixture
+====================================================
+
+This folder is a first-party MIT fixture (not a third-party app fork).
+
+  Project: Small Ruby Receiver → .NET Caller (order-pricing)
+  Purpose: Rotation day 11 — RubyGems + require-name normalization
+  License: MIT (see ./LICENSE)
+  Date:    2026-12-16
+
+Bagisto and other full Ruby apps were deferred (public REST / license fit).
+
+---
+
+Graftcode-authored additions (Receiver gem, GraftConfig callers, REST control,
+benchmarks, documentation) are Copyright (c) Graftcode contributors and
+provided under MIT unless a file says otherwise.

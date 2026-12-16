@@ -1,0 +1,17 @@
+{
+  "when": "2026-12-16T09:59:34.152Z",
+  "mode": "rest",
+  "lane": "rest-http",
+  "pair": "Ruby→.NET fixture control",
+  "op": "POST /quote-total SKU-TEA x2 PL",
+  "concurrency": 4,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 79.277425000015,
+  "p50Ms": 1.4843030000122326,
+  "p90Ms": 2.1519320000038533,
+  "p99Ms": 3.209131999994952,
+  "minMs": 0.4263710000032006,
+  "maxMs": 4.693782999993346,
+  "base": "http://127.0.0.1:7002"
+}

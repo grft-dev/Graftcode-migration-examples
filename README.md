@@ -25,6 +25,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency surgical) | **Node.js → .NET** | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` · `node-dotnet` | Day-5 / Dec-10 catch-up: reverse of cart; timed flip; gRPC/REST A/B (~2.1× vs gRPC; REST faster) |
 | [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
 | [`gc-php-node-fixture/`](./gc-php-node-fixture/) | PHP catalog-quote fixture → Node BFF | **PHP → Node.js** | `cross-language` · `topology-flip` · `php-node` · `composer-npm` · `fe-to-be` | Day-10/Dec-15 catch-up (also listed under FE/BFF) |
+| [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | First-party MIT `order-pricing` Ruby gem fixture | **Ruby → .NET** | `cross-language` · `topology-flip` · `polyglot` · `ruby-dotnet` · `rubygems-require-normalization` | Day-11 / Dec-16: NuGet Caller; timed flips; REST A/B (~2.3× c=1 / c=4) |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 
@@ -53,6 +54,12 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-online-boutique-recs-email/`](./gc-online-boutique-recs-email/) | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (recs↔email surgical) | **Python 3 → Python 3** | `python-python` · `topology-flip` · `vs-grpc` · `polyglot` · `pip-import-discipline` | Day-9 / Dec-14 catch-up: timed flips; REST A/B (~1.44× c=1; ~0.98× c=4) |
+
+### RubyGems fixture (require-name normalization)
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | First-party MIT `order-pricing` (gem `order-pricing` / require `order_pricing`) | **Ruby → .NET** | `ruby-dotnet` · `rubygems-require-normalization` · `cross-language` · `topology-flip` · `polyglot` | Day-11 / Dec-16: timed flips; REST A/B (~2.3×) |
 
 Future migrations will be added as sibling folders, grouped here by use case (not by date).
 

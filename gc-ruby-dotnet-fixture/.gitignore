@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.bundle/
+**/vendor/bundle/
+**/hypertube.lic
+.env
+.env.*
+*.user
+.DS_Store

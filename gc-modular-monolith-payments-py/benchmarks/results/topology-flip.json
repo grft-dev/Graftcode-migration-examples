@@ -1,0 +1,46 @@
+{
+  "when": "2026-12-16T09:46:05.560231+00:00",
+  "pair": ".NET\u2192Python",
+  "machine": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "cpus": 4
+  },
+  "modeA": {
+    "ok": true,
+    "wallMs": 1194,
+    "note": "inmemory .NET Receiver DLL from Python Caller (Hypertube)"
+  },
+  "flip": {
+    "wallMs": 169,
+    "wallSec": 0.169,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Config-only GraftConfig.host retarget (inmemory\u2192ws://\u2026) via separate smoke processes; 0 source edits.",
+    "ok": true
+  },
+  "reverse": {
+    "wallMs": 1121,
+    "wallSec": 1.121,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "hostRetarget": {
+    "wallMs": 182,
+    "wallSec": 0.182,
+    "from": "ws://127.0.0.1:9080/ws",
+    "to": "ws://127.0.0.1:9180/ws",
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "restControl": {
+    "status": "Config-only in-process\u2194remote flip N/A for REST \u2014 needs new HTTP host + client base URL (see MIGRATION.md)."
+  }
+}

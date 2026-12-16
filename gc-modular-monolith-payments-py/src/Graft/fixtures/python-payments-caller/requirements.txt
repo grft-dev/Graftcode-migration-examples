@@ -1,0 +1,4 @@
+# Graft package itself comes from the Vision / gg pip install line
+# (Project Key registry). See MIGRATION.md for the 1.0.0 vs 1.0.0+0 wheel fix.
+# Runtime dependency pulled by the Graft wheel:
+hypertube-python-sdk==3.2.1

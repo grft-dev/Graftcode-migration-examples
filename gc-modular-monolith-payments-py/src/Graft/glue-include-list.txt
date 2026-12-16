@@ -1,0 +1,10 @@
+# Integration glue only (Day-7 thin Payments fixture). Physical LOC via wc -l.
+src/Graft/PaymentsReceiver/PaymentsReceiverFacade.cs
+src/Graft/PaymentsReceiver/PaymentStore.cs
+src/Graft/fixtures/python-payments-caller/smoke.py
+src/Graft/fixtures/python-payments-caller/bench.py
+src/Graft/fixtures/python-payments-caller/flip.py
+src/Graft/fixtures/rest-payments-control/server.py
+src/Graft/fixtures/rest-payments-control/client_smoke.py
+src/Graft/fixtures/rest-payments-control/bench.py
+src/Graft/scripts/run-gg-payments.sh

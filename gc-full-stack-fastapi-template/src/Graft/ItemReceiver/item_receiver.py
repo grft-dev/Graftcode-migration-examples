@@ -23,6 +23,7 @@ class ItemReceiver:
 
     @staticmethod
     def get_item_json(item_id: str) -> str:
+        """Item as JSON, or the JSON literal ``null`` when the id is unknown."""
         return _ItemStore.get_json(item_id)
 
     @staticmethod
@@ -43,5 +44,10 @@ class ItemReceiver:
 
     @staticmethod
     def reset_store() -> bool:
+        """Wipe all items (demo/benchmark helper, NO auth).
+
+        Not exposed by default: run-gg-items.sh only adds it to --methods when
+        GG_EXPOSE_RESET=1. Never expose this on a shared/public gateway.
+        """
         _ItemStore.reset()
         return True

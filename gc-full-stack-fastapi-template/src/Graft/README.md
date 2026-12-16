@@ -6,24 +6,25 @@ Python Receiver + Node Caller fixtures for Day-6.
 ItemReceiver/          # Python module (pyproject name: item-receiver)
 fixtures/graft-item-caller/   # Node smoke / bench / flip
 fixtures/rest-item-control/   # FastAPI HTTP control + Node clients
-scripts/run-gg-items.sh
+scripts/run-gg-items.sh       # Linux/macOS (bash)
+scripts/run-gg-items.ps1      # Windows (PowerShell)
 ```
 
-Host:
+Host (terminal 1):
 
 ```bash
-export PATH="$HOME/.local/bin:$HOME/.grft/bin:$PATH"
-# optional: GRAFTCODE_PROJECT_KEY for stable registry
-./scripts/run-gg-items.sh
+./scripts/run-gg-items.sh        # Windows: .\scripts\run-gg-items.ps1
+# optional: GG_BIN, GRAFTCODE_PROJECT_KEY (stable registry), GG_EXPOSE_RESET=1 (local demo only)
 ```
 
-Install the npm line printed by `gg` / Vision into `fixtures/graft-item-caller`, then:
+Caller (terminal 2, gateway running):
 
 ```bash
 cd fixtures/graft-item-caller
-npm install
-npm install hypertube-binaries@^3.2.3   # needed for inmemory
+npm run setup                    # registry + package from gg /discover -> .npmrc + npm install
 node smoke.mjs remote
 # HYPERTUBE_KEY=… from docs quick-start (not Project Key)
 node smoke.mjs inmemory
 ```
+
+See the top-level README for prerequisites and the security note.

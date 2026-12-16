@@ -1,4 +1,10 @@
-# Copy registry line from gg / Vision stdout after hosting ItemReceiver.
-# Free feeds churn on Gateway restart; prefer Project Key stable __graftcode id.
+# Normally you do NOT need this file: `npm run setup` (setup-graft.mjs) reads the
+# current registry from the running gateway (GET http://127.0.0.1:9080/discover)
+# and writes ./.npmrc for you (gitignored).
+#
+# Manual alternative: copy the registry from the "npm install --registry ..." line
+# that gg prints, save as .npmrc, then
+#   npm install --no-save @graft/pypi-item-receiver_<hash>@1.0.0
+# Free (no Project Key) registry ids change on every Gateway restart.
 # Example (DO NOT commit a real id):
-# @graft:registry=https://grft.dev/<id>__graftcode
+# @graft:registry=https://grft.dev/<id>__free

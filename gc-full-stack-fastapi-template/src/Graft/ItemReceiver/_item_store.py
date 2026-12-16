@@ -48,8 +48,8 @@ class _ItemStore:
     def get_json(cls, item_id: str) -> str:
         with cls._lock:
             item = cls._items.get(item_id)
-        if item is None:
-            return ""
+        # JSON "null" (not "") so callers can always JSON.parse the result
+        # and get a clear not-found value (REST control answers 404 here).
         return json.dumps(item)
 
     @classmethod

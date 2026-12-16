@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Node Graft Caller for FastAPI items domain — Day-6 showcase (Python→Node)",
   "scripts": {
+    "setup": "node setup-graft.mjs",
     "smoke": "node smoke.mjs",
     "bench": "node bench.mjs",
     "flip": "node flip.mjs"
@@ -13,7 +14,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@graft/pypi-item-receiver_u1duhb": "^1.0.0",
     "hypertube-binaries": "^3.2.3"
   }
 }

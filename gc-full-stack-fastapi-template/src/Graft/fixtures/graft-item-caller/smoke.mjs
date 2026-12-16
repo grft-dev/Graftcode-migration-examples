@@ -3,8 +3,9 @@
  * Smoke: create_item → get_item_json → list_items_json → delete_item via Graft.
  * Usage: node smoke.mjs [remote|inmemory]
  *
- * Install the Graft first (Vision / gg stdout), e.g.:
- *   npm install --registry https://grft.dev/<id>__graftcode @graft/npm-item-receiver@1.0.0
+ * Install the Graft first, with the gateway running:
+ *   npm run setup        # reads registry + package from gg /discover
+ * (installs @graft/pypi-item-receiver_<hash>@1.0.0 from https://grft.dev/<id>__free)
  *
  * inmemory also needs Hypertube activation:
  *   export HYPERTUBE_KEY=…   # docs quick-start sample — NOT Portal Project Key
@@ -96,8 +97,9 @@ async function main() {
 
   const deleted = await ItemReceiver.deleteItem(id);
   console.log(`deleteItem => ${deleted}`);
-  const after = await ItemReceiver.getItemJson(id);
-  if (after !== "") {
+  // get_item_json returns the JSON literal "null" for a missing item.
+  const after = JSON.parse(await ItemReceiver.getItemJson(id));
+  if (after !== null) {
     console.error("SMOKE FAIL: item still present after delete");
     process.exit(1);
   }

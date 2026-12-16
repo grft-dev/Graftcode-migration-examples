@@ -14,25 +14,49 @@ We surgically Grafted the template’s **items** domain onto a **Python 3 Receiv
 
 ## How to run
 
-Prereqs: Python 3.11+ with `libpython3-dev`, Node.js 22+, Graftcode Gateway `gg` 1.5.x, FastAPI+uvicorn for the REST control.
+### Prerequisites
+
+| What | Version / note |
+|------|----------------|
+| Graftcode Gateway `gg` | 1.5.x (tested 1.5.2). Linux/macOS: `curl -fsSL https://grft.dev/get \| sh`; Windows: `iwr https://grft.dev/get \| iex`, or unzip `gg_<os>_<arch>` from [releases](https://github.com/grft-dev/graftcode-gateway/releases) and point `GG_BIN` at it |
+| Python | 3.11+ with the shared library gg can load (`libpython3.X.so` → `libpython3-dev` on Debian/Ubuntu; `python3XX.dll` ships with the python.org Windows installer). Tested: 3.12 (Linux), 3.14 (Windows) |
+| Node.js | 22+ (tested 22 and 24) |
+| Internet | gg uploads the model to grft.dev and serves the generated npm package from a `https://grft.dev/<id>__free` registry |
+| `HYPERTUBE_KEY` | only for `inmemory` mode — the sample key from the Graftcode docs quick-start (not the Portal Project Key) |
+| FastAPI + uvicorn | only for the REST control lane (`pip install fastapi uvicorn`) |
+
+### Run in 5 minutes (remote mode)
+
+Terminal 1 — host the Python Receiver:
 
 ```bash
 git clone https://github.com/grft-dev/Graftcode-migration-examples.git
 cd Graftcode-migration-examples/gc-full-stack-fastapi-template
+./src/Graft/scripts/run-gg-items.sh          # Windows: .\src\Graft\scripts\run-gg-items.ps1
+# optional: GG_BIN=/path/to/gg, GRAFTCODE_PROJECT_KEY=… (stable registry; never commit)
+```
 
-export PATH="$HOME/.local/bin:$HOME/.grft/bin:$PATH"
-# Optional stable registry: export GRAFTCODE_PROJECT_KEY=…  (never commit)
+Wait for the summary table (`WebSocket ws://localhost:9080/ws`).
 
-./src/Graft/scripts/run-gg-items.sh
-# Read npm install --registry … line from gg / Vision stdout.
+Terminal 2 — install the generated Graft and run the smoke test:
 
-cd src/Graft/fixtures/graft-item-caller
-npm install
-npm install --registry https://grft.dev/<id>__graftcode @graft/pypi-item-receiver_<hash>@1.0.0
-npm install hypertube-binaries@^3.2.3
-# Optional inmemory: HYPERTUBE_KEY from Graftcode docs quick-start (not Project Key)
-node smoke.mjs remote
-# node smoke.mjs inmemory
+```bash
+cd Graftcode-migration-examples/gc-full-stack-fastapi-template/src/Graft/fixtures/graft-item-caller
+npm run setup            # asks gg (GET :9080/discover) for the current registry + package, writes .npmrc, installs
+node smoke.mjs remote    # expect: ... SMOKE OK
+```
+
+Why `npm run setup`: without a Project Key the registry id (`https://grft.dev/<id>__free`) changes on every gg restart,
+so the package (`@graft/pypi-item-receiver_<hash>`) is not pinned in `package.json`. Re-run `npm run setup` after
+restarting gg or after a plain `npm install`. If npm (>= 12, `allow-remote=none`) fails with `EALLOWREMOTE`, run
+`GRAFT_ALLOW_REMOTE=1 npm run setup` (adds `--allow-remote=all` to that one install only).
+
+Optional:
+
+```bash
+node bench.mjs remote 1 100                  # writes benchmarks/results/ unless BENCH_OUT_DIR is set
+BENCH_OUT_DIR=../../../../benchmarks/local node bench.mjs remote 4 80
+HYPERTUBE_KEY=… node smoke.mjs inmemory      # in-process mode, needs hypertube-binaries (installed by setup)
 ```
 
 REST control (separate terminal):
@@ -43,6 +67,13 @@ REST_PORT=8090 python3 server.py
 # other shell:
 node client-smoke.mjs
 ```
+
+### Security — demo only
+
+This façade has **no authentication and no per-user ownership** (upstream uses `CurrentUser` + `owner_id`).
+Anyone who can reach the gateway port can read and modify every item. Run it on localhost only; do not expose
+this gateway as a real API. `reset_store` (wipe all items) is **not** in `--methods` by default — set
+`GG_EXPOSE_RESET=1` only for a local demo.
 
 ## Links
 

@@ -1,3 +1,0 @@
-2026-12-16 09:45:34	Thread ID: 140272655761536	Python Launcher: Exception code 006. 
-Cannot find Python installed on this machine. 
-Install Python3 (on windows) or libpython3-dev (on linux or macOS)

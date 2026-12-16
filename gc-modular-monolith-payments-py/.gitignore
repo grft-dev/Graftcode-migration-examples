@@ -10,3 +10,5 @@ graftcode-config.*
 hypertube.lic
 *.user
 .vs/
+_HypertubeNativeErrorLogger_*.txt
+=*

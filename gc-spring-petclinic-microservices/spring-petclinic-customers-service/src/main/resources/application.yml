@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: customers-service
+  main:
+    web-application-type: none

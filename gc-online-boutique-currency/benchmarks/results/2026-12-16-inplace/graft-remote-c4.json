@@ -1,0 +1,13 @@
+{
+  "lane": "graft-remote",
+  "concurrency": 4,
+  "n": 80,
+  "warmups": 10,
+  "errors": 0,
+  "wall_ms": 37.073,
+  "p50_ms": 1.432,
+  "p95_ms": 6.508,
+  "p99_ms": 8.189,
+  "host": "ws://127.0.0.1:9080/ws",
+  "op": "convert(USD,EUR,100,0)"
+}

@@ -1,0 +1,13 @@
+{
+  "lane": "grpc-upstream",
+  "concurrency": 4,
+  "n": 80,
+  "warmups": 10,
+  "errors": 0,
+  "wall_ms": 46.332,
+  "p50_ms": 2.344,
+  "p95_ms": 2.555,
+  "p99_ms": 2.861,
+  "target": "127.0.0.1:7000",
+  "op": "Convert(USD→EUR,100,0)"
+}

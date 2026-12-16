@@ -1,0 +1,54 @@
+{
+  "when": "2026-12-16",
+  "pair": "Ruby\u2192.NET",
+  "glueLoc": 572,
+  "files": 11,
+  "includeList": "src/Graft/glue-include-list.txt",
+  "note": "Additive fixture glue; no LOC-reduction claim",
+  "perFile": [
+    {
+      "path": "src/Graft/OrderPricingReceiver/order-pricing.gemspec",
+      "loc": 11
+    },
+    {
+      "path": "src/Graft/OrderPricingReceiver/Gemfile",
+      "loc": 2
+    },
+    {
+      "path": "src/Graft/OrderPricingReceiver/lib/order_pricing.rb",
+      "loc": 2
+    },
+    {
+      "path": "src/Graft/OrderPricingReceiver/lib/order_pricing/store.rb",
+      "loc": 61
+    },
+    {
+      "path": "src/Graft/OrderPricingReceiver/lib/order_pricing/receiver.rb",
+      "loc": 25
+    },
+    {
+      "path": "src/Graft/fixtures/dotnet-order-caller/OrderCaller.csproj",
+      "loc": 12
+    },
+    {
+      "path": "src/Graft/fixtures/dotnet-order-caller/nuget.config",
+      "loc": 9
+    },
+    {
+      "path": "src/Graft/fixtures/dotnet-order-caller/Program.cs",
+      "loc": 298
+    },
+    {
+      "path": "src/Graft/fixtures/rest-order-control/server.rb",
+      "loc": 43
+    },
+    {
+      "path": "src/Graft/fixtures/rest-order-control/bench.rb",
+      "loc": 78
+    },
+    {
+      "path": "src/Graft/scripts/run-gg-order-pricing.sh",
+      "loc": 31
+    }
+  ]
+}

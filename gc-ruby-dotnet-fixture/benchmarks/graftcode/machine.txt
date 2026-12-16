@@ -1,0 +1,8 @@
+date_utc=2026-12-16T09:59:19Z
+uname=Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Mon Dec 14 20:34:02 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+cpu=4 cores
+model name	: Intel(R) Xeon(R) Processor
+mem_kb=16387312
+ruby=ruby 3.2.3 (2024-01-18 revision 52bb2ac0a6) [x86_64-linux-gnu]
+dotnet=8.0.428
+gg=1.5.2

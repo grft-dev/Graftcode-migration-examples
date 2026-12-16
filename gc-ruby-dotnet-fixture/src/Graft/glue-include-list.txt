@@ -1,0 +1,12 @@
+# Additive Graft glue for day-11 Ruby→.NET fixture (not a LOC-reduction claim).
+src/Graft/OrderPricingReceiver/order-pricing.gemspec
+src/Graft/OrderPricingReceiver/Gemfile
+src/Graft/OrderPricingReceiver/lib/order_pricing.rb
+src/Graft/OrderPricingReceiver/lib/order_pricing/store.rb
+src/Graft/OrderPricingReceiver/lib/order_pricing/receiver.rb
+src/Graft/fixtures/dotnet-order-caller/OrderCaller.csproj
+src/Graft/fixtures/dotnet-order-caller/nuget.config
+src/Graft/fixtures/dotnet-order-caller/Program.cs
+src/Graft/fixtures/rest-order-control/server.rb
+src/Graft/fixtures/rest-order-control/bench.rb
+src/Graft/scripts/run-gg-order-pricing.sh

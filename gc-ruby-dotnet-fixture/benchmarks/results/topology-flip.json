@@ -1,0 +1,42 @@
+{
+  "when": "2026-12-16T09:59:18.3449208Z",
+  "pair": "Ruby\u2192.NET",
+  "modeA": {
+    "ok": true,
+    "wallMs": 248,
+    "note": "inmemory Ruby Receiver from .NET Caller (Hypertube)"
+  },
+  "flip": {
+    "wallMs": 1,
+    "wallSec": 0.001,
+    "filesTouched": 0,
+    "locTouched": 0,
+    "method": "Same-process GraftConfig.Host retarget (inmemory\u2192ws://\u2026) with 0 source edits; Hypertube already warm from Mode A."
+  },
+  "reverse": {
+    "wallMs": 0,
+    "wallSec": 0,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "modeB": {
+    "ok": true,
+    "host": "ws://127.0.0.1:9080/ws"
+  },
+  "hostRetarget": {
+    "wallMs": 0,
+    "wallSec": 0,
+    "from": "ws://127.0.0.1:9080/ws",
+    "to": "ws://127.0.0.1:9180/ws",
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "restControl": {
+    "status": "Config-only flip N/A for REST \u2014 needs new base URL / host process."
+  },
+  "grpcControl": {
+    "status": "N/A \u2014 fixture uses REST control only (no gRPC surface)."
+  }
+}

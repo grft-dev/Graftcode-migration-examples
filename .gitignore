@@ -33,3 +33,8 @@ Thumbs.db
 
 # Java / Maven
 **/target/
+
+# Ruby
+**/Gemfile.lock
+**/.bundle/
+**/vendor/bundle/

@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router"
 import {
   type AccessToken,
   loginApi,
+  setAuthToken,
   type UserPublic,
   type UserRegister,
   usersApi,
@@ -39,7 +40,7 @@ const useAuth = () => {
 
   const login = async (data: AccessToken) => {
     const token = await loginApi.loginAccessToken(data.username, data.password)
-    localStorage.setItem("access_token", token.access_token)
+    setAuthToken(token.access_token)
   }
 
   const loginMutation = useMutation({
@@ -51,7 +52,7 @@ const useAuth = () => {
   })
 
   const logout = () => {
-    localStorage.removeItem("access_token")
+    setAuthToken(null)
     navigate({ to: "/login" })
   }
 

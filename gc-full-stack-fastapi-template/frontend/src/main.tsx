@@ -9,13 +9,13 @@ import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
 import { ThemeProvider } from "./components/theme-provider"
 import { Toaster } from "./components/ui/sonner"
-import { ApiError } from "./graft"
+import { ApiError, setAuthToken } from "./graft"
 import "./index.css"
 import { routeTree } from "./routeTree.gen"
 
 const handleApiError = (error: Error) => {
   if (error instanceof ApiError && [401, 403].includes(error.status)) {
-    localStorage.removeItem("access_token")
+    setAuthToken(null)
     window.location.href = "/login"
   }
 }

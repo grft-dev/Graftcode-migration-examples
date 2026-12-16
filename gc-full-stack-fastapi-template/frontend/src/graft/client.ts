@@ -8,8 +8,12 @@
  * the source does not depend on the registry hash in the real package name
  * (@graft/pypi-fastapi-template-api_<hash>).
  *
- * Transport: WebSocket to gg (browser WebSockets cannot carry custom headers),
- * stateless mode; the access token is passed as the first method argument.
+ * Transport: WebSocket to gg, stateless mode. Auth: the JWT is set ONCE as the
+ * "Authorization: Bearer <jwt>" header via GraftConfig.setHeaders (setAuthToken
+ * below: on login, on page load, cleared on logout). The SDK sends it with every
+ * call - in the browser as per-call context metadata inside the WebSocket message
+ * (browsers cannot set WebSocket handshake headers), in Node.js as handshake
+ * headers - and gg hands it to the Python facade via graftcode-context.
  */
 import {
   ItemPublic as GItemPublic,
@@ -146,10 +150,29 @@ async function callPage<T, E>(
 
 export const getToken = () => localStorage.getItem("access_token") ?? ""
 
+const bearer = (token: string) => ({ Authorization: `Bearer ${token}` })
+
+/**
+ * Store the access token and (re)configure the Authorization header that the
+ * graft client sends with every call. Pass null on logout.
+ */
+export function setAuthToken(token: string | null) {
+  if (token) {
+    localStorage.setItem("access_token", token)
+    GraftConfig.setHeaders(bearer(token))
+  } else {
+    localStorage.removeItem("access_token")
+    GraftConfig.setHeaders({})
+  }
+}
+
+// Page reload: restore the header from the persisted token.
+if (getToken()) GraftConfig.setHeaders(bearer(getToken()))
+
 export const loginApi = {
   loginAccessToken: (username: string, password: string) =>
     call<Token>(() => LoginService.loginAccessToken(username, password)),
-  testToken: () => call<UserPublic>(() => LoginService.testToken(getToken())),
+  testToken: () => call<UserPublic>(() => LoginService.testToken()),
   recoverPassword: (email: string) =>
     call<Message>(() => LoginService.recoverPassword(email)),
   resetPassword: (resetToken: string, newPassword: string) =>
@@ -159,13 +182,12 @@ export const loginApi = {
 export const usersApi = {
   readUsers: (skip = 0, limit = 100) =>
     callPage<UserPublic, GUserPublic>(
-      () => UsersService.readUsers(getToken(), skip, limit),
+      () => UsersService.readUsers(skip, limit),
       GUserPublic,
     ) as Promise<UsersPublic>,
   createUser: (u: UserCreate) =>
     call<UserPublic>(() =>
       UsersService.createUser(
-        getToken(),
         u.email,
         u.password,
         u.full_name ?? "",
@@ -173,27 +195,25 @@ export const usersApi = {
         u.is_superuser ?? false,
       ),
     ),
-  readUserMe: () => call<UserPublic>(() => UsersService.readUserMe(getToken())),
+  readUserMe: () => call<UserPublic>(() => UsersService.readUserMe()),
   updateUserMe: (u: UserUpdateMe) =>
     call<UserPublic>(() =>
-      UsersService.updateUserMe(getToken(), u.full_name ?? "", u.email ?? ""),
+      UsersService.updateUserMe(u.full_name ?? "", u.email ?? ""),
     ),
   updatePasswordMe: (currentPassword: string, newPassword: string) =>
     call<Message>(() =>
-      UsersService.updatePasswordMe(getToken(), currentPassword, newPassword),
+      UsersService.updatePasswordMe(currentPassword, newPassword),
     ),
-  deleteUserMe: () =>
-    call<Message>(() => UsersService.deleteUserMe(getToken())),
+  deleteUserMe: () => call<Message>(() => UsersService.deleteUserMe()),
   registerUser: (u: UserRegister) =>
     call<UserPublic>(() =>
       UsersService.registerUser(u.email, u.password, u.full_name ?? ""),
     ),
   readUserById: (userId: string) =>
-    call<UserPublic>(() => UsersService.readUserById(getToken(), userId)),
+    call<UserPublic>(() => UsersService.readUserById(userId)),
   updateUser: (userId: string, u: UserUpdate) =>
     call<UserPublic>(() =>
       UsersService.updateUser(
-        getToken(),
         userId,
         u.email ?? "",
         u.password ?? "",
@@ -203,36 +223,29 @@ export const usersApi = {
       ),
     ),
   deleteUser: (userId: string) =>
-    call<Message>(() => UsersService.deleteUser(getToken(), userId)),
+    call<Message>(() => UsersService.deleteUser(userId)),
 }
 
 export const itemsApi = {
   readItems: (skip = 0, limit = 100) =>
     callPage<ItemPublic, GItemPublic>(
-      () => ItemsService.readItems(getToken(), skip, limit),
+      () => ItemsService.readItems(skip, limit),
       GItemPublic,
     ) as Promise<ItemsPublic>,
-  readItem: (id: string) =>
-    call<ItemPublic>(() => ItemsService.readItem(getToken(), id)),
+  readItem: (id: string) => call<ItemPublic>(() => ItemsService.readItem(id)),
   createItem: (i: ItemCreate) =>
     call<ItemPublic>(() =>
-      ItemsService.createItem(getToken(), i.title, i.description ?? ""),
+      ItemsService.createItem(i.title, i.description ?? ""),
     ),
   updateItem: (id: string, i: ItemUpdate) =>
     call<ItemPublic>(() =>
-      ItemsService.updateItem(
-        getToken(),
-        id,
-        i.title ?? "",
-        i.description ?? "",
-      ),
+      ItemsService.updateItem(id, i.title ?? "", i.description ?? ""),
     ),
-  deleteItem: (id: string) =>
-    call<Message>(() => ItemsService.deleteItem(getToken(), id)),
+  deleteItem: (id: string) => call<Message>(() => ItemsService.deleteItem(id)),
 }
 
 export const utilsApi = {
   healthCheck: () => call<boolean>(() => UtilsService.healthCheck()),
   testEmail: (emailTo: string) =>
-    call<Message>(() => UtilsService.testEmail(getToken(), emailTo)),
+    call<Message>(() => UtilsService.testEmail(emailTo)),
 }

@@ -6,6 +6,7 @@
  * Needs: gg backend running (GRAFT_HOST, default ws://127.0.0.1:9180/ws),
  * Postgres migrated + first superuser, mailpit (MAILPIT_HOST, default
  * http://localhost:8025) for the password-recovery flow.
+ * Auth: JWT in the Authorization header via GraftConfig.setHeaders (see as()).
  * Reads FIRST_SUPERUSER / FIRST_SUPERUSER_PASSWORD from ../.env (or env).
  */
 import fs from "node:fs"
@@ -109,6 +110,14 @@ async function expectStatus(name, status, fn) {
   }
 }
 const P = async (p) => plain(await p)
+// Auth like the React app (src/graft/client.ts#setAuthToken): the JWT is set as the
+// "Authorization: Bearer <jwt>" header with GraftConfig.setHeaders and sent with every
+// following call; the backend reads it via graftcode-context. Switching identity in this
+// test = calling setHeaders again (null = no header).
+const as = (token, fn) => {
+  GraftConfig.setHeaders(token ? { Authorization: `Bearer ${token}` } : {})
+  return fn()
+}
 
 const t0 = Date.now()
 const rnd = Math.random().toString(36).slice(2, 8)
@@ -166,41 +175,57 @@ try {
     .access_token
   ok("login A + B", !!A && !!B)
 
-  const meA = await P(UsersService.readUserMe(A))
+  const meA = await P(as(A, () => UsersService.readUserMe()))
   ok(
     "readUserMe(A)",
     meA.id === a.id && meA.full_name === userA.name,
     JSON.stringify(meA),
   )
-  const tt = await P(LoginService.testToken(A))
+  const tt = await P(as(A, () => LoginService.testToken()))
   ok("testToken(A)", tt.email === userA.email)
+  await expectStatus("readUserMe(no Authorization header) -> 401", 401, () =>
+    as(null, () => UsersService.readUserMe()),
+  )
+  await expectStatus("readItems(no Authorization header) -> 401", 401, () =>
+    as(null, () => ItemsService.readItems(0, 10)),
+  )
+  await expectStatus("readUserMe(Basic scheme) -> 401", 401, () => {
+    GraftConfig.setHeaders({ Authorization: "Basic YWJjOmRlZg==" })
+    return UsersService.readUserMe()
+  })
   await expectStatus("readUserMe(bad token) -> 403", 403, () =>
-    UsersService.readUserMe("not-a-jwt"),
+    as("not-a-jwt", () => UsersService.readUserMe()),
   )
 
-  const i1 = await P(ItemsService.createItem(A, "A item 1", "first"))
-  const i2 = await P(ItemsService.createItem(A, "A item 2", ""))
+  const i1 = await P(as(A, () => ItemsService.createItem("A item 1", "first")))
+  const i2 = await P(as(A, () => ItemsService.createItem("A item 2", "")))
   ok(
     "createItem x2 (A)",
     i1.owner_id === a.id && i2.owner_id === a.id,
     JSON.stringify(i1),
   )
   await expectStatus("createItem empty title -> 422", 422, () =>
-    ItemsService.createItem(A, "", "x"),
+    as(A, () => ItemsService.createItem("", "x")),
   )
-  const listA = await page(ItemsService.readItems(A, 0, 100), ItemPublic)
+  const listA = await page(
+    as(A, () => ItemsService.readItems(0, 100)),
+    ItemPublic,
+  )
   ok(
     "readItems(A) sees own 2",
     listA.count === 2 && listA.data.length === 2,
     `count=${listA.count}`,
   )
-  const pageA = await page(ItemsService.readItems(A, 1, 1), ItemPublic)
+  const pageA = await page(
+    as(A, () => ItemsService.readItems(1, 1)),
+    ItemPublic,
+  )
   ok(
     "readItems(A, skip=1, limit=1) pagination",
     pageA.count === 2 && pageA.data.length === 1 && pageA.data[0].id === i1.id,
   )
   const u1 = await P(
-    ItemsService.updateItem(A, i1.id, "A item 1 (edited)", "changed"),
+    as(A, () => ItemsService.updateItem(i1.id, "A item 1 (edited)", "changed")),
   )
   ok(
     "updateItem(A own)",
@@ -208,52 +233,60 @@ try {
   )
   ok(
     "readItem(A own)",
-    (await P(ItemsService.readItem(A, i1.id))).title === "A item 1 (edited)",
+    (await P(as(A, () => ItemsService.readItem(i1.id)))).title ===
+      "A item 1 (edited)",
   )
 
-  const listB = await page(ItemsService.readItems(B, 0, 100), ItemPublic)
+  const listB = await page(
+    as(B, () => ItemsService.readItems(0, 100)),
+    ItemPublic,
+  )
   ok(
     "readItems(B) does not see A's items",
     listB.count === 0,
     `count=${listB.count}`,
   )
   await expectStatus("readItem(B, A's item) -> 403", 403, () =>
-    ItemsService.readItem(B, i1.id),
+    as(B, () => ItemsService.readItem(i1.id)),
   )
   await expectStatus("updateItem(B, A's item) -> 403", 403, () =>
-    ItemsService.updateItem(B, i1.id, "hack", ""),
+    as(B, () => ItemsService.updateItem(i1.id, "hack", "")),
   )
   await expectStatus("deleteItem(B, A's item) -> 403", 403, () =>
-    ItemsService.deleteItem(B, i1.id),
+    as(B, () => ItemsService.deleteItem(i1.id)),
   )
   await expectStatus("readUsers(A non-superuser) -> 403", 403, () =>
-    UsersService.readUsers(A, 0, 100),
+    as(A, () => UsersService.readUsers(0, 100)),
   )
   await expectStatus("createUser(A non-superuser) -> 403", 403, () =>
-    UsersService.createUser(
-      A,
-      `evil-${rnd}@example.com`,
-      "evilpass123",
-      "",
-      true,
-      true,
+    as(A, () =>
+      UsersService.createUser(
+        `evil-${rnd}@example.com`,
+        "evilpass123",
+        "",
+        true,
+        true,
+      ),
     ),
   )
   await expectStatus("updateUser(A -> make self superuser) -> 403", 403, () =>
-    UsersService.updateUser(A, a.id, "", "", "", true, true),
+    as(A, () => UsersService.updateUser(a.id, "", "", "", true, true)),
   )
   await expectStatus("deleteUser(A deletes B) -> 403", 403, () =>
-    UsersService.deleteUser(A, b.id),
+    as(A, () => UsersService.deleteUser(b.id)),
   )
   await expectStatus("readUserById(A reads B) -> 403", 403, () =>
-    UsersService.readUserById(A, b.id),
+    as(A, () => UsersService.readUserById(b.id)),
   )
   ok(
     "readUserById(A reads self)",
-    (await P(UsersService.readUserById(A, a.id))).id === a.id,
+    (await P(as(A, () => UsersService.readUserById(a.id)))).id === a.id,
   )
 
-  const all = await page(ItemsService.readItems(SU, 0, 1000), ItemPublic)
+  const all = await page(
+    as(SU, () => ItemsService.readItems(0, 1000)),
+    ItemPublic,
+  )
   ok(
     "superuser readItems sees A's items",
     all.data.some((x) => x.id === i1.id),
@@ -261,9 +294,12 @@ try {
   )
   ok(
     "superuser readItem(A's item)",
-    (await P(ItemsService.readItem(SU, i2.id))).id === i2.id,
+    (await P(as(SU, () => ItemsService.readItem(i2.id)))).id === i2.id,
   )
-  const users = await page(UsersService.readUsers(SU, 0, 1000), UserPublic)
+  const users = await page(
+    as(SU, () => UsersService.readUsers(0, 1000)),
+    UserPublic,
+  )
   ok(
     "superuser readUsers",
     users.data.some((x) => x.id === a.id) &&
@@ -271,47 +307,56 @@ try {
     `count=${users.count}`,
   )
   const c = await P(
-    UsersService.createUser(
-      SU,
-      `carol-${rnd}@example.com`,
-      "carolpass123",
-      "Carol",
-      true,
-      false,
+    as(SU, () =>
+      UsersService.createUser(
+        `carol-${rnd}@example.com`,
+        "carolpass123",
+        "Carol",
+        true,
+        false,
+      ),
     ),
   )
   ok("superuser createUser", c.email.startsWith("carol-"))
   const bUpd = await P(
-    UsersService.updateUser(SU, b.id, "", "", "Bob Renamed", true, false),
+    as(SU, () =>
+      UsersService.updateUser(b.id, "", "", "Bob Renamed", true, false),
+    ),
   )
   ok("superuser updateUser(B)", bUpd.full_name === "Bob Renamed")
   ok(
     "superuser readUserById(B)",
-    (await P(UsersService.readUserById(SU, b.id))).full_name === "Bob Renamed",
+    (await P(as(SU, () => UsersService.readUserById(b.id)))).full_name ===
+      "Bob Renamed",
   )
   await expectStatus("superuser deleteUserMe -> 403", 403, () =>
-    UsersService.deleteUserMe(SU),
+    as(SU, () => UsersService.deleteUserMe()),
   )
-  const suId = (await P(UsersService.readUserMe(SU))).id
+  const suId = (await P(as(SU, () => UsersService.readUserMe()))).id
   await expectStatus("superuser deletes self -> 403", 403, () =>
-    UsersService.deleteUser(SU, suId),
+    as(SU, () => UsersService.deleteUser(suId)),
   )
 
-  const meUpd = await P(UsersService.updateUserMe(A, "Alice Updated", ""))
+  const meUpd = await P(
+    as(A, () => UsersService.updateUserMe("Alice Updated", "")),
+  )
   ok(
     "updateUserMe(A)",
     meUpd.full_name === "Alice Updated" && meUpd.email === userA.email,
   )
   await expectStatus("updateUserMe(A, B's email) -> 409", 409, () =>
-    UsersService.updateUserMe(A, "x", userB.email),
+    as(A, () => UsersService.updateUserMe("x", userB.email)),
   )
   await expectStatus("updatePasswordMe wrong current -> 400", 400, () =>
-    UsersService.updatePasswordMe(A, "wrongpass123", "newalicepass1"),
+    as(A, () => UsersService.updatePasswordMe("wrongpass123", "newalicepass1")),
   )
   ok(
     "updatePasswordMe(A)",
-    (await P(UsersService.updatePasswordMe(A, userA.pw, "newalicepass1")))
-      .message === "Password updated successfully",
+    (
+      await P(
+        as(A, () => UsersService.updatePasswordMe(userA.pw, "newalicepass1")),
+      )
+    ).message === "Password updated successfully",
   )
   const A2 = (
     await P(LoginService.loginAccessToken(userA.email, "newalicepass1"))
@@ -367,28 +412,28 @@ try {
 
   ok(
     "deleteItem(A own)",
-    (await P(ItemsService.deleteItem(A2, i2.id))).message ===
+    (await P(as(A2, () => ItemsService.deleteItem(i2.id)))).message ===
       "Item deleted successfully",
   )
   await expectStatus("readItem(deleted) -> 404", 404, () =>
-    ItemsService.readItem(A2, i2.id),
+    as(A2, () => ItemsService.readItem(i2.id)),
   )
   ok(
     "deleteUserMe(A)",
-    (await P(UsersService.deleteUserMe(A2))).message ===
+    (await P(as(A2, () => UsersService.deleteUserMe()))).message ===
       "User deleted successfully",
   )
   await expectStatus("token of deleted user -> 404", 404, () =>
-    UsersService.readUserMe(A2),
+    as(A2, () => UsersService.readUserMe()),
   )
   ok(
     "superuser deleteUser(B)",
-    (await P(UsersService.deleteUser(SU, b.id))).message ===
+    (await P(as(SU, () => UsersService.deleteUser(b.id)))).message ===
       "User deleted successfully",
   )
   ok(
     "superuser deleteUser(C)",
-    (await P(UsersService.deleteUser(SU, c.id))).message ===
+    (await P(as(SU, () => UsersService.deleteUser(c.id)))).message ===
       "User deleted successfully",
   )
 } catch (e) {

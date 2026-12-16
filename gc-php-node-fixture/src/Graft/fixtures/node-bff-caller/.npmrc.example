@@ -1,0 +1,2 @@
+# Copy install registry from gg / Vision stdout — do not hardcode churning free ids.
+# registry=https://grft.dev/<project-id>__graftcode

@@ -24,6 +24,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart surgical) | .NET → Node | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` | Day-2 cart Graft + timed host flip + gRPC control microbench |
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency surgical) | **Node.js → .NET** | `cross-language` · `vs-grpc` · `topology-flip` · `polyglot` · `node-dotnet` | Day-5 / Dec-10 catch-up: reverse of cart; timed flip; gRPC/REST A/B (~2.1× vs gRPC; REST faster) |
 | [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
+| [`gc-php-node-fixture/`](./gc-php-node-fixture/) | PHP catalog-quote fixture → Node BFF | **PHP → Node.js** | `cross-language` · `topology-flip` · `php-node` · `composer-npm` · `fe-to-be` | Day-10/Dec-15 catch-up (also listed under FE/BFF) |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 
@@ -31,6 +32,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items surgical) | Python 3 → Node.js/TS | `fe-to-be` · `openapi-replace` · `cross-language` · `topology-flip` · `python-node` | Day-6 items Graft + timed flips + REST A/B (~3.7× / ~2.7×) |
 | [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up: timed flips + REST A/B (REST slightly faster; long→JS strings) |
+| [`gc-php-node-fixture/`](./gc-php-node-fixture/) | First-party PHP catalog-quote fixture (Bagisto deferred — public REST) | **PHP → Node.js** | `fe-to-be` · `cross-language` · `topology-flip` · `php-node` · `composer-npm` | Day-10/Dec-15 catch-up: Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
 
 ### Spring Cloud / Feign-style REST
 

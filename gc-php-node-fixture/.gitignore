@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+**/.npmrc
+!**/.npmrc.example
+**/graftcode-config.*
+**/GC_PROJECT_KEY*
+**/GRAFTCODE_PROJECT_KEY*
+
+# Node / Graft runtime
+**/node_modules/
+**/hypertube.lic
+**/package-lock.json
+
+# PHP / Composer
+**/vendor/
+**/.graftcode/
+
+# Bench scratch
+*.log

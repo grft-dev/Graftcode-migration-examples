@@ -1,0 +1,8 @@
+platform: linux x64
+cpus: 4 × Intel(R) Xeon(R) Processor
+mem: 16003 MiB
+node: v22.24.0
+php-cli (REST control): 8.3.6 NTS
+php-embed (Gateway/Hypertube): 8.5.0 ZTS @ /opt/php/8.5/lib/libphp.so
+gg: 1.5.2
+when: 2026-12-16 Europe/Warsaw (measured UTC 09:56)

@@ -36,7 +36,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-spring-petclinic-microservices/`](./gc-spring-petclinic-microservices/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers+visits **in-place**) | Java/JVM → Java/JVM | `spring-cloud` · `feign-rest` · `java-java` · `in-place` · `topology-flip` | In-place REST→Graft + JPA + DTOs + converted tests (LOC −93); gateway WebClient / remote Caller feed deferred |
+| [`gc-spring-petclinic-microservices/`](./gc-spring-petclinic-microservices/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers+visits **in-place**) | Java/JVM → Java/JVM | `spring-cloud` · `feign-rest` · `java-java` · `in-place` | In-place REST→Graft + JPA + DTOs + converted tests (LOC −93); gateway WebClient / remote Caller feed deferred; topology-flip pending Caller packages |
 | [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | same upstream (no Node BFF in tree) | **Java/JVM → Node.js** | `spring-cloud` · `fe-to-be` · `cross-language` · `topology-flip` · `java-node` | **Quarantine** (#23) — see FE/BFF row |
 
 ### vs tRPC / same-TS

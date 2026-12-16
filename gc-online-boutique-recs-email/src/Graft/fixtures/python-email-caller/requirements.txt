@@ -1,0 +1,2 @@
+# Hypertube for Python Callers (inmemory). Package name is hypertube-python-sdk.
+hypertube-python-sdk>=0.1.0

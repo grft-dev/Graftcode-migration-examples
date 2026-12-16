@@ -1,0 +1,16 @@
+# Additive Graft glue for gc-online-boutique-recs-email (Day-9 Python→Python).
+# Count with: cloc --list-file=glue-include-list.txt  (from this directory)
+RecommendationReceiver/recommendation_receiver.py
+RecommendationReceiver/_catalog_store.py
+RecommendationReceiver/pyproject.toml
+RecommendationReceiver/README.md
+fixtures/python-email-caller/smoke.py
+fixtures/python-email-caller/bench.py
+fixtures/python-email-caller/flip.py
+fixtures/python-email-caller/requirements.txt
+fixtures/rest-recs-control/server.py
+fixtures/rest-recs-control/client_smoke.py
+fixtures/rest-recs-control/bench.py
+scripts/run-gg-recs.sh
+scripts/install-pip-graft.sh
+README.md

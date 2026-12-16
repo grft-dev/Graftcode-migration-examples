@@ -1,0 +1,78 @@
+{
+  "method": "line-count (cloc unavailable)",
+  "files": [
+    {
+      "path": "RecommendationReceiver/recommendation_receiver.py",
+      "lines": 40,
+      "bytes": 1156
+    },
+    {
+      "path": "RecommendationReceiver/_catalog_store.py",
+      "lines": 96,
+      "bytes": 3100
+    },
+    {
+      "path": "RecommendationReceiver/pyproject.toml",
+      "lines": 13,
+      "bytes": 378
+    },
+    {
+      "path": "RecommendationReceiver/README.md",
+      "lines": 12,
+      "bytes": 322
+    },
+    {
+      "path": "fixtures/python-email-caller/smoke.py",
+      "lines": 199,
+      "bytes": 6815
+    },
+    {
+      "path": "fixtures/python-email-caller/bench.py",
+      "lines": 94,
+      "bytes": 2842
+    },
+    {
+      "path": "fixtures/python-email-caller/flip.py",
+      "lines": 166,
+      "bytes": 5207
+    },
+    {
+      "path": "fixtures/python-email-caller/requirements.txt",
+      "lines": 2,
+      "bytes": 109
+    },
+    {
+      "path": "fixtures/rest-recs-control/server.py",
+      "lines": 137,
+      "bytes": 4148
+    },
+    {
+      "path": "fixtures/rest-recs-control/client_smoke.py",
+      "lines": 63,
+      "bytes": 1769
+    },
+    {
+      "path": "fixtures/rest-recs-control/bench.py",
+      "lines": 113,
+      "bytes": 3343
+    },
+    {
+      "path": "scripts/run-gg-recs.sh",
+      "lines": 34,
+      "bytes": 1122
+    },
+    {
+      "path": "scripts/install-pip-graft.sh",
+      "lines": 70,
+      "bytes": 2330
+    },
+    {
+      "path": "README.md",
+      "lines": 13,
+      "bytes": 727
+    }
+  ],
+  "totalLines": 1052,
+  "fileCount": 14,
+  "note": "additive Graft glue; no LOC reduction claim"
+}

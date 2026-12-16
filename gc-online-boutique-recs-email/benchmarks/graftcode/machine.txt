@@ -1,0 +1,6 @@
+platform=Linux cursor 6.12.115+ #1 SMP PREEMPT_DYNAMIC Mon Dec 14 20:34:02 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+python=Python 3.12.3
+cpus=4
+gg=Gateway 1.5.2
+pair=Python3→Python3
+when=2026-12-16T09:53:17Z

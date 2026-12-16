@@ -1,0 +1,21 @@
+{
+  "when": "2026-12-16T09:53:17.449991+00:00",
+  "mode": "inmemory",
+  "lane": "graft",
+  "pair": "Python3\u2192Python3",
+  "op": "list_recommendations_json(user, cartJson)",
+  "concurrency": 1,
+  "iterations": 200,
+  "warmup": 20,
+  "wallMs": 24.635138999997253,
+  "p50Ms": 0.11381100000562583,
+  "p90Ms": 0.13137700000243058,
+  "p95Ms": 0.1982379999958539,
+  "p99Ms": 0.20587300002716802,
+  "minMs": 0.10855599998649268,
+  "maxMs": 0.28227199999264485,
+  "meanMs": 0.12279932500035784,
+  "errors": 0,
+  "host": "inmemory",
+  "module": "/agent/repos/Graftcode-migration-examples/gc-online-boutique-recs-email/src/Graft/RecommendationReceiver"
+}

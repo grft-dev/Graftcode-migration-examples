@@ -31,3 +31,9 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# full-stack migration (local run)
+.pydeps/
+backend/app/frontend/
+frontend/playwright-report/
+frontend/test-results/

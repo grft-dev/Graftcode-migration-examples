@@ -1,0 +1,15 @@
+# Build context is the template root (compose.yml: context: .)
+**/node_modules
+**/dist
+**/__pycache__
+**/.venv
+.pydeps
+.env
+frontend/.npmrc
+frontend/test-results
+frontend/playwright-report
+frontend/blob-report
+frontend/playwright/.cache
+backend/app/frontend
+src/**/bin
+src/**/obj

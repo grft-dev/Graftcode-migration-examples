@@ -6,7 +6,7 @@
 | Commit | `c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712` |
 | Date (commit) | 2026-10-27 |
 | License | Apache-2.0 (see [LICENSE](./LICENSE)) |
-| In-scope inspiration | `src/recommendationservice` ListRecommendations semantics; emailservice-style Python Caller narrative |
-| Deferred | Go services (frontend, checkout, productcatalog, shipping, …); full gRPC mesh |
+| In-scope inspiration (Day-9 residue) | `src/recommendationservice` ListRecommendations semantics; invented emailservice-style Python Caller |
+| Deferred / blockers | Go `productcatalogservice` peer (recs data path); Go `frontend` / `checkoutservice` callers; email↔recs pair does not exist upstream |
 
-Surgical showcase: thin Python→Python Graft fixture — **not** a full Boutique fork. Sibling folders cover cart (.NET→Node) and currency (Node→.NET).
+**Quarantined 2026-12-16:** thin Python→Python Graft fixture under `src/Graft/` — **not** a full Boutique fork and **not** an in-place conversion. Sibling in-place wins: cart (#16), currency (#17).

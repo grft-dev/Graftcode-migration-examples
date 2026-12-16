@@ -1,58 +1,39 @@
-# Migration notes — `gc-modular-monolith-payments-py`
+# Migration notes — QUARANTINED (not an in-place conversion)
 
-## What this is
+> **Status (2026-12-16):** Boss quality reset. This folder is **not** a completed true in-place Graftcode migration. Day-7 shipped an **additive** thin `src/Graft/` fixture (in-memory store, `*Json` string APIs, invented Python + REST-control callers). Rebuild aborted: there is **no real upstream tree to convert in place** here, and forking the SQL MyMeetings Payments module hits the same **`IEventsBus`** wall already documented for sibling [`gc-modular-monolith-with-ddd`](../gc-modular-monolith-with-ddd/) (PR #15). **Do not invent around that gap.** Gap filed for Michał.
 
-Surgical **.NET → Python 3** showcase for matrix **day 7**. Reuses the
-**Payments façade ops** from day-1
-[`gc-modular-monolith-with-ddd`](../gc-modular-monolith-with-ddd/)
-(`BuySubscription`, `PrepareMeetingFeePayment`, `MarkMeetingFeePaymentAsPaid`)
-as a **thin MIT fixture** with an in-process store — not a second full fork of
-the SQL/Autofac monolith (too heavy for the polyglot pip path).
+## What exists today (honest)
 
-Upstream inspiration: [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` (MIT).
+- **Additive Receiver:** `src/Graft/PaymentsReceiver/` — Payments-shaped ops (`BuySubscription`, `PrepareMeetingFeePayment`, `MarkMeetingFeePaymentAsPaid`) backed by in-process `PaymentStore` (**not** SQL / Autofac / `PaymentsStartup`).
+- **`*Json` string surface:** `GetSubscriptionJson` / `GetMeetingFeeJson` — not typed DTOs.
+- **Fixture callers / control:** `src/Graft/fixtures/python-payments-caller/`, `src/Graft/fixtures/rest-payments-control/` — **not** converted production call sites from any upstream app.
+- **Thin upstream pin:** `upstream/` + `UPSTREAM.md` name inspiration only — **not** a vendored MyMeetings Payments module.
 
-## In scope
+## Why rebuild stopped
 
-- .NET `PaymentsReceiverFacade` hosted by `gg`
-- Python Caller via pip Graft (`graft-nuget-mymeetings.graft.paymentsreceiver-hashid-*`)
-- Remote + inmemory Hypertube smoke
-- Timed topology flips (inmemory↔remote + Gateway host retarget)
-- REST HTTP control with the same buy/prepare/mark semantics
+Boss principles (no architecture change; replace gRPC/REST / queues→Graft plugin; real boundary only; **net LOC negative**; convert existing tests; prefer real persistence; DTOs not `*Json`; no invented fixtures) cannot be met here without product guidance:
 
-## Out of scope
+1. This pack was **never** an in-place conversion — it is a surgical polyglot fixture beside a missing product tree.
+2. True in-place against [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) Payments reuses the sibling gap: Meetings/Registrations → Payments is **`IEventsBus`**, not REST/gRPC; API → Payments is in-proc `IPaymentsModule` behind public browser REST.
+3. Sibling rebuild already aborted (PR #15). **Inventing** a Python caller + thin façade around that gap would recreate Day-7 additive quality under a new label.
 
-- Full MyMeetings SQL Server / Autofac / Quartz / price-list projectors
-- Public browser HTTP for the monolith API
-- Go / streaming
-- LOC reduction (path is additive)
+## Out of scope until Michał decides
 
-## Pip install caveat (product note)
+- Claiming “in-place migration” or “.NET → Python Payments converted.”
+- Marketing Day-7 SPEED (~1.75× c=1) as a migration proof.
+- Pretending fixture Python callers are MyMeetings / eShop product paths.
+- Bypassing `IEventsBus` with a parallel invented service.
 
-Vision prints:
+## Day-7 technical residue (do not oversell)
 
-```bash
-pip install --extra-index-url https://grft.dev/simple/<project>__graftcode \
-  graft-nuget-mymeetings.graft.paymentsreceiver-hashid-<hash>==1.0.0
-```
-
-pip 24 may **discard** the wheel when METADATA `Version: 1.0.0+0` disagrees with
-the filename `…-1.0.0-…`. Workaround used in this pack:
-
-1. Download the wheel with `pip`'s `PipSession` (plain curl often 404s).
-2. Rewrite dist-info dir + `Version:` to `1.0.0`.
-3. `pip install --user` the fixed wheel (pulls `hypertube-python-sdk`).
-
-Helper: [`src/Graft/scripts/install-pip-graft.sh`](./src/Graft/scripts/install-pip-graft.sh).
-
-## Topology flip vs REST
-
-| Path | Config-only flip? |
+| Area | Path |
 |---|---|
-| Graft | **Yes** — `GraftConfig.host` / `module` only |
-| REST | **N/A** — new host process + base URL |
+| Receiver + in-memory store | `src/Graft/PaymentsReceiver/` |
+| Fixture Python callers | `src/Graft/fixtures/python-payments-caller/` |
+| REST control (additive) | `src/Graft/fixtures/rest-payments-control/` |
+| Speed (additive microbench) | `benchmarks/SPEED.md` |
+| Glue include list | `src/Graft/glue-include-list.txt` (~1058 LOC additive) |
 
-## Generated Python surface
+## Secrets
 
-.NET PascalCase methods become **snake_case** on the Python Graft
-(`BuySubscription` → `buy_subscription`). Façade lives under
-`…my_meetings.graft.payments_receiver.payments_receiver_facade`.
+Never commit `GRAFTCODE_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`.

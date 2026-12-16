@@ -32,7 +32,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items **in-place**) | Python 3 → Python 3 | `vs-rest` · `topology-flip` · `python-python` · `in-place` | In-place items + Postgres + DTOs + converted tests; SPEED c=1/c=4 vs ephemeral upstream REST; React OpenAPI callers deferred |
-| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up: timed flips + REST A/B (REST slightly faster; long→JS strings) |
+| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → invented Node BFF) | **Java/JVM → Node.js** | *(quarantined)* | **QUARANTINED 2026-12-16** — additive Day-8 fixture only; no upstream Node BFF; in-memory/`*Json`/invented callers; gap for Michał |
 | [`gc-php-node-fixture/`](./gc-php-node-fixture/) | First-party PHP catalog-quote fixture (Bagisto deferred — public REST) | **PHP → Node.js** | `fe-to-be` · `cross-language` · `topology-flip` · `php-node` · `composer-npm` | Day-10/Dec-15 catch-up: Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
 
 ### Spring Cloud / Feign-style REST
@@ -40,7 +40,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-spring-petclinic-microservices/`](./gc-spring-petclinic-microservices/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers↔visits surgical) | Java/JVM → Java/JVM | `spring-cloud` · `topology-flip` · `feign-rest` · `java-java` | Day-3/Dec-8 catch-up: timed flips + REST A/B (REST faster on loopback) |
-| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | same upstream (customers surgical → Node edge) | **Java/JVM → Node.js** | `spring-cloud` · `fe-to-be` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up (see FE/BFF row) |
+| [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | same upstream (customers surgical → invented Node edge) | **Java/JVM → Node.js** | *(quarantined)* | **QUARANTINED 2026-12-16** — see FE/BFF row; not an in-place migration |
 
 ### vs tRPC / same-TS
 

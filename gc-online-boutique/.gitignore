@@ -9,3 +9,9 @@
 _HypertubeNativeErrorLogger_*.txt
 **/hypertube.lic
 **/graftcode-config.json
+**/publish/
+benchmarks/harness/**/bin/
+benchmarks/harness/**/obj/
+benchmarks/harness/**/NuGet.config
+**/graftcode-config.json
+**/graft.nuget.*-config.*

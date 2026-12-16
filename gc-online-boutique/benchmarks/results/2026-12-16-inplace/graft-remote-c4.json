@@ -1,0 +1,12 @@
+{
+  "lane": "graft-remote-dotnet",
+  "concurrency": 4,
+  "n": 80,
+  "errors": 0,
+  "p50_ms": 3.047,
+  "p95_ms": 4.793,
+  "p99_ms": 4.889,
+  "wall_s": 0.066,
+  "op": "AddItem\u002BGetCart\u002BEmptyCart",
+  "redis": "127.0.0.1:6379"
+}

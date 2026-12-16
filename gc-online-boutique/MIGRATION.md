@@ -1,50 +1,50 @@
-# Migration notes — Day-2 Online Boutique cart (.NET → Node)
+# Migration notes — Online Boutique cartservice (in-place)
 
-## In scope
+## What was converted (in place)
 
-- **Boundary:** Online Boutique `cartservice` unary ops — `AddItem`, `GetCart`/`GetCartJson`, `EmptyCart`, `Ping`/`GetItemCount`.
-- **Receiver:** .NET 10 `CartReceiverFacade` over upstream `RedisCartStore` (protobuf-on-Redis bytes, same as gRPC path) + real Redis when `REDIS_ADDR` is set.
-- **Caller (primary):** Node.js 22+ installs generated npm Graft; topology via `GraftConfig.host` / `GRAFT_HOST`.
-- **Control lane:** Slim gRPC host (`fixtures/grpc-cart-host`) + Node `@grpc/grpc-js` client for fair A/B on the same Redis/machine.
-- **Language pair:** .NET Receiver → Node Caller (day-2 rotation). Direction reverse is **not** proven here.
+Pinned upstream tree: `src/cartservice/` @ `c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712`.
 
-## Out of scope
-
-- Go Boutique services (frontend, checkout, catalog, shipping, …).
-- Replacing browser/public HTTP (Boutique frontend stays as upstream designs it).
-- Claiming full Online Boutique rewrite.
-- Dual-path deletion of gRPC (Graft path is **additive**).
-- Streaming / duplex.
-- Note: Node `host=inmemory` needs Hypertube activation (docs quick-start sample `HYPERTUBE_KEY`, not Portal Project Key) — **proven OK** 2026-12-09; `hypertube.lic` gitignored.
-
-## What changed (Graftcode)
-
-| Area | Path |
+| Before (gRPC) | After (Graft) |
 |---|---|
-| Receiver + host | `src/Graft/CartReceiver/` |
-| Gateway script | `src/Graft/scripts/run-gg-cart.sh` |
-| Node Caller fixtures | `src/Graft/fixtures/node-cart-caller/` |
-| gRPC control host | `src/Graft/fixtures/grpc-cart-host/` |
-| gRPC Node control | `src/Graft/fixtures/grpc-node-control/` |
-| Glue include list | `src/Graft/glue-include-list.txt` |
-| Speed / flip results | `benchmarks/SPEED.md` + `src/Graft/benchmarks/results/2026-12-07-cart-day2/` |
+| `CartService : CartServiceBase` overrides | `public static` Receiver methods on `CartService` |
+| Protobuf `Cart` / `CartItem` on the wire | `CartDto` / `CartItemDto` (`Items` as `CartItemDto[]`) |
+| Kestrel + `MapGrpcService` (`Program` / `Startup`) | Hosted by Graftcode Gateway `gg` (DLL publish) |
+| `CartServiceTests` via `GrpcChannel` + `CartServiceClient` + TestServer | Same scenarios calling Graft Receiver surface |
+| `RedisCartStore` throws `RpcException` | Same store; `InvalidOperationException` (no gRPC dep on converted path) |
 
-## Portable surface (.NET → Node)
+**Persistence:** upstream `RedisCartStore` retained (protobuf-on-Redis bytes). Set `REDIS_ADDR` (e.g. `127.0.0.1:6379`).
 
-Public Graft methods use `string` / `int` / `bool` only. Cart contents return as **JSON string** (`GetCartJson`) to avoid unsupported map/`List` public-surface shapes. No `long`/`decimal` on the wire (JS `number` hazard).
+**Net LOC (cs/csproj/proto, exclude bin/obj):** upstream **953** → converted **770** (−183). Spanner/Alloy sources remain on disk for fidelity; not compiled into the Graft DLL.
+
+This is an **in-place conversion** of the cartservice boundary — not an additive Graft lane beside untouched gRPC.
+
+## Exact files changed
+
+| Path | Change |
+|---|---|
+| `src/cartservice/src/services/CartService.cs` | gRPC overrides → Graft static methods |
+| `src/cartservice/src/services/CartDto.cs` | **new** portable DTOs |
+| `src/cartservice/src/CartStoreHost.cs` | **new** Redis/memory bootstrap (Startup intent) |
+| `src/cartservice/src/cartservice.csproj` | Sdk.Web → classlib; drop Grpc.AspNetCore; `GrpcServices=None` |
+| `src/cartservice/src/cartstore/RedisCartStore.cs` | drop `Grpc.Core` / `RpcException` |
+| `src/cartservice/tests/CartServiceTests.cs` | gRPC TestServer client → Graft Receiver calls |
+| `src/cartservice/tests/cartservice.tests.csproj` | drop Grpc.Net.Client / TestHost |
+| `src/cartservice/src/Program.cs` | **removed** (gRPC host) |
+| `src/cartservice/src/Startup.cs` | **removed** (gRPC host) |
+| `src/cartservice/src/services/HealthCheckService.cs` | **removed** (gRPC health) |
+| `src/cartservice/src/Dockerfile*` | **removed** with gRPC host |
+
+## Out of scope / gap for Michał
+
+- **Go `checkoutservice` / `frontend` cart clients** call cart over gRPC. Go is **not** on the Graft Available runtime matrix, so those real S2S callers cannot be converted today. Documented gap — do **not** invent Node/Go fixtures as substitute callers.
+- Spanner / AlloyDB cart backends: left on disk; Redis path is what we smoke and bench.
+- Full Boutique rewrite.
+
+## Proof
+
+- Tests: `dotnet test` under `src/cartservice` with `REDIS_ADDR`.
+- Speed: [benchmarks/SPEED.md](./benchmarks/SPEED.md) — Graft remote vs ephemeral upstream gRPC; **c=1 and c=4** (c=4 favors gRPC on this run).
 
 ## Secrets
 
-- Never commit `GRAFTCODE_PROJECT_KEY` / `GC_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`.
-- Portal has **no** `HYPERTUBE_KEY` UI field — use the docs quick-start sample SDK key (or reuse a local `hypertube.lic`). Project Key ≠ Hypertube license.
-- Free `__free` registry id **churns** on Gateway restart — re-read Vision / `gg` stdout for `npm install --registry …`.
-- Redis: `REDIS_ADDR=127.0.0.1:6379` (local).
-
-## Topology flip (measured)
-
-See [benchmarks/SPEED.md](./benchmarks/SPEED.md) and `topology-flip.json`.
-
-- **Node Caller Gateway hosts:** config-only `:9080` → `:9180`: **~0.143 s**, **0 files / 0 LOC**.
-- **Node inmemory ↔ remote:** inmemory smoke OK; flip inmemory→remote **0.101 s**, 0 files; reverse **1.074 s** (cold Hypertube/.NET bootstrap).
-- **gRPC control flip:** N/A as config-only — needs client target + host deploy (cold start of control host ~0.78 s measured separately).
-- **Supplemental:** .NET Graft Caller inmemory↔remote on the same Receiver succeeds (config-only); proves Receiver loads in-process when Caller runtime matches.
+Never commit `GRAFTCODE_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`. Portal has no Hypertube key field — docs quick-start sample SDK key for inmemory if needed.

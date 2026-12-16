@@ -1,0 +1,9 @@
+{
+  "inprocess_tests_s": 1.503,
+  "inprocess_ok": true,
+  "remote_smoke_s": 0.729,
+  "remote_ok": true,
+  "topology_flip_note": "Caller harness GraftConfig.Host only; 0 files / 0 LOC for flip. In-process Mode A = converted CartServiceTests; Mode B = Graft NuGet remote.",
+  "files_touched_for_flip": 0,
+  "loc_touched_for_flip": 0
+}

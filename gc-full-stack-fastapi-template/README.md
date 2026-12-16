@@ -20,15 +20,15 @@ The **whole template** moved from FastAPI REST + generated OpenAPI client to Gra
 Per-endpoint mapping, auth design and the list of differences: **[MIGRATION.md](./MIGRATION.md)**.
 REST vs Graft performance comparison: **[BENCHMARK.md](./BENCHMARK.md)**.
 
-## Verified (2026-12-16, Windows 11, Node 24, Python 3.14, gg 1.5.2)
+## Verified (2026-12-16, Windows 11, Node 24, Python 3.14, gg 1.5.5 prerelease, graftcode-context 1.1.0, hypertube 3.2.4)
 
 | Check | Result |
 |---|---|
-| `frontend/scripts/smoke-graft.mjs` — 51 e2e checks through the graft client (signup/login, me, own items CRUD + pagination, isolation between users, non-superuser gets 403 on admin methods, superuser CRUD on users, password change, recovery/reset via Mailpit, deletes) | 51 passed / 0 failed — against local gg **and** against the compose stack |
+| `frontend/scripts/smoke-graft.mjs` — 54 e2e checks through the graft client (auth via `GraftConfig.setHeaders`; signup/login, me, missing/Basic/bad-token header → 401/403, own items CRUD + pagination, isolation between users, non-superuser gets 403 on admin methods, superuser CRUD on users, password change, recovery/reset via Mailpit, deletes) | 54 passed / 0 failed — against local gg 1.5.5 **and** against the compose stack (gg 1.5.5 Linux) |
 | Upstream Playwright suite (`npm test`, Chromium) through the browser WebSocket client | 62 passed — dev server + local gg, and compose frontend + backend |
 | `npm run build` (tsc + vite) | passes (one `[EVAL]` warning from hypertube-nodejs-sdk) |
 | `docker compose up -d --build` | db, mailpit, backend (gg linux), frontend all up; backend healthy |
-| Day-6 items microbenchmark (`src/Graft`) | still works (`SMOKE OK`, port 9080) |
+| Day-6 items microbenchmark (`src/Graft`) | `SMOKE OK` on gg 1.5.5 (port 9080; re-run `npm run setup` in `fixtures/graft-item-caller` after every gg restart) |
 
 ## Run with Docker
 
@@ -44,14 +44,15 @@ then builds and serves the app with `vite preview`. Needs Internet access (grft.
 
 ## Run without Docker for the app (Windows PowerShell)
 
-Prerequisites: Python 3.11+ (python.org build), Node 22+, gg 1.5.x
-(`iwr https://grft.dev/get | iex` or set `$env:GG_BIN` to `gg.exe`), Docker only for Postgres + Mailpit
+Prerequisites: Python 3.11+ (python.org build), Node 22+, **gg 1.5.5** (prerelease:
+[v1.5.5 release](https://github.com/grft-dev/graftcode-gateway/releases/tag/v1.5.5) → `gg_windows_amd64.zip`, unpack and set `$env:GG_BIN` to `bin\gg.exe`; the Docker image downloads
+`gg_linux_amd64.tar.gz` of the same version), **hypertube-python-sdk ≥ 3.2.4** (see troubleshooting), Docker only for Postgres + Mailpit
 (or your own Postgres; adjust `DATABASE_URL` in `.env`).
 
 ```powershell
 cd gc-full-stack-fastapi-template
 docker compose up -d db mailpit
-python -m pip install --target .pydeps -r backend\requirements.txt graftcode-context
+python -m pip install --target .pydeps -r backend\requirements.txt     # includes graftcode-context>=1.1.0
 .\backend\scripts\prestart.ps1          # creates .env from .env.example if missing, runs Alembic + first superuser
 .\backend\scripts\run-gg-backend.ps1    # terminal 1: ws://localhost:9180/ws, Vision http://localhost:9180
 
@@ -64,6 +65,14 @@ npx playwright install chromium; npm test
 ```
 
 Linux/macOS: `backend/scripts/run-gg-backend.sh` and `prestart.sh` (set `PYTHONPATH` to include `backend`).
+### Troubleshooting: every call returns `401: Not authenticated`
+
+The JWT travels as the `Authorization` header (`GraftConfig.setHeaders`) and the backend reads it with graftcode-context 1.1.0.
+gg hands the header to its bundled Python runtime (hypertube 3.2.4). An **older `hypertube-python-sdk` in the per-user
+site-packages** (e.g. 3.2.1 in `%APPDATA%\Python\Python314\site-packages`) shadows the bundled one and silently drops the headers.
+Fix: `python -m pip install --user -U hypertube-python-sdk` (3.2.4 = bundled version). Do **not** set `PYTHONNOUSERSITE=1`
+(gg's module analysis then found 0 types on the test machine).
+
 Without a Project Key (`GRAFTCODE_PROJECT_KEY`, never commit it) the registry id changes on every gg restart —
 re-run `npm run setup` after restarting gg.
 
@@ -79,10 +88,10 @@ It runs on port 9080 (`.\src\Graft\scripts\run-gg-items.ps1`) and is independent
 
 - **use_case_tags:** `fe-to-be` · `openapi-replace` · `full-migration` · `python-node` · `browser-websocket`
 - **language_pair:** Python 3 Receiver → TypeScript (browser + Node) Caller
-- **stack:** Python 3.14 · SQLModel/Postgres 18/Alembic · gg 1.5.2 · React 19/Vite/TanStack · Node 22+
+- **stack:** Python 3.14 · SQLModel/Postgres 18/Alembic · gg 1.5.5 · graftcode-context 1.1.0 · React 19/Vite/TanStack · Node 22+
 - **in_scope:** all upstream API domains (login/token, users, items, password recovery/reset, utils, dev-only private users), React frontend, compose, Playwright
-- **proven (2026-12-16):** smoke 51/51, Playwright 62/62 (local and compose), build OK, compose stack up; REST-vs-Graft benchmark in BENCHMARK.md
-- **benchmark summary:** sequential p50 Graft 0.55–0.75× of REST on DB ops, list(100) 1.27× slower; throughput at c10/c50 REST equal or higher (login ~2×)
+- **proven (2026-12-16):** smoke 54/54, Playwright 62/62 (local and compose, gg 1.5.5), build OK, compose stack up; REST-vs-Graft benchmark and gg 1.5.2-vs-1.5.5 comparison in BENCHMARK.md
+- **benchmark summary (gg 1.5.5):** sequential p50 Graft 0.7–0.8× of REST on DB ops, list(100) 1.14× slower; throughput at c10/c50 reads on par, writes 0.7–0.9×, login 0.35× (26 vs 73 req/s); gg 1.5.5 ≈ 1.5.2
 - **do_not_claim:** "Graft is faster than FastAPI" in general; backend pytest parity (not ported); HTTP/2 or TLS; OpenAPI docs
-- **fit_limits:** JWT passed as a method argument (browser WebSocket cannot set headers); `""` instead of `null` for optional fields; list[DTO] fields need a client workaround (generator gap); free registry churns without Project Key
+- **fit_limits:** auth header set via `GraftConfig.setHeaders` (browser: per-call context metadata, not WebSocket handshake; Node: new header set = new connection); needs hypertube-python-sdk ≥ 3.2.4 and graftcode-context ≥ 1.1.0; `""` instead of `null` for optional fields; list[DTO] fields need a client workaround (generator gap); free registry churns without Project Key
 - **canonical_urls:** upstream https://github.com/fastapi/full-stack-fastapi-template @ `a79cf1cd4c4b3884b24a9361844726736ae423fb`

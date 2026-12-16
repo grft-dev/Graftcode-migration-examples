@@ -1,0 +1,7 @@
+linux x64
+cpus=4
+mem_mb=16003
+node=v22.24.0
+gg=1.5.2
+when_utc=2026-12-16T11:36:37Z
+when_warsaw=2026-12-16T12:36:37+0100

@@ -1,0 +1,44 @@
+{
+  "when": "2026-12-16T11:38:30.556Z",
+  "fixedTask": "Using available tools only: list posts, then create a post titled `mcp-proof` with content `hello`, then list again and report the new id and count.",
+  "model": "scripted-harness (no LLM)",
+  "tokenizer": "chars/4 estimate on UTF-8 transcript+discovery surface",
+  "confidence": "measured",
+  "lanes": {
+    "A": {
+      "lane": "A",
+      "label": "Graftcode MCP",
+      "success": true,
+      "toolCalls": 4,
+      "httpRoundTrips": 5,
+      "estimatedAgentTurns": 2,
+      "newId": "a23764eb-3e89-426f-a793-9f5a9b1b2710",
+      "count": 2,
+      "tokens": 1736,
+      "chars": 6942,
+      "confidence": "measured",
+      "tokenizer": "chars/4",
+      "transcriptSha256": "354074df94e26037b07c5c88774ce5a4e8235b91a7dc22d8e7db83f315d20e6a"
+    },
+    "B": {
+      "lane": "B",
+      "label": "tRPC HTTP exploration",
+      "success": true,
+      "toolCalls": 0,
+      "httpRoundTrips": 4,
+      "estimatedAgentTurns": 4,
+      "newId": "8079b67e-dedf-4234-a854-f1681a4ca5d8",
+      "count": 2,
+      "tokens": 2703,
+      "chars": 10810,
+      "confidence": "measured",
+      "tokenizer": "chars/4",
+      "transcriptSha256": "c9efbda9ab0dbc30522b7f66ead6d1dfc5fc8922d096b91ca2b93f75ebfafa28"
+    }
+  },
+  "comparison": {
+    "tokenRatio_B_over_A": 1.56,
+    "aFewerTokens": true,
+    "aFewerOrEqualTurns": true
+  }
+}

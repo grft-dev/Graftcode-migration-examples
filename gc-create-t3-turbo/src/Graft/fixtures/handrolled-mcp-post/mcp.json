@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "handrolled-post": {
+      "command": "node",
+      "args": [
+        "server.mjs"
+      ]
+    }
+  }
+}

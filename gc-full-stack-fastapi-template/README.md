@@ -4,8 +4,6 @@
 > derived from [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template).
 > See [LICENSE](./LICENSE) / [NOTICE](./NOTICE) / [UPSTREAM-LICENSE](./UPSTREAM-LICENSE).
 
-**Status:** in-place rebuild opened for **independent boss audit** — do not treat as merge-ready migration until audit passes.
-
 ## Who this is for
 
 Teams with a **FastAPI items (or similar) CRUD API** on **Postgres** who want the
@@ -68,4 +66,4 @@ pytest -q tests/api/routes/test_items.py
   - LOC cut of the entire full-stack template
   - React FE migrated
   - Universal Graft > FastAPI outside disclosed microbench
-- **audit:** pending independent boss audit before merge as migration
+- **audit:** passed 2026-12-16 (MERGE as migration); React OpenAPI gap remains for Michał

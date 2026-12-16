@@ -1,0 +1,25 @@
+{
+  "when": "2026-12-16T09:56:20.885Z",
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 4,
+    "model": "Intel(R) Xeon(R) Processor",
+    "totalMemMb": 16003,
+    "node": "v22.24.0"
+  },
+  "base": "http://127.0.0.1:7070",
+  "sku": "widget-a",
+  "qty": 2,
+  "note": "Node net.Socket raw HTTP/1.1 (Connection: close) → PHP built-in server over same CatalogQuoteReceiver. http.request/fetch ~44ms localhost artifact disclosed — not used for fair lane.",
+  "lane": "rest-http-raw-socket",
+  "concurrency": 4,
+  "iterations": 80,
+  "warmup": 15,
+  "errors": 0,
+  "wallMs": 14,
+  "p50": 0.575,
+  "p95": 1.259,
+  "p99": 1.553,
+  "mean": 0.657
+}

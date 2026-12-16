@@ -1,0 +1,18 @@
+{
+  "name": "gc-php-node-fixture-caller",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "smoke": "node smoke.mjs remote",
+    "smoke:inmemory": "node smoke.mjs inmemory",
+    "bench": "node bench.mjs",
+    "flip": "node flip.mjs"
+  },
+  "dependencies": {
+    "@graft/packagist-vendor_graftcode-showcase_packagename_catalog-quote-receiver_kekdeh": "^1.0.0",
+    "hypertube-binaries": "^3.2.4"
+  }
+}

@@ -1,0 +1,4 @@
+# Glue LOC include list — additive Graft fixture (Day-10 PHP→Node)
+src/Graft/catalog-quote-receiver/src/Catalog/CatalogQuoteReceiver.php
+src/Graft/catalog-quote-receiver/src/Catalog/CatalogStore.php
+src/Graft/fixtures/rest-control/server.php

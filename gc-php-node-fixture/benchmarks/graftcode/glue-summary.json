@@ -1,0 +1,20 @@
+{
+  "when": "2026-12-16T09:56:00Z",
+  "note": "Additive Graft fixture glue (fa\u00e7ade+store+REST host). Path does not delete prior HTTP; Bagisto deferred.",
+  "files": [
+    {
+      "path": "src/Graft/catalog-quote-receiver/src/Catalog/CatalogQuoteReceiver.php",
+      "loc": 42
+    },
+    {
+      "path": "src/Graft/catalog-quote-receiver/src/Catalog/CatalogStore.php",
+      "loc": 70
+    },
+    {
+      "path": "src/Graft/fixtures/rest-control/server.php",
+      "loc": 64
+    }
+  ],
+  "totalLoc": 176,
+  "fileCount": 3
+}

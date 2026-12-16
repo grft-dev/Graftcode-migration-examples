@@ -1,0 +1,16 @@
+Graftcode migration showcase: gc-php-node-fixture
+=================================================
+
+This folder is a **first-party Graftcode fixture** (not a fork of a third-party
+app). Bagisto and other public-REST PHP storefronts were deferred — wrong
+boundary for a package-install Caller demo.
+
+  Project: gc-php-node-fixture (catalog quote Receiver → Node BFF Caller)
+  License: MIT (see ./LICENSE)
+  Cadence: Day-10 / 2026-12-15 (measured 2026-12-16 Europe/Warsaw)
+
+---
+
+Graftcode-authored additions (PHP Receiver, Node caller fixtures, REST control,
+GraftConfig scripts, benchmarks harness, documentation) are Copyright (c)
+Graftcode contributors and provided under the MIT license in ./LICENSE.

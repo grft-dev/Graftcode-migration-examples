@@ -10,8 +10,8 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | `dotnet-python` | .NET Receiver → Python 3 Caller | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) |
 | `cross-language` | Receiver language ≠ Caller language | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |
 | `vs-trpc` | Fair same-TS / tRPC comparison | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
-| `mcp-exposure` | Gateway `/mcp` tools from static Receiver methods | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
-| `ai-agent-tools` | Agent-facing MCP / tool-call proof pack | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) |
+| `mcp-exposure` | Gateway `/mcp` tools from static Receiver methods (url-only client) | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
+| `ai-agent-tools` | Agent-facing MCP / tool-call proof pack | [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `vs-grpc` | Proto / stub contrast | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) |
 | `python-python` | Same-stack Python 3 (pip Caller) | [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) |
 | `pip-import-discipline` | pip Graft + Receiver import/init side-effect notes | [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) |
@@ -26,8 +26,6 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 | `fe-to-be` | Frontend / BFF → backend | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) |
 | `openapi-replace` | OpenAPI / HTTP client glue contrast | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `python-node` | Python 3 Receiver → Node.js Caller | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
-| `mcp-exposure` | Graftcode Gateway `/mcp` + url-only client config | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
-| `ai-agent-tools` | Static Receiver methods as MCP tools for agents | [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) |
 | `php-node` | PHP Receiver → Node.js Caller | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
 | `composer-npm` | Composer Receiver → npm Graft Caller | [`gc-php-node-fixture`](./gc-php-node-fixture/) |
 | `polyglot` | Multi-runtime demo (surgical OK) | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) |

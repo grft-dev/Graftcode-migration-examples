@@ -53,7 +53,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-online-boutique-recs-email/`](./gc-online-boutique-recs-email/) | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (recs↔email surgical) | **Python 3 → Python 3** | `python-python` · `topology-flip` · `vs-grpc` · `polyglot` · `pip-import-discipline` | Day-9 / Dec-14 catch-up: timed flips; REST A/B (~1.44× c=1; ~0.98× c=4) |
+| [`gc-online-boutique-recs-email/`](./gc-online-boutique-recs-email/) | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (recs↔email) | *(quarantined)* | *(quarantined)* | **QUARANTINED 2026-12-16** — additive Day-9 fixture only; not an in-place migration (fictional email→recs edge; Go productcatalog peer; Go callers; gap for Michał) |
 
 ### RubyGems fixture (require-name normalization)
 

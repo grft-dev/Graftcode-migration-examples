@@ -1,14 +1,17 @@
-Graftcode migration showcase: gc-ruby-dotnet-fixture
-====================================================
+Graftcode language-coverage fixture: gc-ruby-dotnet-fixture
+===========================================================
 
-This folder is a first-party MIT fixture (not a third-party app fork).
+This folder is a first-party MIT **language-coverage fixture** (not a migration,
+not a third-party app fork).
 
   Project: Small Ruby Receiver → .NET Caller (order-pricing)
+  Kind:    language-coverage-fixture (not a migration)
   Purpose: Rotation day 11 — RubyGems + require-name normalization
   License: MIT (see ./LICENSE)
   Date:    2026-12-16
 
 Bagisto and other full Ruby apps were deferred (public REST / license fit).
+Vendored Hypertube `Binaries/` are not kept in this repository.
 
 ---
 

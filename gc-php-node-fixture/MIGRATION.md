@@ -1,10 +1,14 @@
-# Migration notes — gc-php-node-fixture
+# Fixture notes — `gc-php-node-fixture` (not a migration)
+
+> **Catalog kind:** `language-coverage-fixture`. This pack is **not** an in-place
+> conversion of an upstream application. Do not invent a migration story for it.
 
 ## Fit disclosure
 
 | Question | Answer |
 |---|---|
 | Pair | **PHP → Node.js** (Receiver → Caller) |
+| Migration? | **No** — first-party additive fixture for matrix coverage |
 | Package-install Callers? | Yes — npm Graft `@graft/packagist-…catalog-quote-receiver_…` |
 | Public anonymous HTTP retained? | N/A for Bagisto (deferred). REST control is a **fair baseline** over the same façade, not a migrated storefront. |
 | Streaming? | No — unary only |
@@ -30,7 +34,7 @@ REST/gRPC config-only flip: **N/A** — needs new HTTP host + client base URL (d
 
 ## Glue LOC (additive)
 
-Façade + store + REST host = **176 LOC / 3 files** (`glue-include-list.txt`). Path does **not** claim LOC reduction.
+Façade + store + REST host = **176 LOC / 3 files** (`glue-include-list.txt`). Path does **not** claim LOC reduction or migration of prior glue.
 
 ## Honest speed (same VM)
 
@@ -45,6 +49,6 @@ On this pack **REST is ~2.1× as fast as Graft** at both concurrencies — publi
 ## Ops notes
 
 - Distro `php-cli` (NTS) is **not** enough for Gateway/Hypertube PHP — build ZTS embed (`--enable-zts --enable-embed=shared`).
-- Inmemory needs docs-sample `HYPERTUBE_KEY` + `hypertube-binaries` + ZTS `libphp.so`; gitignore `hypertube.lic`.
+- Inmemory needs docs-sample `HYPERTUBE_KEY` + `hypertube-binaries` (npm) + ZTS `libphp.so`; gitignore `hypertube.lic`. Do **not** vendor native Hypertube payloads in-repo.
 - npm package id includes long Packagist vendor/hash — Vision / `gg` stdout is source of truth.
 - Node `fetch`/`http.request` ~44 ms localhost artifact — fair REST lane uses raw sockets.

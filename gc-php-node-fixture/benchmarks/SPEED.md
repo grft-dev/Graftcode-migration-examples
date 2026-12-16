@@ -1,4 +1,4 @@
-# Speed / topology proof — gc-php-node-fixture
+# Speed / topology proof — gc-php-node-fixture (language-coverage fixture, not a migration)
 
 **Measured:** 2026-12-16 Europe/Warsaw (UTC ~09:56)  
 **Machine:** linux x64 · 4× Xeon · 16003 MiB · Node v22.24.0 · gg 1.5.2  

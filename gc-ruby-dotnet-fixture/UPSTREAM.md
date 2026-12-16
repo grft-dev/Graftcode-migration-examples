@@ -1,7 +1,7 @@
 # Upstream
 
-This showcase is a **first-party MIT fixture**, not a surgical extract of a
-third-party application.
+This showcase is a **first-party MIT language-coverage fixture** (not a
+migration), not a surgical extract of a third-party application.
 
 | Field | Value |
 |---|---|

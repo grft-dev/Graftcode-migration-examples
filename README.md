@@ -24,8 +24,6 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart **in-place**) | .NET → .NET | `vs-grpc` · `topology-flip` · `dotnet-dotnet` · `in-place` | In-place cartservice + converted tests; Redis; DTO returns; SPEED c=1/c=4 vs ephemeral upstream gRPC (c=4 favors gRPC); Go callers deferred |
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency **in-place**) | Node.js → Node.js | `vs-grpc` · `topology-flip` · `node-node` · `in-place` | In-place CurrencyService + DTOs + converted client/tests; SPEED c=1/c=4 vs ephemeral upstream gRPC; Go callers deferred |
 | [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
-| [`gc-php-node-fixture/`](./gc-php-node-fixture/) | PHP catalog-quote fixture → Node BFF | **PHP → Node.js** | `cross-language` · `topology-flip` · `php-node` · `composer-npm` · `fe-to-be` | Day-10/Dec-15 catch-up (also listed under FE/BFF) |
-| [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | First-party MIT `order-pricing` Ruby gem fixture | **Ruby → .NET** | `cross-language` · `topology-flip` · `polyglot` · `ruby-dotnet` · `rubygems-require-normalization` | Day-11 / Dec-16: NuGet Caller; timed flips; REST A/B (~2.3× c=1 / c=4) |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 
@@ -33,7 +31,6 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items **in-place**) | Python 3 → Python 3 | `vs-rest` · `topology-flip` · `python-python` · `in-place` | In-place items + Postgres + DTOs + converted tests; SPEED c=1/c=4 vs ephemeral upstream REST; React OpenAPI callers deferred |
 | [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | Day-8/Dec-13 catch-up: timed flips + REST A/B (REST slightly faster; long→JS strings) |
-| [`gc-php-node-fixture/`](./gc-php-node-fixture/) | First-party PHP catalog-quote fixture (Bagisto deferred — public REST) | **PHP → Node.js** | `fe-to-be` · `cross-language` · `topology-flip` · `php-node` · `composer-npm` | Day-10/Dec-15 catch-up: Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
 
 ### Spring Cloud / Feign-style REST
 
@@ -55,19 +52,26 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique-recs-email/`](./gc-online-boutique-recs-email/) | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (recs↔email surgical) | **Python 3 → Python 3** | `python-python` · `topology-flip` · `vs-grpc` · `polyglot` · `pip-import-discipline` | Day-9 / Dec-14 catch-up: timed flips; REST A/B (~1.44× c=1; ~0.98× c=4) |
 
-### RubyGems fixture (require-name normalization)
-
-| Folder | Upstream | Language pair | Tags | Status |
-|---|---|---|---|---|
-| [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | First-party MIT `order-pricing` (gem `order-pricing` / require `order_pricing`) | **Ruby → .NET** | `ruby-dotnet` · `rubygems-require-normalization` · `cross-language` · `topology-flip` · `polyglot` | Day-11 / Dec-16: timed flips; REST A/B (~2.3×) |
-
 Future migrations will be added as sibling folders, grouped here by use case (not by date).
+
+## Language-coverage fixtures (not migrations)
+
+First-party MIT packs for **matrix language cells** only. They are **additive**
+demos — not in-place conversions of an upstream app. Do **not** market them as
+migrations. No vendored Hypertube/native binaries in-repo.
+
+| Folder | Pair | Tags | Status |
+|---|---|---|---|
+| [`gc-php-node-fixture/`](./gc-php-node-fixture/) | **PHP → Node.js** | `language-coverage-fixture` · `php-node` · `composer-npm` · `cross-language` · `topology-flip` · `fe-to-be` · `polyglot` | Day-10 Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
+| [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | **Ruby → .NET** | `language-coverage-fixture` · `ruby-dotnet` · `rubygems-require-normalization` · `cross-language` · `topology-flip` · `polyglot` | Day-11 NuGet Caller; require-name hyphen≠underscore; timed flips; REST A/B (~2.3×) |
 
 ## Conventions
 
-- Naming: `gc-<upstream-slug>`
+- Naming: `gc-<upstream-slug>` (fixtures may use `gc-*-fixture`)
 - Preserve upstream `LICENSE`; pin commit in `UPSTREAM.md` / `NOTICE`
 - Dual-audience README: human story + `## For AI assistants`
-- Never commit Project Keys, Hypertube keys, or `hypertube.lic`
+- Never commit Project Keys, Hypertube keys, `hypertube.lic`, or vendored `Binaries/` / native `.so`
+- Catalog row must say **migration** vs **fixture** correctly
+- Language-only demos: label **fixture**, never migration; do not invent in-place conversion
 - Publish weak results too — no invented speed wins
 - Each folder README: human story + `## For AI assistants` (tags, proven numbers, do-not-claim, fit limits, canonical URLs)

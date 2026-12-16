@@ -3,7 +3,7 @@ FROM python:3.14
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/backend
-ARG GG_VERSION=1.5.2
+ARG GG_VERSION=1.5.5
 
 # Graftcode Gateway (Linux x64 release)
 RUN curl -fsSL -o /tmp/gg.tgz "https://github.com/grft-dev/graftcode-gateway/releases/download/v${GG_VERSION}/gg_linux_amd64.tar.gz" \
@@ -13,7 +13,7 @@ RUN curl -fsSL -o /tmp/gg.tgz "https://github.com/grft-dev/graftcode-gateway/rel
 
 WORKDIR /app/backend
 COPY ./backend/requirements.txt /app/backend/requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt && (pip install --no-cache-dir graftcode-context || true)
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY ./backend/alembic.ini ./backend/graft_api.py ./backend/pyproject.toml /app/backend/
 COPY ./backend/scripts /app/backend/scripts

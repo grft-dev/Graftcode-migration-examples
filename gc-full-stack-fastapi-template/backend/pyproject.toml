@@ -17,7 +17,7 @@ dependencies = [
     "pyjwt>=2.15.0,<3.0.0",
     "pwdlib[argon2,bcrypt]>=0.3.1",
     # optional: lets graft_api read "Authorization" from Graftcode RequestContext
-    "graftcode-context",
+    "graftcode-context>=1.1.0",
 ]
 
 [build-system]

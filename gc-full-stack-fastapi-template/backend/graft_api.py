@@ -11,11 +11,10 @@ Hosted by Graftcode Gateway (gg, python runtime). Only the classes passed via
     LoginService  UsersService  ItemsService  UtilsService  [PrivateService: dev only]
 
 Conventions (see MIGRATION.md):
-* Auth: every protected method takes the access token as its FIRST argument
-  (token: str). A browser cannot set headers on a WebSocket handshake, so the
-  token travels as an explicit parameter. If the argument is empty, the
-  "Authorization: Bearer <jwt>" header from Graftcode RequestContext is used
-  (server-to-server callers / HTTP2 + headers).
+* Auth: protected methods read "Authorization: Bearer <jwt>" from the request
+  headers via graftcode-context (RequestContext). The client sets the header once
+  with GraftConfig.setHeaders(...); no method takes the access token as argument.
+  Missing/malformed header -> "401: Not authenticated"; invalid JWT -> "403: ...".
 * Errors: upstream HTTPException(status, detail) becomes an exception whose
   message is "<status>: <detail>" (gateway forwards the message to the caller).
 * DTOs: plain dataclasses with str/int/bool and list[T]; UUID and datetime are
@@ -43,6 +42,7 @@ from app import utils as _utils
 from app.core import security as _security
 from app.core.config import settings as _settings
 from app.core.db import engine as _engine
+from graftcode import RequestContext as _RequestContext
 
 # --------------------------------------------------------------------------
 # Public DTOs (mirror upstream response models: Token, Message, UserPublic,
@@ -147,30 +147,28 @@ def _item_out(i: _m.Item) -> ItemPublic:
     )
 
 
-def _resolve_token(token: str) -> str:
-    token = (token or "").strip()
-    if not token:
-        # Server-to-server callers may send the JWT as a header instead.
-        try:
-            from graftcode.context import RequestContext  # optional dependency
+def _bearer_token() -> str:
+    """JWT from the "authorization" request header (port of OAuth2PasswordBearer).
 
-            headers = RequestContext.current().get_headers() or {}
-            for k, v in headers.items():
-                if str(k).lower() == "authorization":
-                    token = v if isinstance(v, str) else (v[0] if v else "")
-                    break
-        except Exception:
-            token = ""
-    if token.lower().startswith("bearer "):
-        token = token[7:].strip()
-    return token
+    The caller sets it once with GraftConfig.setHeaders({ Authorization: "Bearer <jwt>" });
+    gg forwards request headers into graftcode-context's RequestContext for every call.
+    Header names arrive lowercased. Missing header or non-Bearer scheme -> 401 like upstream.
+    """
+    headers = _RequestContext.current().get_headers() or {}
+    value = headers.get("authorization", "")
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else ""
+    scheme, _, param = str(value).strip().partition(" ")
+    if scheme.lower() != "bearer" or not param.strip():
+        raise _ApiError(401, "Not authenticated")
+    return param.strip()
 
 
-def _current_user(session: _Session, token: str) -> _m.User:
+def _current_user(session: _Session) -> _m.User:
     """Port of upstream deps.get_current_user (CurrentUser)."""
     try:
         payload = _jwt.decode(
-            _resolve_token(token),
+            _bearer_token(),
             _settings.SECRET_KEY,
             algorithms=[_security.ALGORITHM],
         )
@@ -185,9 +183,9 @@ def _current_user(session: _Session, token: str) -> _m.User:
     return user
 
 
-def _superuser(session: _Session, token: str) -> _m.User:
+def _superuser(session: _Session) -> _m.User:
     """Port of upstream deps.get_current_active_superuser."""
-    user = _current_user(session, token)
+    user = _current_user(session)
     if not user.is_superuser:
         raise _ApiError(403, "The user doesn't have enough privileges")
     return user
@@ -218,10 +216,10 @@ class LoginService:
             )
 
     @staticmethod
-    def test_token(token: str) -> UserPublic:
+    def test_token() -> UserPublic:
         """POST /login/test-token - validate the access token."""
         with _Session(_engine) as session:
-            return _user_out(_current_user(session, token))
+            return _user_out(_current_user(session))
 
     @staticmethod
     def recover_password(email: str) -> Message:
@@ -261,10 +259,10 @@ class LoginService:
         return Message(message="Password updated successfully")
 
     @staticmethod
-    def recover_password_html_content(token: str, email: str) -> str:
+    def recover_password_html_content(email: str) -> str:
         """POST /password-recovery-html-content/{email} - superuser only, returns HTML."""
         with _Session(_engine) as session:
-            _superuser(session, token)
+            _superuser(session)
             user = _crud.get_user_by_email(session=session, email=email)
             if not user:
                 raise _ApiError(404, "The user with this username does not exist in the system.")
@@ -282,10 +280,10 @@ class LoginService:
 
 class UsersService:
     @staticmethod
-    def read_users(token: str, skip: int, limit: int) -> UsersPublic:
+    def read_users(skip: int, limit: int) -> UsersPublic:
         """GET /users/ - superuser only."""
         with _Session(_engine) as session:
-            _superuser(session, token)
+            _superuser(session)
             count = session.exec(_select(_func.count()).select_from(_m.User)).one()
             users = session.exec(
                 _select(_m.User)
@@ -297,7 +295,6 @@ class UsersService:
 
     @staticmethod
     def create_user(
-        token: str,
         email: str,
         password: str,
         full_name: str,
@@ -316,7 +313,7 @@ class UsersService:
             },
         )
         with _Session(_engine) as session:
-            _superuser(session, token)
+            _superuser(session)
             if _crud.get_user_by_email(session=session, email=user_in.email):
                 raise _ApiError(400, "The user with this email already exists in the system.")
             user = _crud.create_user(session=session, user_create=user_in)
@@ -332,14 +329,14 @@ class UsersService:
             return _user_out(user)
 
     @staticmethod
-    def update_user_me(token: str, full_name: str, email: str) -> UserPublic:
+    def update_user_me(full_name: str, email: str) -> UserPublic:
         """PATCH /users/me - empty email = keep current email."""
         data: dict = {"full_name": _none_if_empty(full_name)}
         if email:
             data["email"] = email
         user_in = _validate(_m.UserUpdateMe, data)
         with _Session(_engine) as session:
-            current_user = _current_user(session, token)
+            current_user = _current_user(session)
             if user_in.email:
                 existing = _crud.get_user_by_email(session=session, email=user_in.email)
                 if existing and existing.id != current_user.id:
@@ -351,14 +348,14 @@ class UsersService:
             return _user_out(current_user)
 
     @staticmethod
-    def update_password_me(token: str, current_password: str, new_password: str) -> Message:
+    def update_password_me(current_password: str, new_password: str) -> Message:
         """PATCH /users/me/password."""
         body = _validate(
             _m.UpdatePassword,
             {"current_password": current_password, "new_password": new_password},
         )
         with _Session(_engine) as session:
-            current_user = _current_user(session, token)
+            current_user = _current_user(session)
             verified, _ = _security.verify_password(
                 body.current_password, current_user.hashed_password
             )
@@ -372,16 +369,16 @@ class UsersService:
         return Message(message="Password updated successfully")
 
     @staticmethod
-    def read_user_me(token: str) -> UserPublic:
+    def read_user_me() -> UserPublic:
         """GET /users/me."""
         with _Session(_engine) as session:
-            return _user_out(_current_user(session, token))
+            return _user_out(_current_user(session))
 
     @staticmethod
-    def delete_user_me(token: str) -> Message:
+    def delete_user_me() -> Message:
         """DELETE /users/me - superusers cannot delete themselves."""
         with _Session(_engine) as session:
-            current_user = _current_user(session, token)
+            current_user = _current_user(session)
             if current_user.is_superuser:
                 raise _ApiError(403, "Super users are not allowed to delete themselves")
             session.delete(current_user)
@@ -402,11 +399,11 @@ class UsersService:
             return _user_out(_crud.create_user(session=session, user_create=user_create))
 
     @staticmethod
-    def read_user_by_id(token: str, user_id: str) -> UserPublic:
+    def read_user_by_id(user_id: str) -> UserPublic:
         """GET /users/{user_id} - self, or superuser for anyone."""
         uid = _parse_uuid(user_id)
         with _Session(_engine) as session:
-            current_user = _current_user(session, token)
+            current_user = _current_user(session)
             user = session.get(_m.User, uid)
             if user == current_user:
                 return _user_out(user)
@@ -418,7 +415,6 @@ class UsersService:
 
     @staticmethod
     def update_user(
-        token: str,
         user_id: str,
         email: str,
         password: str,
@@ -439,7 +435,7 @@ class UsersService:
             data["password"] = password
         user_in = _validate(_m.UserUpdate, data)
         with _Session(_engine) as session:
-            _superuser(session, token)
+            _superuser(session)
             db_user = session.get(_m.User, uid)
             if not db_user:
                 raise _ApiError(404, "The user with this id does not exist in the system")
@@ -451,11 +447,11 @@ class UsersService:
             return _user_out(db_user)
 
     @staticmethod
-    def delete_user(token: str, user_id: str) -> Message:
+    def delete_user(user_id: str) -> Message:
         """DELETE /users/{user_id} - superuser only, cannot delete self."""
         uid = _parse_uuid(user_id)
         with _Session(_engine) as session:
-            current_user = _superuser(session, token)
+            current_user = _superuser(session)
             user = session.get(_m.User, uid)
             if not user:
                 raise _ApiError(404, "User not found")
@@ -483,10 +479,10 @@ def _owned_item(session: _Session, user: _m.User, item_id: str) -> _m.Item:
 
 class ItemsService:
     @staticmethod
-    def read_items(token: str, skip: int, limit: int) -> ItemsPublic:
+    def read_items(skip: int, limit: int) -> ItemsPublic:
         """GET /items/ - own items (superuser: all), newest first, paginated."""
         with _Session(_engine) as session:
-            user = _current_user(session, token)
+            user = _current_user(session)
             count_stmt = _select(_func.count()).select_from(_m.Item)
             stmt = _select(_m.Item)
             if not user.is_superuser:
@@ -499,20 +495,20 @@ class ItemsService:
             return ItemsPublic(data=[_item_out(i) for i in items], count=count)
 
     @staticmethod
-    def read_item(token: str, id: str) -> ItemPublic:
+    def read_item(id: str) -> ItemPublic:
         """GET /items/{id}."""
         with _Session(_engine) as session:
-            user = _current_user(session, token)
+            user = _current_user(session)
             return _item_out(_owned_item(session, user, id))
 
     @staticmethod
-    def create_item(token: str, title: str, description: str) -> ItemPublic:
+    def create_item(title: str, description: str) -> ItemPublic:
         """POST /items/ - owner = current user."""
         item_in = _validate(
             _m.ItemCreate, {"title": title, "description": _none_if_empty(description)}
         )
         with _Session(_engine) as session:
-            user = _current_user(session, token)
+            user = _current_user(session)
             item = _m.Item.model_validate(item_in, update={"owner_id": user.id})
             session.add(item)
             session.commit()
@@ -520,13 +516,13 @@ class ItemsService:
             return _item_out(item)
 
     @staticmethod
-    def update_item(token: str, id: str, title: str, description: str) -> ItemPublic:
+    def update_item(id: str, title: str, description: str) -> ItemPublic:
         """PUT /items/{id}."""
         item_in = _validate(
             _m.ItemUpdate, {"title": title, "description": _none_if_empty(description)}
         )
         with _Session(_engine) as session:
-            user = _current_user(session, token)
+            user = _current_user(session)
             item = _owned_item(session, user, id)
             item.sqlmodel_update(item_in.model_dump(exclude_unset=True))
             session.add(item)
@@ -535,10 +531,10 @@ class ItemsService:
             return _item_out(item)
 
     @staticmethod
-    def delete_item(token: str, id: str) -> Message:
+    def delete_item(id: str) -> Message:
         """DELETE /items/{id}."""
         with _Session(_engine) as session:
-            user = _current_user(session, token)
+            user = _current_user(session)
             item = _owned_item(session, user, id)
             session.delete(item)
             session.commit()
@@ -552,14 +548,14 @@ class ItemsService:
 
 class UtilsService:
     @staticmethod
-    def test_email(token: str, email_to: str) -> Message:
+    def test_email(email_to: str) -> Message:
         """POST /utils/test-email/ - superuser only."""
         try:
             email_to = str(_TypeAdapter(_EmailStr).validate_python(email_to))
         except _ValidationError as e:
             raise _ApiError(422, e.errors()[0]["msg"])
         with _Session(_engine) as session:
-            _superuser(session, token)
+            _superuser(session)
         email_data = _utils.generate_test_email(email_to=email_to)
         _utils.send_email(
             email_to=email_to, subject=email_data.subject, html_content=email_data.html_content

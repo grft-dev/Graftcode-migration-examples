@@ -14,6 +14,10 @@ if (-not $Gg) {
   elseif (Test-Path "$env:USERPROFILE\.grft\bin\gg.exe") { $Gg = "$env:USERPROFILE\.grft\bin\gg.exe" }
   else { throw "gg not found. Install it (iwr https://grft.dev/get | iex) or set GG_BIN." }
 }
+# Troubleshooting: a stale hypertube-python-sdk in the per-user site-packages (%APPDATA%\Python\...)
+# shadows the runtime bundled with gg; versions before 3.2.4 drop request headers for graftcode-context 1.1.0
+# (Authorization never reaches RequestContext -> "401: Not authenticated"). Upgrade it:
+#   python -m pip install --user -U hypertube-python-sdk
 $Port     = if ($env:GG_PORT) { $env:GG_PORT } else { '9180' }
 $HttpPort = if ($env:GG_HTTP_PORT) { $env:GG_HTTP_PORT } else { '9181' }
 $Cors     = if ($env:FRONTEND_HOST) { $env:FRONTEND_HOST } else { 'http://localhost:5173' }

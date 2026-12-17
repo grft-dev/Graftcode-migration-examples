@@ -28,6 +28,7 @@ REST vs Graft performance comparison: **[BENCHMARK.md](./BENCHMARK.md)**.
 | Upstream Playwright suite (`npm test`, Chromium) through the browser WebSocket client | 62 passed — dev server + local gg, and compose frontend + backend |
 | `npm run build` (tsc + vite) | passes (one `[EVAL]` warning from hypertube-nodejs-sdk) |
 | `docker compose up -d --build` | db, mailpit, backend (gg linux), frontend all up; backend healthy |
+| `scripts/run-side-by-side.ps1` (2026-12-17) — upstream REST :8000 + upstream frontend :5173 next to gg :9180 + migrated frontend :5174, one Postgres | health-check OK, REST login `admin@example.com` OK, both frontends 200, smoke 54/54 while running; `-Stop` frees all ports |
 | Day-6 items microbenchmark (`src/Graft`) | `SMOKE OK` on gg 1.5.5 (port 9080; re-run `npm run setup` in `fixtures/graft-item-caller` after every gg restart) |
 
 ## Run with Docker
@@ -75,6 +76,32 @@ Fix: `python -m pip install --user -U hypertube-python-sdk` (3.2.4 = bundled ver
 
 Without a Project Key (`GRAFTCODE_PROJECT_KEY`, never commit it) the registry id changes on every gg restart —
 re-run `npm run setup` after restarting gg.
+
+## Run before and after side by side (Windows PowerShell)
+
+`scripts/run-side-by-side.ps1` starts the original REST template and this migration next to each other on **one
+shared Postgres** (compose `db` + `mailpit`; both backends get `DATABASE_URL`, `SECRET_KEY`, `FIRST_SUPERUSER*`, SMTP from
+this folder's `.env`), so the same data and the same `admin@example.com` / `changethis` account work in both:
+
+```powershell
+cd gc-full-stack-fastapi-template
+.\scripts\run-side-by-side.ps1 -GgBin C:\path\to\gg-1.5.5\bin\gg.exe [-UpstreamDir C:\path\to\full-stack-fastapi-template]
+.\scripts\run-side-by-side.ps1 -Stop      # stops everything it started (db/mailpit only if it started them)
+```
+
+| | Frontend | Backend | Docs / tooling |
+|---|---|---|---|
+| **Before** (upstream REST @ pin) | http://localhost:5173 | http://localhost:8000/api/v1 (FastAPI/uvicorn) | Swagger http://localhost:8000/docs |
+| **After** (Graftcode migration) | http://localhost:5174 | ws://localhost:9180/ws (gg) | gg Vision http://localhost:9180 |
+| Mail (password recovery, both) | | | Mailpit http://localhost:8025 |
+
+What it does: without `-UpstreamDir` it clones upstream into the git-ignored `.upstream/` and checks out the commit from
+`UPSTREAM.sha`; installs missing deps (`.pydeps` for this backend, `<upstream>/.pydeps-rest` with `fastapi[standard]` +
+`sentry-sdk` for the REST backend, upstream frontend via `bun install` or — without bun — `npm install` on its workspace root,
+~5 min the first time); runs `prestart.ps1` (Alembic + first superuser); starts uvicorn on :8000 (CORS `FRONTEND_HOST=:5173`),
+gg on :9180 (CORS `:5174`), both Vite dev servers, and `npm run setup` for the graft client (sets `GRAFT_ALLOW_REMOTE=1` on npm ≥ 12).
+PIDs and logs go to `.side-by-side/` (git-ignored); `-Stop` kills those process trees. Windows only (no `.sh` variant);
+ports 8000, 5173, 5174, 9180, 9181 must be free. `npm run smoke` / `npm test` keep working against :9180 while it runs.
 
 ## Day-6 items microbenchmark
 

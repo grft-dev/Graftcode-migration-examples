@@ -37,3 +37,7 @@ Thumbs.db
 backend/app/frontend/
 frontend/playwright-report/
 frontend/test-results/
+
+# side-by-side runner (scripts/run-side-by-side.ps1): PID state, logs, default upstream clone
+.side-by-side/
+.upstream/

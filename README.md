@@ -32,6 +32,12 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | [`gc-full-stack-fastapi-template/`](./gc-full-stack-fastapi-template/) | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) @ `a79cf1cd…` (items **in-place**) | Python 3 → Python 3 | `vs-rest` · `topology-flip` · `python-python` · `in-place` | In-place items + Postgres + DTOs + converted tests; SPEED c=1/c=4 vs ephemeral upstream REST; React OpenAPI callers deferred |
 | [`gc-spring-petclinic-node-bff/`](./gc-spring-petclinic-node-bff/) | [spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) @ `13ada3ce…` (customers → Node BFF) | **Java/JVM → Node.js** | `fe-to-be` · `spring-cloud` · `cross-language` · `topology-flip` · `java-node` | **Quarantine** (#23) — no upstream Node BFF; do not invent |
 
+### Kotlin (JVM) matrix cell
+
+| Folder | Upstream | Language pair | Tags | Status |
+|---|---|---|---|---|
+| [`gc-spring-petclinic-kotlin/`](./gc-spring-petclinic-kotlin/) | [spring-petclinic-kotlin](https://github.com/spring-petclinic/spring-petclinic-kotlin) @ `c8a715b8…` | **Kotlin (JVM) → Node.js** (attempted) | `kotlin-jvm` · `cross-language` · `quarantine` · `day-12` | **Quarantine** — Thymeleaf monolith; no Node Caller; do not invent (Day-12 / 2026-12-17) |
+
 ### Spring Cloud / Feign-style REST
 
 | Folder | Upstream | Language pair | Tags | Status |

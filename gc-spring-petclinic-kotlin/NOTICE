@@ -1,0 +1,21 @@
+Graftcode migration showcase: gc-spring-petclinic-kotlin
+=======================================================
+
+This folder documents a **quarantined** Day-12 attempt against:
+
+  Project: spring-petclinic-kotlin
+  URL:     https://github.com/spring-petclinic/spring-petclinic-kotlin
+  Commit:  c8a715b8d1f4cf03b4fee687ea61eed0f3dd26ae
+  Date:    2026-12-17 (Europe/Warsaw)
+  License: Apache-2.0 (see ./LICENSE)
+
+Upstream copyright: Copyright the original authors (Spring Petclinic community).
+
+No Graftcode Receiver/Caller code is included. This showcase was **stopped**
+under in-place boss principles (no invented Node Caller; no additive
+`src/Graft/` pack sold as a migration). See MIGRATION.md and the Project store
+gap for Michał.
+
+Graftcode-authored documentation in this folder is Copyright (c) Graftcode
+contributors and provided under the same Apache-2.0 license unless a file says
+otherwise.

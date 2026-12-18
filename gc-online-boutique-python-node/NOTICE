@@ -1,0 +1,14 @@
+Graftcode migration showcase: gc-online-boutique-python-node
+============================================================
+
+This repository folder documents an evaluation derived from:
+
+  Project: Online Boutique / microservices-demo
+  URL:     https://github.com/GoogleCloudPlatform/microservices-demo
+  Commit:  c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712
+  Date:    2026-10-27
+  License: Apache-2.0 (see ./LICENSE)
+
+No upstream service trees are vendored in this quarantine stub. Catalog and
+migration notes are Copyright (c) Graftcode contributors and provided under
+Apache-2.0 unless a file says otherwise.

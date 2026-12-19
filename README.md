@@ -65,6 +65,7 @@ migrations. No vendored Hypertube/native binaries in-repo.
 |---|---|---|---|
 | [`gc-php-node-fixture/`](./gc-php-node-fixture/) | **PHP → Node.js** | `language-coverage-fixture` · `php-node` · `composer-npm` · `cross-language` · `topology-flip` · `fe-to-be` · `polyglot` | Day-10 Composer→npm Graft; timed flips; REST A/B (REST ~2.1× faster) |
 | [`gc-ruby-dotnet-fixture/`](./gc-ruby-dotnet-fixture/) | **Ruby → .NET** | `language-coverage-fixture` · `ruby-dotnet` · `rubygems-require-normalization` · `cross-language` · `topology-flip` · `polyglot` | Day-11 NuGet Caller; require-name hyphen≠underscore; timed flips; REST A/B (~2.3×) |
+| [`gc-php-java-fixture/`](./gc-php-java-fixture/) | **PHP → Java** (+ reverse Java → PHP smoke) | `language-coverage-fixture` · `php-java` · `composer-maven` · `cross-language` · `topology-flip` · `polyglot` | Day-14 Maven Caller; Quote DTO; timed flips; REST A/B (REST ~2.7× / ~3.3× faster); reverse smoke OK |
 
 ## Conventions
 

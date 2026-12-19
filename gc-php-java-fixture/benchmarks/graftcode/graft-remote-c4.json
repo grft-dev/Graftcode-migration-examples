@@ -1,0 +1,10 @@
+{
+  "lane": "graft-remote",
+  "concurrency": 4,
+  "n": 80,
+  "errors": 0,
+  "p50Ms": 3.226,
+  "p90Ms": 11.940,
+  "p99Ms": 26.012,
+  "wallMs": 127.029
+}

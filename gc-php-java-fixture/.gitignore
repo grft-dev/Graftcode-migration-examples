@@ -1,0 +1,37 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+**/graftcode-config.*
+**/GC_PROJECT_KEY*
+**/GRAFTCODE_PROJECT_KEY*
+
+# Hypertube
+**/hypertube.lic
+**/Binaries/
+**/*.so
+
+# PHP / Composer
+**/vendor/
+**/.graftcode/
+
+# Java / Maven
+**/target/
+
+# Fixture SQLite (seeded at runtime)
+**/data/*.sqlite
+**/data/*.sqlite-*
+
+# Java Hypertube extracts / inmemory module layout (generated locally)
+**/Binaries/
+**/resources/packagist/
+**/.graftcode/
+
+# Bench scratch
+*.log

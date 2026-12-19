@@ -1,0 +1,8 @@
+# Additive fixture inventory (not a migration; no LOC-reduction claim)
+src/Graft/catalog-quote-receiver/src/Catalog/CatalogQuoteReceiver.php
+src/Graft/catalog-quote-receiver/src/Catalog/CatalogStore.php
+src/Graft/catalog-quote-receiver/src/Catalog/Quote.php
+src/Graft/warehouse-hint-receiver/src/main/java/warehouse/WarehouseHintReceiver.java
+src/Graft/fixtures/rest-control/server.php
+src/Graft/fixtures/java-catalog-caller/src/main/java/caller/CatalogCaller.java
+src/Graft/fixtures/php-warehouse-caller/smoke.php

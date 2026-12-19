@@ -1,0 +1,16 @@
+{
+    "name": "graftcode-showcase/catalog-quote-receiver",
+    "description": "PHP catalog-quote Receiver for Graftcode Day-14 language-coverage fixture (PHP → Java). Not a migration.",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.1",
+        "ext-pdo_sqlite": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Catalog\\": "src/Catalog/"
+        }
+    }
+}

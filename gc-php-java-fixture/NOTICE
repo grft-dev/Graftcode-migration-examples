@@ -1,0 +1,19 @@
+Graftcode language-coverage fixture: gc-php-java-fixture
+========================================================
+
+This folder is a **first-party Graftcode language-coverage fixture** (not a
+migration, not a fork of a third-party app). Bagisto, Sylius, Shopware, and
+Robot Shop were evaluated and deferred — see UPSTREAM.md.
+
+  Project: gc-php-java-fixture (PHP catalog-quote Receiver → Java Caller;
+           reverse Java warehouse-hint Receiver → PHP Caller smoke)
+  Kind:    language-coverage-fixture (not a migration)
+  License: MIT (see ./LICENSE)
+  Cadence: Day-14 / 2026-12-19
+
+---
+
+Graftcode-authored additions (PHP Receiver, Java caller, reverse Java Receiver
++ PHP Caller, REST control, GraftConfig scripts, benchmarks harness,
+documentation) are Copyright (c) Graftcode contributors and provided under the
+MIT license in ./LICENSE.

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>graftcode.showcase</groupId>
+    <artifactId>java-catalog-caller</artifactId>
+    <version>1.0.0</version>
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <repositories>
+        <repository>
+            <id>graftcode</id>
+            <!-- Public Project registry URL (not a secret). Package id from Vision/gg. -->
+            <url>https://grft.dev/maven2/01a24641-3b24-73f6-aa0c-7b250244b6ba__graftcode</url>
+        </repository>
+    </repositories>
+    <dependencies>
+        <!-- Filled after Vision/gg prints the Maven coordinates. Placeholder until then. -->
+        <dependency>
+            <groupId>graft.packagist.graftcode-showcase</groupId>
+            <artifactId>catalog-quote-receiver_ujrdfe</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>caller.CatalogCaller</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

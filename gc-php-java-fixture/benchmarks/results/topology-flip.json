@@ -1,0 +1,29 @@
+{
+  "method": "Fresh Java process per mode after one compile; GraftConfig host/module from env/code only; 0 files edited. Includes JVM+Hypertube startup, not same-process retarget.",
+  "modeA_inmemory": {
+    "ok": true,
+    "wallSec": 1.173,
+    "stdoutTail": " as it has no effect since PHP 8.1 in /agent/repos/Graftcode-migration-examples/gc-php-java-fixture/src/Graft/fixtures/java-catalog-caller/Binaries/Php/hypertube/core/handler/GetInstanceFieldHandler.php on line 33\ngetQuote => sku=widget-a total=2598 USD\nlistSkusCsv => gadget-c,widget-a,widget-b\ngetWideCatalogIdString => 9007199254740993\nquoteOrError(no-such-sku) => ERR_UNKNOWN_SKU_OR_QTY\nSMOKE OK\n",
+    "stderrTail": ""
+  },
+  "flip_inmemory_to_remote": {
+    "wallSec": 0.525,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "reverse_remote_to_inmemory": {
+    "wallSec": 1.196,
+    "ok": true,
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "host_retarget": {
+    "wallSec": 0.524,
+    "ok": true,
+    "to": "ws://127.0.0.1:9280/ws",
+    "filesTouched": 0,
+    "locTouched": 0
+  },
+  "restControl": "Config-only REST flip N/A \u2014 needs new HTTP host + client base URL."
+}

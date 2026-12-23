@@ -1,0 +1,8 @@
+{
+  "mode_a": "in-process CurrencyService tests (Graft Receiver surface)",
+  "mode_a_wall_ms": 177.408,
+  "mode_b": "Graft npm Caller \u2192 gg remote ws://127.0.0.1:9080/ws",
+  "mode_b_wall_ms": 112.165,
+  "flip": "GraftConfig.host / process choice only \u2014 0 files / 0 LOC",
+  "note": "Node\u2192Node pair; inmemory same-process also works for same runtime. Cross-runtime inmemory needs Hypertube (not required for this showcase)."
+}

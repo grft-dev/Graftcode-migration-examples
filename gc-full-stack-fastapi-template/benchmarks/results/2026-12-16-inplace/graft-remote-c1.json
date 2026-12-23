@@ -1,0 +1,9 @@
+{
+  "lane": "graft-remote",
+  "concurrency": 1,
+  "iters": 80,
+  "p50_ms": 1.792,
+  "p95_ms": 2.428,
+  "unit": "ms",
+  "op": "Items.read_items"
+}

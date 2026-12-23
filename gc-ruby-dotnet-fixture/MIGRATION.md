@@ -1,12 +1,15 @@
-# Migration notes — `gc-ruby-dotnet-fixture`
+# Fixture notes — `gc-ruby-dotnet-fixture` (not a migration)
+
+> **Catalog kind:** `language-coverage-fixture`. This pack is **not** an in-place
+> conversion of an upstream application. Do not invent a migration story for it.
 
 ## Pair
 
 **Ruby Receiver → .NET Caller** (language-runtime matrix day **11**).
 
-## Why a fixture (not Bagisto)
+## Why a fixture (not Bagisto, not a migration)
 
-Bagisto / full storefronts keep public REST as the product edge and need heavier license review. Day-11 asks for a **small Ruby Receiver → .NET Caller** path that proves **RubyGems + require-name normalization**. This MIT fixture does that without claiming a full app rewrite.
+Bagisto / full storefronts keep public REST as the product edge and need heavier license review. Day-11 asks for a **small Ruby Receiver → .NET Caller** path that proves **RubyGems + require-name normalization**. This MIT fixture does that without claiming a full app rewrite or catalog migration.
 
 ## What was built
 
@@ -33,8 +36,14 @@ Docs: package name and require name **may differ** — Vision / installed packag
 
 Same caller: `GraftConfig.Host = "inmemory"` ↔ `ws://127.0.0.1:9080/ws` with `Module` = gem directory vs module id `order-pricing`. **0 files / 0 LOC**. Timed on 2026-12-16 — see `benchmarks/SPEED.md`.
 
+## Binaries
+
+Do **not** commit Hypertube / Graft `Binaries/` or native `.so` payloads. Restore via NuGet package restore when exercising inmemory locally.
+
 ## Out of scope
 
+- Cataloging this as a **migration**
+- In-place conversion of any upstream Ruby app
 - Bagisto / full ecommerce apps
 - gRPC control lane
 - Streaming / duplex

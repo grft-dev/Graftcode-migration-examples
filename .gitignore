@@ -31,6 +31,12 @@ Thumbs.db
 **/hypertube.lic
 **/package-lock.json
 
+# Hypertube / Graft native payloads (never vendor in-repo)
+**/Binaries/
+**/*.so
+**/*.dylib
+!**/packages/**/*.so
+
 # Java / Maven
 **/target/
 

@@ -1,8 +1,4 @@
-# Benchmarks — Day-6 FastAPI items (+ MCP pack)
+# Benchmarks — in-place FastAPI items
 
-See [SPEED.md](./SPEED.md) for latency / topology numbers and method limits.  
-MCP simplicity: [MCP-PROOF.md](./MCP-PROOF.md) · token lanes: [TOKEN-COST.md](./TOKEN-COST.md).
-
-- `results/` — canonical raw JSON (speed + `mcp-token-harness.json`)
-- `graftcode/` — Graft lane copies + topology flip + machine notes
-- `baseline/` — REST HTTP control copies + machine notes
+- [SPEED.md](./SPEED.md) — Graft remote vs ephemeral upstream REST (c=1 and c=4)
+- Raw: `results/2026-12-16-inplace/`

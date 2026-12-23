@@ -1,45 +1,28 @@
-# Speed / topology proof — Day-6 `gc-full-stack-fastapi-template`
+# Speed / honesty — in-place FastAPI items
 
-**Pair:** Python 3 Receiver → Node.js/TypeScript Caller  
-**Date:** 2026-12-11 (Europe/Warsaw)  
-**Gateway:** Graftcode `gg` 1.5.2  
-**Machine:** Linux x86_64 · 4× Intel Xeon · 16 GB · Node v22.24.0 · Python 3.12.3 (see `graftcode/machine.txt`)
+**Date:** 2026-12-16 Europe/Warsaw  
+**Machine:** see `results/2026-12-16-inplace/machine.txt`  
+**Op:** list items (Graft `Items.read_items` vs ephemeral upstream `GET /api/v1/items/`) on the **same Postgres**.
 
-## Topology flip (config-only)
+| Lane | c | p50 ms | p95 ms |
+|---|---:|---:|---:|
+| Graft remote (WS) | 1 | **1.792** | 2.428 |
+| Ephemeral upstream REST | 1 | **7.222** | 8.111 |
+| Graft remote (WS) | 4 | **7.886** | 9.093 |
+| Ephemeral upstream REST | 4 | **13.145** | 36.508 |
 
-Raw: [`results/topology-flip.json`](./results/topology-flip.json)
+Approx ratios (Graft faster): c=1 ~**4.0×**; c=4 ~**1.7×**.
 
-| Flip | Wall time | Files / LOC touched |
-|---|---:|---:|
-| inmemory → remote | **0.132 s** | **0 / 0** |
-| remote → inmemory | 3.800 s | 0 / 0 |
-| Gateway host retarget `:9080` → `:9180` | **0.129 s** | **0 / 0** |
+## Method notes
 
-REST/OpenAPI config-only flip: **N/A** — needs new HTTP host + client base URL / OpenAPI client regen.
+- Graft lane: Gateway `gg` 1.5.2 hosting converted `Items` + Postgres; pip Graft Caller `GraftConfig.host=ws://127.0.0.1:9080/ws`.
+- REST lane: **ephemeral** upstream pin FastAPI (not in this tree) + JWT Bearer; same DB. Not a committed dual path.
+- Auth asymmetry disclosed: Graft uses explicit `owner_id`/`is_superuser`; REST uses OAuth2 token.
+- Transport asymmetry disclosed: WebSocket vs HTTP/JSON.
+- Raw JSON: `results/2026-12-16-inplace/`.
 
-## Microbench (same op cycle: create → get → list → delete)
+## Do not claim
 
-Warm-up discarded. Payload: title+description strings. Loopback only. No auth.
-
-| Lane | c | p50 (ms) | p95 (ms) | p99 (ms) | errors |
-|---|---:|---:|---:|---:|---:|
-| Graft remote (WS) | 1 | **0.846** | 1.761 | 1.948 | 0 |
-| REST HTTP (FastAPI control) | 1 | **3.159** | 4.161 | 8.036 | 0 |
-| Graft remote (WS) | 4 | **3.004** | 5.148 | 9.057 | 0 |
-| REST HTTP (FastAPI control) | 4 | **8.169** | 11.451 | 12.570 | 0 |
-| Graft inmemory | 1 | **0.425** | 0.588 | 0.793 | 0 |
-
-### Marketing ratios (baseline slower → multiples)
-
-| Comparison | Ratio (REST p50 / Graft p50) |
-|---|---|
-| c=1 remote | ~**3.7×** as fast (Graft) |
-| c=4 remote | ~**2.7×** as fast (Graft) |
-
-Raw JSON: [`results/`](./results/) · copies under [`graftcode/`](./graftcode/) and [`baseline/`](./baseline/).
-
-### Method limits (do not over-claim)
-
-- Graft remote uses **WebSocket**; REST control uses **HTTP/JSON** — disclose transport difference.
-- Shared in-memory item store (no Postgres). Unauthenticated lanes.
-- Not a claim that Graft always beats FastAPI/OpenAPI in production or under auth.
+- Universal Graft > FastAPI/OpenAPI in production.
+- Fairness without reading method notes (auth + transport differ).
+- That the React OpenAPI client was converted (it was not — Michał gap).

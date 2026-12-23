@@ -1,4 +1,4 @@
-Graftcode migration showcase — Online Boutique currencyservice (Node → .NET)
+Graftcode migration showcase — Online Boutique currencyservice (in-place)
 
 This folder contains an independent demonstration derived from GoogleCloudPlatform/microservices-demo
 (Online Boutique), commit c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712, licensed under the Apache License,
@@ -6,5 +6,5 @@ Version 2.0. See LICENSE.
 
 Not affiliated with, endorsed by, or sponsored by Google LLC or the upstream maintainers.
 
-Graftcode façade, fixtures, and benchmarks are original to this showcase except where files are
-clearly copied from upstream (rates JSON, proto, LICENSE).
+Converted currencyservice sources and benchmarks are original to this showcase except where files are
+clearly copied from upstream (rates JSON, LICENSE, copyright headers on client/CurrencyService).

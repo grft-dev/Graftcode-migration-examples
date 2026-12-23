@@ -21,6 +21,8 @@ npm-debug.log*
 .pytest_cache/
 .venv/
 venv/
+backend/uv.lock
+backend/.graftcode/
 
 # OS / editor
 .DS_Store

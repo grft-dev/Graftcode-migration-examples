@@ -1,0 +1,23 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath*:db/hsqldb/schema.sql
+      data-locations: classpath*:db/hsqldb/data.sql
+  jpa:
+    hibernate:
+      ddl-auto: none
+    defer-datasource-initialization: true
+  datasource:
+    url: ${MYSQL_URL:jdbc:hsqldb:mem:petclinic-visits;DB_CLOSE_DELAY=-1}
+    username: ${MYSQL_USER:sa}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: ${MYSQL_DRIVER:org.hsqldb.jdbc.JDBCDriver}
+
+eureka:
+  client.enabled: false
+
+spring.boot.admin.client.enabled: false

@@ -2,6 +2,7 @@
 hypertube.lic
 **/hypertube.lic
 .graftcode/
+**/.graftcode/
 **/Binaries/
 **/Native/
 
@@ -13,5 +14,8 @@ hypertube.lic
 *.suo
 .DS_Store
 
-# Local nuget overrides (keep committed nuget.config with public registry URL)
+# Local overrides
 nuget.config.local
+graftcode-config.json
+**/graftcode-config.json
+_HypertubeNativeErrorLogger_*.txt

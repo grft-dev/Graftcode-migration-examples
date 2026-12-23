@@ -1,35 +1,51 @@
-# Migration notes — Online Boutique currencyservice (Node → .NET)
+# Migration notes — Online Boutique currencyservice (in-place)
 
-## Fit
+## What was converted (in place)
 
-| | |
+Pinned upstream tree: `src/currencyservice/` @ `c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712`.
+
+| Before (gRPC) | After (Graft) |
 |---|---|
-| Upstream | GoogleCloudPlatform/microservices-demo (Online Boutique) |
-| Boundary | `currencyservice` only |
-| Pair | **Node.js Receiver → .NET Caller** (rotation day 5; reverse of day-2 cart) |
-| License | Apache-2.0 |
-| Public HTTP | N/A in this pack (unary Graft + lab controls) |
-| Streaming | Not used |
-| Deferred | All Go services; full mesh; OTel |
+| `server.js` gRPC handlers `getSupportedCurrencies` / `convert` | `CurrencyService` public static Receiver methods |
+| Protobuf `Money` / `GetSupportedCurrenciesResponse` on the wire | `MoneyDto` / `SupportedCurrenciesDto` (class fields + JSDoc `@type`) |
+| `@grpc/grpc-js` bind + Health service | Hosted by Graftcode Gateway `gg` (Node package) |
+| `client.js` via `CurrencyServiceClient` | Same CHF→EUR smoke calling Graft Receiver surface |
+| Upstream `package.json` test stub | `node:test` suite on Graft surface |
+| ECB rates JSON + convert/carry arithmetic | **Unchanged** (static JSON fixture — matches upstream intent) |
 
-## What we built
+**Persistence:** upstream currencyservice is an in-memory rates file (not Redis/SQL). Disclosed; not replaced with a fake store.
 
-1. `CurrencyStore` — same convert/carry arithmetic + ECB rates JSON as upstream `server.js`.
-2. `CurrencyReceiver` — portable Graft surface (`string` / `bool` / `number`; list + Money as JSON strings).
-3. Gateway host script (`run-gg-currency.sh`) with Project Key stable feed.
-4. .NET caller fixture (NuGet `graft.npm.currency-receiver_*`) — smoke / bench / flip.
-5. Slim gRPC + REST controls for fair A/B (not full upstream Startup).
+**Net LOC (js / package.json / proto / Dockerfile / sh / rates JSON; exclude lock, node_modules, .graftcode):** upstream **697** → converted **326** (−371).
 
-## Topology flip
+This is an **in-place conversion** of the currencyservice boundary — not an additive Graft lane beside untouched gRPC.
 
-Change `GraftConfig.Host` between `inmemory` and `ws://127.0.0.1:9080/ws` (and optional `:9180`). **0 files.** gRPC/REST need new host + client target — marked N/A for config-only flip.
+## Exact files changed
 
-## Hypertube / inmemory
+| Path | Change |
+|---|---|
+| `src/currencyservice/CurrencyService.js` | **new** (was `server.js` gRPC host → Graft static methods) |
+| `src/currencyservice/MoneyDto.js` | **new** portable Money DTO |
+| `src/currencyservice/SupportedCurrenciesDto.js` | **new** portable codes DTO |
+| `src/currencyservice/client.js` | gRPC client → Graft Receiver smoke |
+| `src/currencyservice/tests/currency-service.test.js` | **new** (upstream had no real tests; converts client scenarios) |
+| `src/currencyservice/package.json` | drop gRPC/OTel/profiler deps; `npm test` → node:test |
+| `src/currencyservice/scripts/run-gg.sh` | **new** Gateway host |
+| `src/currencyservice/server.js` | **removed** (gRPC host) |
+| `src/currencyservice/proto/**` | **removed** with gRPC host |
+| `src/currencyservice/Dockerfile*` / `genproto.sh` | **removed** with gRPC host |
+| Additive `src/Graft/**` + thin `upstream/` + control fixtures | **removed** (prior additive pack) |
 
-.NET Caller `host=inmemory` against the Node `.js` module needs docs quick-start sample `HYPERTUBE_KEY` (Portal has **no** such field). First activate writes `hypertube.lic` (gitignored). Project Key ≠ Hypertube.
+## Out of scope / gap for Michał
 
-## Claims gate
+- **Go `checkoutservice` / `frontend` currency clients** call currency over gRPC. Go is **not** on the Graft Available runtime matrix, so those real S2S callers cannot be converted today. Documented gap — do **not** invent .NET/Node fixtures as substitute callers for the sold migration story.
+- OTel / Cloud Profiler host wiring removed with the gRPC process (expected).
+- Full Boutique rewrite.
 
-**Allowed:** timed same-process flips; remote+inmemory smoke; gRPC/REST microbench with method disclosure; ratios when baseline slower; additive glue; Node→.NET directionality.
+## Proof
 
-**Do not claim:** universal Graft>gRPC/REST; REST win for Graft on this pack; full Boutique; Go; day-2 proves reverse; Portal HYPERTUBE_KEY UI; LOC reduction.
+- Tests: `npm test` under `src/currencyservice`.
+- Speed: [benchmarks/SPEED.md](./benchmarks/SPEED.md) — Graft remote vs ephemeral upstream gRPC; **c=1 and c=4**.
+
+## Secrets
+
+Never commit `GRAFTCODE_PROJECT_KEY` / `HYPERTUBE_KEY` / `hypertube.lic`. Portal has no Hypertube key field — docs quick-start sample SDK key for cross-runtime inmemory if needed.

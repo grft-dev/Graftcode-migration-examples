@@ -15,7 +15,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
 | [`gc-modular-monolith-with-ddd/`](./gc-modular-monolith-with-ddd/) | [kgrzybek/modular-monolith-with-ddd](https://github.com/kgrzybek/modular-monolith-with-ddd) @ `91c8ef24…` | .NET → .NET | `monolith-to-services` · `topology-flip` · `dotnet-dotnet` | Day-1 Payments Graft path + honest speed microbench (no Graft speed win) |
-| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade (thin MIT fixture inspired by modular-monolith-with-ddd @ `91c8ef24…`) | **.NET → Python 3** | `cross-language` · `topology-flip` · `eshop` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up: pip Caller; timed flips; REST A/B (~1.75× c=1; ~1.06× c=4) |
+| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade (thin MIT fixture inspired by modular-monolith-with-ddd @ `91c8ef24…`) | **.NET → Python 3** | *(quarantined)* | **QUARANTINED 2026-12-16** — additive Day-7 fixture only; not an in-place migration (in-memory/`*Json`/invented callers; same `IEventsBus` wall as sibling; gap for Michał) |
 
 ### Cross-language / polyglot (vs gRPC)
 
@@ -23,7 +23,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 |---|---|---|---|---|
 | [`gc-online-boutique/`](./gc-online-boutique/) | [Online Boutique / microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (cart **in-place**) | .NET → .NET | `vs-grpc` · `topology-flip` · `dotnet-dotnet` · `in-place` | In-place cartservice + converted tests; Redis; DTO returns; SPEED c=1/c=4 vs ephemeral upstream gRPC (c=4 favors gRPC); Go callers deferred |
 | [`gc-online-boutique-currency/`](./gc-online-boutique-currency/) | [Online Boutique currencyservice](https://github.com/GoogleCloudPlatform/microservices-demo) @ `c7cb6d5…` (currency **in-place**) | Node.js → Node.js | `vs-grpc` · `topology-flip` · `node-node` · `in-place` | In-place CurrencyService + DTOs + converted client/tests; SPEED c=1/c=4 vs ephemeral upstream gRPC; Go callers deferred |
-| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | `cross-language` · `topology-flip` · `dotnet-python` · `polyglot` | Day-7 / Dec-12 catch-up (also listed under modular monolith) |
+| [`gc-modular-monolith-payments-py/`](./gc-modular-monolith-payments-py/) | Payments façade → Python worker (thin fixture) | **.NET → Python 3** | *(quarantined)* | **QUARANTINED 2026-12-16** — see modular monolith row; not an in-place migration |
 
 ### Frontend / BFF → backend (OpenAPI replace)
 

@@ -4,9 +4,9 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 
 | Tag | Meaning | Folders |
 |---|---|---|
-| `monolith-to-services` | Modular monolith ↔ remote via config | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) |
-| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) · [`gc-php-java-fixture`](./gc-php-java-fixture/) |
-| `dotnet-dotnet` | .NET Receiver → .NET Caller | [`gc-modular-monolith-with-ddd`](./gc-modular-monolith-with-ddd/) · [`gc-online-boutique`](./gc-online-boutique/) |
+| `monolith-to-services` | Modular monolith ↔ remote via config | *(none — `gc-modular-monolith-with-ddd` quarantined 2026-12-16)* |
+| `topology-flip` | Explicit in-process ↔ remote or host retarget proof | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-create-t3-turbo`](./gc-create-t3-turbo/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-online-boutique-recs-email`](./gc-online-boutique-recs-email/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) · [`gc-php-java-fixture`](./gc-php-java-fixture/) |
+| `dotnet-dotnet` | .NET Receiver → .NET Caller | [`gc-online-boutique`](./gc-online-boutique/) |
 | `in-place` | Original tree converted (not additive `src/Graft/`) | [`gc-online-boutique`](./gc-online-boutique/) · [`gc-online-boutique-currency`](./gc-online-boutique-currency/) · [`gc-full-stack-fastapi-template`](./gc-full-stack-fastapi-template/) · [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) |
 | `dotnet-python` | .NET Receiver → Python 3 Caller | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) |
 | `cross-language` | Receiver language ≠ Caller language | [`gc-modular-monolith-payments-py`](./gc-modular-monolith-payments-py/) · [`gc-spring-petclinic-node-bff`](./gc-spring-petclinic-node-bff/) · [`gc-php-node-fixture`](./gc-php-node-fixture/) · [`gc-ruby-dotnet-fixture`](./gc-ruby-dotnet-fixture/) · [`gc-php-java-fixture`](./gc-php-java-fixture/) |
@@ -41,6 +41,6 @@ Tag index for folders in this catalog. Deep narrative lives in each folder READM
 
 - [`gc-spring-petclinic-microservices`](./gc-spring-petclinic-microservices/) is **`in-place`** (customers+visits). It is **not** listed under `topology-flip` until the Project Key Maven/npm Caller feed serves its Spring Boot shade Receivers (remote host retarget / inmemory↔remote N/A — see folder `benchmarks/SPEED.md`).
 
-## Day-1 snapshot
+## Quarantine — modular monolith (.NET)
 
-`gc-modular-monolith-with-ddd` proves a **config-only** Payments topology flip (smoked in-memory + remote vs SQL). Speed microbench: Graft ≈ direct at concurrency 1; **remote slower at concurrency 4**. Do **not** claim LOC reduction or “faster than REST.”
+`gc-modular-monolith-with-ddd` is **quarantined (2026-12-16)**: Day-1 was an additive Graft fixture beside untouched `IPaymentsModule` / `IEventsBus`. Boss in-place rebuild aborted — real cross-module boundary is events, not REST/gRPC; net-LOC-negative conversion not achievable without architecture invention. Do **not** cite as a completed migration. Gap filed for Michał.

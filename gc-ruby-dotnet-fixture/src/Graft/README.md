@@ -5,4 +5,4 @@
 - REST control: `fixtures/rest-order-control/`
 - Host script: `scripts/run-gg-order-pricing.sh`
 
-See folder root [README.md](../../README.md) and [MIGRATION.md](../../MIGRATION.md).
+See folder root [README.md](../../README.md) and fixture notes in [MIGRATION.md](../../MIGRATION.md) (not a migration).

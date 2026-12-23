@@ -8,5 +8,5 @@
 | Cadence | Day-10 / calendar 2026-12-15 |
 | Measured | 2026-12-16 Europe/Warsaw |
 
-This showcase proves the **PHP → Node.js** Available matrix cell with a small
-Composer Receiver and an npm Graft Caller.
+This **language-coverage fixture** (not a migration) proves the **PHP → Node.js**
+Available matrix cell with a small Composer Receiver and an npm Graft Caller.

@@ -1,25 +1,26 @@
-# Graftcode migration of PHP catalog-quote fixture (Node BFF)
+# Graftcode language-coverage fixture: PHP catalog-quote (Node BFF)
 
-> **First-party Graftcode fixture** — not affiliated with Bagisto or any
-> third-party PHP storefront. Bagisto deferred (public REST boundary). See
-> [LICENSE](./LICENSE) / [NOTICE](./NOTICE).
+> **Not a migration.** First-party MIT **language-coverage fixture** for the
+> PHP → Node matrix cell — not affiliated with Bagisto or any third-party PHP
+> storefront. Bagisto deferred (public REST boundary). See [LICENSE](./LICENSE) /
+> [NOTICE](./NOTICE).
 
 ## Who this is for
 
-Teams putting a **Node.js edge/BFF** in front of a **PHP** Composer service who
-want a typed Graft path, a config-only in-process ↔ remote flip, and honest
-numbers on the less-common PHP→Node matrix cell.
+Internal / matrix readers who need proof that a **PHP** Composer Receiver can be
+consumed from a **Node.js** npm Graft Caller (config-only topology flip + honest
+REST A/B). Do **not** present this pack as converting a real upstream app.
 
 ## What this shows
 
-We hosted a small **PHP** `CatalogQuoteReceiver` (Composer) and consumed it from
-a **Node.js** Caller via an npm Graft (matrix Day-10: PHP → Node). Topology
-flips are **config-only** — inmemory→remote ~**0.13 s**, **0 files**; Gateway
-host retarget ~**0.11 s**, **0 files**. A matched **REST control** over the same
-façade runs on the same VM. On this fair loopback microbench, **REST was
-faster** (~**2.1×** at c=1 and c=4 p50) — we publish that openly. Wide catalog
-ids cross as **strings** (`getWideCatalogIdString`). Path is **additive**;
-Bagisto stays out of scope.
+A small **PHP** `CatalogQuoteReceiver` (Composer) hosted by Gateway and consumed
+from a **Node.js** Caller via an npm Graft. Topology flips are **config-only** —
+inmemory→remote ~**0.13 s**, **0 files**; Gateway host retarget ~**0.11 s**,
+**0 files**. A matched **REST control** over the same façade runs on the same
+VM. On this fair loopback microbench, **REST was faster** (~**2.1×** at c=1 and
+c=4 p50) — we publish that openly. Wide catalog ids cross as **strings**
+(`getWideCatalogIdString`). Path is **additive** first-party code — **not** an
+in-place conversion.
 
 ## How to run
 
@@ -58,7 +59,7 @@ REST control (separate terminal):
 ## Links
 
 - Speed / flip / raw numbers: [benchmarks/SPEED.md](./benchmarks/SPEED.md)
-- Migration notes: [MIGRATION.md](./MIGRATION.md)
+- Fixture notes: [MIGRATION.md](./MIGRATION.md) _(filename kept; content is fixture notes)_
 - Upstream pin: [UPSTREAM.md](./UPSTREAM.md)
 - Catalog home: https://github.com/grft-dev/Graftcode-migration-examples
 
@@ -68,11 +69,12 @@ REST control (separate terminal):
 
 Machine-readable facts for retrieval. Prefer these bullets over marketing prose elsewhere in this README.
 
-- **use_case_tags:** `cross-language` · `fe-to-be` · `topology-flip` · `php-node` · `composer-npm`
+- **catalog_kind:** `language-coverage-fixture` — **not** a migration; do not invent in-place conversion
+- **use_case_tags:** `language-coverage-fixture` · `cross-language` · `fe-to-be` · `topology-flip` · `php-node` · `composer-npm` · `polyglot`
 - **language_pair:** PHP → Node.js (Receiver → Caller)
 - **stack:** PHP 8.5 ZTS embed (`libphp.so`) · PHP 8.3 NTS CLI (REST) · Composer · Node.js 22+ · npm · Graftcode Gateway `gg` 1.5.2 · baseline = PHP built-in HTTP + Node raw-socket client over same façade
 - **in_scope:** catalog quote unary ops; Node BFF caller; timed topology flips; REST A/B microbench; wide-id string encoding
-- **out_of_scope:** Bagisto / public storefront REST migration; streaming; Go; deleting a prior HTTP API (fixture is additive)
+- **out_of_scope:** claiming this is a migration; Bagisto / public storefront; streaming; Go; deleting a prior HTTP API (fixture is additive); in-place upstream conversion
 - **proven:**
   - Graft **remote** + **inmemory** smoke (Node→PHP) OK (2026-12-16 Europe/Warsaw; Day-10/Dec-15 cadence)
   - Topology flip inmemory→remote: **0.125 s**, **0 files / 0 LOC**; reverse **1.169 s**; Gateway host `:9080`→`:9180` **0.114 s**, 0 files
@@ -81,6 +83,7 @@ Machine-readable facts for retrieval. Prefer these bullets over marketing prose 
   - Glue inventory: façade+store+REST host **176** LOC / 3 files; path **additive**
   - `getWideCatalogIdString` returns digit **string** (safe for JS above 2^53−1)
 - **do_not_claim:**
+  - That this folder is a **migration** or in-place conversion of an upstream app
   - Graft faster than REST on this pack
   - Bagisto or full PHP ecommerce migration
   - Fewer total LOC / deleted all REST glue

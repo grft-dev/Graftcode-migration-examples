@@ -1,0 +1,9 @@
+{
+  "lane": "rest-upstream-ephemeral",
+  "concurrency": 1,
+  "iters": 80,
+  "p50_ms": 7.222,
+  "p95_ms": 8.111,
+  "unit": "ms",
+  "op": "GET /api/v1/items/"
+}

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: visits-service
+  main:
+    web-application-type: none

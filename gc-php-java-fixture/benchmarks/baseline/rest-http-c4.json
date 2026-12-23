@@ -1,0 +1,10 @@
+{
+  "lane": "rest-http",
+  "concurrency": 4,
+  "n": 80,
+  "errors": 0,
+  "p50Ms": 0.973,
+  "p90Ms": 1.462,
+  "p99Ms": 1.959,
+  "wallMs": 23.749
+}

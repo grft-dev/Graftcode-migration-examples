@@ -1,0 +1,7 @@
+platform=linux
+arch=x86_64
+cpus=4
+java=21.0.13
+php_cli=8.3.6 NTS (REST)
+php_zts=8.5.14 embed (/opt/php/8.5/lib/libphp.so)
+gg=1.5.2

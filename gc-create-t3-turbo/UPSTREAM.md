@@ -9,4 +9,4 @@
 | In-scope domain | `packages/api` **post** tRPC router (`all` / `byId` / `create` / `delete`) |
 | Out of scope | Full Next.js / Expo / TanStack Start apps; Better Auth; Postgres Drizzle client; `auth` router |
 
-Pinned reference copies live under [`upstream/`](./upstream/). The runnable showcase uses a shared in-memory `PostStore` shaped like upstream `Post` (id, title, content, createdAt) so Graft vs tRPC A/B does not require a database.
+Pinned reference copies live under [`upstream/`](./upstream/). Day-4 used a shared in-memory `PostStore` shaped like upstream `Post` (id, title, content, createdAt) — **not** Drizzle/`@vercel/postgres`. That additive path is **quarantined** (2026-12-16); see [MIGRATION.md](./MIGRATION.md).

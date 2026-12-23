@@ -43,7 +43,7 @@ Browse by tag: [`USE-CASES.md`](./USE-CASES.md).
 
 | Folder | Upstream | Language pair | Tags | Status |
 |---|---|---|---|---|
-| [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) | Node.js → Node.js | `vs-trpc` · `node-node` · `topology-flip` · `typescript` · `mcp-exposure` · `ai-agent-tools` | Day-4 + MCP proof (2026-12-16) |
+| [`gc-create-t3-turbo/`](./gc-create-t3-turbo/) | [t3-oss/create-t3-turbo](https://github.com/t3-oss/create-t3-turbo) @ `8f945b7…` | Node.js → Node.js | *(quarantined)* | **QUARANTINED 2026-12-16** — additive Day-4 fixture only; not an in-place migration (browser tRPC callers / Vercel Postgres / no post tests; gap for Michał) |
 
 
 ### Same-language Python (pip + import discipline)
